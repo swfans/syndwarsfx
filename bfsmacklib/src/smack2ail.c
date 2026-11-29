@@ -439,6 +439,24 @@ uint8_t RADAPI SMACKSOUNDUSEMSS(uint32_t speed, void *digdrv)
     return 1;
 }
 
+void RADAPI LowSoundCheck(void)
+{
+    //LowSoundCheckAddr(); -- incompatible calling convention
+    asm volatile ("call *%0\n"
+      :  : "g" (LowSoundCheckAddr) : "eax" );
+}
+
+uint32_t RADAPI LowSoundPlayed(struct SmackSndTrk *p_sstrk)
+{
+    uint32_t ret;
+    //return LowSoundPlayedAddr(p_sstrk); -- incompatible calling convention
+    asm volatile (
+      "push %1\n"
+      "call *%2\n"
+      : "=r" (ret) : "r" (p_sstrk), "g" (LowSoundPlayedAddr) );
+    return ret;
+}
+
 void RADAPI SmackTimerSetup(void)
 {
     //SmackTimerSetupAddr(); -- incompatible calling convention

@@ -50,6 +50,8 @@ extern ubyte byte_1E56DC[PALETTE_8b_SIZE];
 extern uint32_t simspeed;
 extern uint32_t forcerate;
 
+extern uint32_t sounds;
+
 #define __DS__ 0
 /******************************************************************************/
 
@@ -574,12 +576,60 @@ void RADAPI SMACKNEXTFRAME(struct Smack *p_smk)
 
 uint32_t RADAPI SMACKWAIT(struct Smack *p_smk)
 {
+#if 0
     uint32_t ret;
     asm volatile (
       "push %1\n"
       "call ASM_SMACKWAIT\n"
         : "=r" (ret) : "g" (p_smk));
     return ret;
+#endif
+    uint32_t last_time, curr_time, tm_per_frame;
+
+    if (p_smk == NULL)
+        return 0;
+    if (sounds != 0)
+        LowSoundCheck();
+
+    if (p_smk->field_420 != -1)
+    {
+        struct SmackSndTrk *p_sstrk;
+
+        if ((p_smk->field_424 == 0) || (p_smk->field_428 != 0)) {
+            return 0;
+        }
+        p_sstrk = p_smk->Unkn404PerTrack[p_smk->field_420];
+        if (LowSoundPlayed(p_sstrk) >= p_sstrk->field_20 >> 7) {
+            p_smk->field_424 = 0;
+            return 0;
+        }
+        backgroundload(p_smk);
+        return 1;
+    }
+    if (p_smk->field_3F8 != 0) {
+      return 0;
+    }
+
+    last_time = p_smk->field_3FC;
+    curr_time = 100 * SmackTimerRead();
+    if (last_time == (uint32_t)-1) {
+        p_smk->field_3FC = p_smk->MS100PerFrame + curr_time;
+        backgroundload(p_smk);
+        return 1;
+    }
+    if (curr_time < last_time) {
+        backgroundload(p_smk);
+        return 1;
+    }
+
+    tm_per_frame = p_smk->MS100PerFrame;
+    p_smk->field_3FC = last_time + tm_per_frame;
+    if (curr_time - (last_time + tm_per_frame) > tm_per_frame)
+        p_smk->field_3FC = curr_time + tm_per_frame;
+    if (p_smk->MS100PerFrame != 0)
+        p_smk->field_3F8 = 1;
+
+    return 0;
 }
 
 void RADAPI SMACKCLOSE(struct Smack *p_smk)
