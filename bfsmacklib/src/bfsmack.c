@@ -118,6 +118,68 @@ uint8_t GetFirstTrack(u32 *p_a1)
 }
 
 
+int32_t timeframe(struct Smack *p_smk)
+{
+    uint32_t curr_time, frame_start_time;
+
+    frame_start_time = p_smk->FrameStartTime;
+    curr_time = -1;
+    if (frame_start_time != 0)
+    {
+        uint32_t frame_time, slowest_frame_time;
+
+        curr_time = SmackTimerRead();
+        slowest_frame_time = p_smk->SlowestFrameTime;
+        frame_time = curr_time - p_smk->FrameStartTime;
+        p_smk->FrameStartTime = 0;
+        if (frame_time <= slowest_frame_time)
+        {
+            if ((frame_time > p_smk->Slowest2FrameTime) &&
+              (p_smk->SlowestFrameNum != p_smk->CurrFrameNum))
+            {
+                p_smk->Slowest2FrameTime = frame_time;
+                p_smk->Slowest2FrameNum = p_smk->CurrFrameNum;
+            }
+        }
+        else
+        {
+            if (p_smk->SlowestFrameNum != p_smk->CurrFrameNum)
+            {
+                p_smk->Slowest2FrameTime = p_smk->SlowestFrameTime;
+                p_smk->Slowest2FrameNum = p_smk->SlowestFrameNum;
+                p_smk->SlowestFrameNum = p_smk->CurrFrameNum;
+            }
+            p_smk->SlowestFrameTime = frame_time;
+        }
+    }
+    if ( p_smk->BlitStartTime != 0)
+    {
+        int32_t curr_tm_delta;
+        uint32_t total_time;
+
+        if (curr_time == (uint32_t)-1)
+            curr_time = SmackTimerRead();
+        total_time = p_smk->TotalBlitTime;
+        curr_tm_delta = curr_time - p_smk->BlitStartTime;
+        p_smk->BlitStartTime = 0;
+        p_smk->TotalBlitTime = curr_tm_delta + total_time;
+    }
+    if (p_smk->DecompStartTime != 0)
+    {
+        int32_t curr_tm_delta;
+        uint32_t total_time;
+
+        if (curr_time == (uint32_t)-1)
+            curr_time = SmackTimerRead();
+        total_time = p_smk->TotalDecompTime;
+        curr_tm_delta = curr_time - p_smk->DecompStartTime;
+        p_smk->DecompStartTime = 0;
+        p_smk->TotalDecompTime = total_time + curr_tm_delta;
+        curr_time = curr_tm_delta;
+    }
+    return curr_time;
+}
+
 uint8_t soundopen(struct Smack *p_smk, uint8_t track)
 {
 #if 1

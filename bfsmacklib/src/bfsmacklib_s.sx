@@ -7960,7 +7960,7 @@ GLOBAL_FUNC(ASM_SMACKNEXTFRAME)
 		call   *EXPORT_SYMBOL(LowSoundCheckAddr)
 	jump_fd4ed:
 		mov    %esi,%eax
-		call   timeframe_
+		call   ac_timeframe
 		mov    0x370(%esi),%edx
 		mov    0x370(%esi),%ecx
 		mov    0x3b8(%esi),%ebx
@@ -7996,7 +7996,7 @@ GLOBAL_FUNC(ASM_SMACKNEXTFRAME)
 
 
 /*----------------------------------------------------------------*/
-timeframe_:	/* 0x0FD680 */
+GLOBAL_FUNC(ASM_timeframe)	/* 0x0FD680 */
 /*----------------------------------------------------------------*/
 		push   %ebx
 		push   %ecx
