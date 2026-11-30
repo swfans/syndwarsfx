@@ -23,8 +23,16 @@
 #include "bfmath.h"
 #include "bfutility.h"
 #include "bigmap.h"
+#include "building.h"
 #include "thing.h"
+#include "tngcolisn.h"
+#include "frame_sprani.h"
+#include "sound.h"
 #include "swlog.h"
+#include "vehicle.h"
+#include "people.h"
+#include "cybmod.h"
+#include <stdlib.h>
 /******************************************************************************/
 
 #pragma pack(1)
@@ -391,24 +399,6 @@ void unused_func_025(short a1, short a2, short a3)
         : : "a" (a1), "d" (a2), "b" (a3));
 }
 
-void do_shockwave(int x, int y, int z, int radius, int intensity, struct Thing *p_owner)
-{
-    // Pushed through a register holding them: a "g" operand may be placed
-    // relative to the stack pointer, which each push moves.
-    int stkargs[2];
-
-    stkargs[0] = (int)(intptr_t)intensity;
-    stkargs[1] = (int)(intptr_t)p_owner;
-
-    asm volatile (
-      "push 4(%4)\n"
-      "push 0(%4)\n"
-      "call ASM_do_shockwave\n"
-        : : "a" (x), "d" (y), "b" (z), "c" (radius), "S" (stkargs)
-        : "cc", "memory");
-}
-
-
 void do_shockwave_building(int dist, int intensity, struct Thing *p_thing, struct Thing *p_owner)
 {
     asm volatile (
@@ -469,4 +459,214 @@ void do_shockwave_scale_effect(int dx, int dz, int dist, int intensity,
         : : "a" (dx), "d" (dz), "b" (dist), "c" (intensity), "S" (stkargs)
         : "cc", "memory");
 }
+
+void do_shockwave_on_col_vects(short tile_x, short tile_z, int intensity, struct Thing *p_owner)
+{
+    struct MyMapElement *p_mapel;
+    short col_vect_obj;
+
+    p_mapel = &game_my_big_map[tile_z * MAP_TILE_WIDTH + tile_x];
+    col_vect_obj = game_col_vects_list[p_mapel->ColHead].Object;
+
+    if (col_vect_obj > 0)
+    {
+        struct Thing *p_thing;
+
+        if (col_vect_obj >= THINGS_LIMIT) {
+            LOGERR("Outranged thing owns col-vect: index %d", (int)col_vect_obj);
+            return;
+        }
+
+        p_thing = &things[col_vect_obj];
+
+        if (p_thing->Type == TT_BUILDING) {
+            do_shockwave_building(512, intensity, p_thing, p_owner);
+        } else {
+            del_thing_vectors_from_mapwho(p_mapel, col_vect_obj);
+        }
+    }
+}
+
+void do_shockwave_on_mapwho(short tile_x, short tile_z, MapCoord x, MapCoord y, MapCoord z,
+  int radius, int intensity, struct Thing *p_owner, TbBool dropped_only)
+{
+    struct MyMapElement *p_mapel;
+    ThingIdx child;
+
+    p_mapel = &game_my_big_map[tile_z * MAP_TILE_WIDTH + tile_x];
+
+    child = p_mapel->Child;
+    while (child != 0)
+    {
+        if (child > 0)
+        {
+            struct Thing *p_thing;
+
+            p_thing = &things[child];
+
+            if (!dropped_only)
+            {
+                if ((p_thing->Type == TT_PERSON) && (p_thing->State != PerSt_PERSON_BURNING)
+                  && ((p_thing->Flag & TngF_Destroyed) == 0))
+                {
+                    int dx, dy, dz, dist;
+
+                    dy = PRCCOORD_TO_MAPCOORD(p_thing->Y) - y;
+                    if ((dy < 85) && (dy > -85))
+                    {
+                        dx = PRCCOORD_TO_MAPCOORD(p_thing->X) - x;
+                        dz = PRCCOORD_TO_MAPCOORD(p_thing->Z) - z;
+                        dist = (abs(dx) >= abs(dz)) ?
+                          abs(dx) + (abs(dz) >> 1) : abs(dz) + (abs(dx) >> 1);
+                        if (dist < p_thing->Radius + radius)
+                            do_shockwave_person(dx, dz, dist, intensity, p_thing, p_owner);
+                    }
+                }
+
+                if (((p_thing->Type == TT_VEHICLE)
+                      || ((p_thing->Type == TT_BUILDING) && (p_thing->SubType == SubTT_BLD_MGUN)))
+                  && (p_thing->State != 0xD))
+                {
+                    int dx, dy, dz, dist;
+
+                    dy = PRCCOORD_TO_MAPCOORD(p_thing->Y) - y;
+                    if ((dy < 185) && (dy > -185))
+                    {
+                        dx = PRCCOORD_TO_MAPCOORD(p_thing->X) - x;
+                        dz = PRCCOORD_TO_MAPCOORD(p_thing->Z) - z;
+                        dist = (abs(dx) >= abs(dz)) ?
+                          abs(dx) + (abs(dz) >> 1) : abs(dz) + (abs(dx) >> 1);
+                        if (dist < p_thing->Radius + radius)
+                            do_shockwave_vehicle(dx, dz, dist, intensity, p_thing, p_owner);
+                    }
+                }
+
+                if ((p_thing->Type == TT_MINE) && (p_thing->SubType == 0x30)
+                  && ((p_thing->Flag & TngF_Destroyed) == 0) && (p_thing->State != 0xD))
+                {
+                    int dx, dz, dist, force;
+
+                    dx = PRCCOORD_TO_MAPCOORD(p_thing->X) - x;
+                    dz = PRCCOORD_TO_MAPCOORD(p_thing->Z) - z;
+                    dist = (abs(dx) >= abs(dz)) ?
+                      abs(dx) + (abs(dz) >> 1) : abs(dz) + (abs(dx) >> 1);
+                    force = (radius - dist) * intensity / radius;
+                    if (force > 0)
+                    {
+                        p_thing->Health -= intensity;
+                        if (p_thing->Health <= 0)
+                        {
+                            play_dist_sample(p_thing, 0x25, 0x7F, 0x40, 0x64, 0, 3);
+                            bang_new4(p_thing->X, p_thing->Y, p_thing->Z, 20);
+                            p_thing->State = 0xD;
+                            p_thing->Flag |= TngF_Destroyed;
+                            p_thing->StartFrame = 1069;
+                            p_thing->Frame = nstart_ani[p_thing->StartFrame];
+                        }
+                    }
+                }
+            }
+            child = p_thing->Next;
+        }
+        else
+        {
+            struct SimpleThing *p_sthing;
+
+            p_sthing = &sthings[child];
+
+            if (!dropped_only && (p_sthing->Type == SmTT_SCALE_EFFECT))
+            {
+                int dx, dy, dz, dist;
+
+                dy = PRCCOORD_TO_MAPCOORD(p_sthing->Y) - y;
+                if ((dy < 185) && (dy > -185))
+                {
+                    dx = PRCCOORD_TO_MAPCOORD(p_sthing->X) - x;
+                    dz = PRCCOORD_TO_MAPCOORD(p_sthing->Z) - z;
+                    dist = (abs(dx) >= abs(dz)) ?
+                      abs(dx) + (abs(dz) >> 1) : abs(dz) + (abs(dx) >> 1);
+                    if (dist < p_sthing->Radius + radius)
+                        do_shockwave_scale_effect(dx, dz, dist, intensity, p_sthing, NULL);
+                }
+            }
+
+            if (((p_sthing->Type == SmTT_DROPPED_ITEM) && (p_sthing->SubType == 0xD))
+              || (p_sthing->SubType == 0xC))
+            {
+                int dx, dy, dz, dist;
+
+                dy = PRCCOORD_TO_MAPCOORD(p_sthing->Y) - y;
+                if ((dy < 185) && (dy > -185))
+                {
+                    dx = PRCCOORD_TO_MAPCOORD(p_sthing->X) - x;
+                    dz = PRCCOORD_TO_MAPCOORD(p_sthing->Z) - z;
+                    dist = (abs(dx) >= abs(dz)) ?
+                      abs(dx) + (abs(dz) >> 1) : abs(dz) + (abs(dx) >> 1);
+                    if (dist < p_sthing->Radius + radius)
+                    {
+                        p_sthing->Flag |= 0x040000;
+                        if (p_sthing->Timer1 == 999)
+                            p_sthing->Timer1 = 140;
+                    }
+                }
+            }
+            child = p_sthing->Next;
+        }
+    }
+}
+
+void do_shockwave(int x, int y, int z, int radius, int intensity, struct Thing *p_owner)
+{
+#if 0
+    // Pushed through a register holding them: a "g" operand may be placed
+    // relative to the stack pointer, which each push moves.
+    int stkargs[2];
+
+    stkargs[0] = (int)(intptr_t)intensity;
+    stkargs[1] = (int)(intptr_t)p_owner;
+
+    asm volatile (
+      "push 4(%4)\n"
+      "push 0(%4)\n"
+      "call ASM_do_shockwave\n"
+        : : "a" (x), "d" (y), "b" (z), "c" (radius), "S" (stkargs)
+        : "cc", "memory");
+#endif
+    TbBool dropped_only;
+    int tile_radius;
+    int tile_cent_x, tile_cent_z;
+    int tl_x, tl_z;
+
+    dropped_only = 0;
+    if (radius < 0) {
+        dropped_only = 1;
+        radius = -radius;
+    }
+    tile_radius = radius >> 8;
+    if (tile_radius < 1)
+        tile_radius = 1;
+
+    tile_cent_x = MAPCOORD_TO_TILE(x);
+    tile_cent_z = MAPCOORD_TO_TILE(z);
+
+    for (tl_x = tile_cent_x - tile_radius; tl_x <= tile_cent_x + tile_radius; tl_x++)
+    {
+        if ((tl_x <= 0) || (tl_x >= MAP_TILE_WIDTH))
+            continue;
+
+        for (tl_z = tile_cent_z - tile_radius; tl_z <= tile_cent_z + tile_radius; tl_z++)
+        {
+            if ((tl_z <= 0) || (tl_z >= MAP_TILE_HEIGHT))
+                continue;
+
+            if (!dropped_only)
+            {
+                do_shockwave_on_col_vects(tl_x, tl_z, intensity, p_owner);
+            }
+
+            do_shockwave_on_mapwho(tl_x, tl_z, x, y, z, radius, intensity, p_owner, dropped_only);
+        }
+    }
+}
+
 /******************************************************************************/
