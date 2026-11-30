@@ -401,19 +401,33 @@ void unused_func_025(short a1, short a2, short a3)
 
 void do_shockwave_building(int dist, int intensity, struct Thing *p_thing, struct Thing *p_owner)
 {
+#if 0
     asm volatile (
       "call ASM_do_shockwave_building\n"
         : : "a" (dist), "d" (intensity), "b" (p_thing), "c" (p_owner));
+#endif
+    (void)dist;
+    (void)p_owner;
+
+    if ((p_thing->Flag & TngF_Destroyed) != 0)
+        return;
+
+    p_thing->Health -= (short)(intensity >> 4);
+    if (p_thing->Health >= 0)
+        return;
+
+    collapse_building(p_thing->X >> 8, p_thing->Y >> 8, p_thing->Z >> 8, p_thing);
 }
 
 void do_shockwave_vehicle(int dx, int dz, int dist, int intensity,
-  struct Thing *p_vevicle, struct Thing *p_owner)
+  struct Thing *p_vehicle, struct Thing *p_owner)
 {
+#if 0
     // Pushed through a register holding them: a "g" operand may be placed
     // relative to the stack pointer, which each push moves.
     int stkargs[2];
 
-    stkargs[0] = (int)(intptr_t)p_vevicle;
+    stkargs[0] = (int)(intptr_t)p_vehicle;
     stkargs[1] = (int)(intptr_t)p_owner;
 
     asm volatile (
@@ -422,11 +436,42 @@ void do_shockwave_vehicle(int dx, int dz, int dist, int intensity,
       "call ASM_do_shockwave_vehicle\n"
         : : "a" (dx), "d" (dz), "b" (dist), "c" (intensity), "S" (stkargs)
         : "cc", "memory");
+#endif
+    int damage;
+    int dist_fact;
+
+    (void)dx;
+    (void)dz;
+    (void)p_owner;
+
+    if ((p_vehicle->Flag & TngF_Destroyed) != 0)
+        return;
+
+    damage = intensity;
+    dist_fact = dist >> 7;
+    dist_fact *= dist_fact;
+    if (dist_fact > 0)
+        damage = intensity / dist_fact;
+
+    if (p_vehicle->SubType == SubTT_VEH_TANK)
+        damage >>= 1;
+
+    p_vehicle->Health -= damage;
+
+    p_vehicle->U.UVehicle.RecoilTimer = 10;
+    if (p_vehicle->Health <= 0)
+    {
+        if (p_vehicle->Type == TT_VEHICLE)
+            start_crashing(p_vehicle);
+        else
+            init_mgun_explode(p_vehicle);
+    }
 }
 
 void do_shockwave_person(int dx, int dz, int dist, int intensity,
   struct Thing *p_person, struct Thing *p_owner)
 {
+#if 0
     // Pushed through a register holding them: a "g" operand may be placed
     // relative to the stack pointer, which each push moves.
     int stkargs[2];
@@ -440,11 +485,61 @@ void do_shockwave_person(int dx, int dz, int dist, int intensity,
       "call ASM_do_shockwave_person\n"
         : : "a" (dx), "d" (dz), "b" (dist), "c" (intensity), "S" (stkargs)
         : "cc", "memory");
+#endif
+    int damage;
+    int dist_fact;
+
+    if ((p_person->Flag & TngF_Destroyed) != 0)
+        return;
+
+    damage = intensity;
+    dist_fact = dist >> 7;
+    dist_fact *= dist_fact;
+    if (dist_fact > 0)
+        damage = intensity / dist_fact;
+
+    // Chest cybernetics of level 4 or higher provide full shockwave protection
+    if (cybmod_chest_level(&p_person->U.UPerson.UMod) < 4)
+        p_person->Health -= damage;
+
+    if (p_person->Type == TT_MINE)
+    {
+        // A mine caught in the blast detonates itself instead of just dying
+        if (p_person->Health < 0)
+        {
+            play_dist_ssample((struct SimpleThing *)p_person, 0x25, 0x7F, 0x40, 100, 0, 3);
+            bang_new4(p_person->X, p_person->Y >> 8, p_person->Z, 20);
+            remove_thing(p_person->ThingOffset);
+            delete_node(p_person);
+        }
+        return;
+    }
+
+    p_person->U.UPerson.ShieldEnergy = 0;
+
+    if (p_person->Health < 0)
+    {
+        person_update_kill_stats(p_owner, p_person);
+        set_person_dead(p_person, ANIM_PERS_LAY_DOWN);
+    }
+    else if ((p_person->Flag2 & TgF2_KnockedOut) == 0)
+    {
+        // If the blast center coincides with the person, pick a random
+        // direction for the recoil instead of an undefined (zero) one
+        if ((dx == 0) && (dz == 0))
+        {
+            dx = (int)(LbRandomAnyShort() & 0x1FF) - 256;
+            dz = (int)(LbRandomAnyShort() & 0x1FF) - 256;
+        }
+        init_recoil(p_person, (short)dx, 0, (short)dz, 0);
+        p_person->U.UPerson.RecoilTimer = 10;
+    }
 }
 
 void do_shockwave_scale_effect(int dx, int dz, int dist, int intensity,
   struct SimpleThing *p_sthing, struct Thing *p_owner)
 {
+#if 0
     // Pushed through a register holding them: a "g" operand may be placed
     // relative to the stack pointer, which each push moves.
     int stkargs[2];
@@ -458,6 +553,23 @@ void do_shockwave_scale_effect(int dx, int dz, int dist, int intensity,
       "call ASM_do_shockwave_scale_effect\n"
         : : "a" (dx), "d" (dz), "b" (dist), "c" (intensity), "S" (stkargs)
         : "cc", "memory");
+#endif
+    int damage;
+    int dist_fact;
+
+    (void)p_owner;
+
+    if (intensity > 2000)
+        intensity = 2000;
+
+    damage = intensity;
+    dist_fact = dist >> 5;
+    dist_fact *= dist_fact;
+    if (dist_fact > 0)
+        damage = intensity / dist_fact;
+
+    p_sthing->U.UEffect.VX += (dx * damage) >> 3;
+    p_sthing->U.UEffect.VY += (dz * damage) >> 3;
 }
 
 void do_shockwave_on_col_vects(short tile_x, short tile_z, int intensity, struct Thing *p_owner)
