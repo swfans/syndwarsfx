@@ -82,6 +82,10 @@ TbBool LbWindowsControl(void);
  */
 TbResult LbRegisterIdleHandler(TbIdleControl cb);
 
+/** Remove a previously registered handler executed during LbWindowsControl().
+ */
+TbResult LbUnregisterIdleHandler(TbIdleControl cb);
+
 #ifdef __cplusplus
 };
 #endif

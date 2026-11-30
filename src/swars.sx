@@ -270,7 +270,6 @@
 .global EXPORT_SYMBOL(network_players);	/* 0x1C5B58 */
 .global EXPORT_SYMBOL(net_player_colours);	/* 0x1C5C30 */
 .global EXPORT_SYMBOL(group_factions);	/* 0x1C5C38 */
-.global EXPORT_SYMBOL(net_host_player_no);	/* 0x1C6D49 */
 .global EXPORT_SYMBOL(login_name);		/* 0x1C6D4C */
 .global EXPORT_SYMBOL(background_type);	/* 0x1C6DEC */
 .global EXPORT_SYMBOL(global_date);		/* 0x1C6DF0 */
@@ -35569,7 +35568,7 @@ GLOBAL_FUNC(ASM_do_shockwave)	/* 0x05B598 */
 		mov    0xaa(%esp),%edx
 		mov    %esi,%eax
 		sar    $0x10,%edx
-		call   del_thing_vectors_from_mapwho
+		call   ac_del_thing_vectors_from_mapwho
 		jmp    jump_5b76f
 	jump_5b74c:
 		xor    %ebx,%ebx
@@ -40158,7 +40157,7 @@ GLOBAL_FUNC(ASM_thin_wall_around_object_rm)	/* 0x5f0e0 */
 
 
 /*----------------------------------------------------------------*/
-del_thing_vectors_from_mapwho:	/* 0x05F6E4 */
+GLOBAL_FUNC(ASM_del_thing_vectors_from_mapwho)	/* 0x05F6E4 */
 /*----------------------------------------------------------------*/
 		push   %ebx
 		push   %ecx
@@ -45324,7 +45323,7 @@ GLOBAL_FUNC(ASM_explode_thing_building)	/* 0x063F34 */
 		mov    0xce(%esp),%edx
 		mov    %ebx,%eax
 		sar    $0x10,%edx
-		call   del_thing_vectors_from_mapwho
+		call   ac_del_thing_vectors_from_mapwho
 		test   %eax,%eax
 		jne    jump_647ec
 		mov    0x38(%esp),%edx
@@ -83876,7 +83875,7 @@ GLOBAL_FUNC(ASM_my_preprocess_text)	/* 0x0A35AC */
 		call   ac_memmove
 		xor    %eax,%eax
 	jump_a3643:
-		mov    EXPORT_SYMBOL(net_host_player_no)(%eax),%edx
+		mov    EXPORT_SYMBOL(login_name)-3(%eax),%edx
 		sar    $0x18,%edx
 		test   %edx,%edx
 		je     jump_a35f4

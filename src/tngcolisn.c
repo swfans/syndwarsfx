@@ -193,6 +193,49 @@ static void dynamic_add_collision_to_single_mapwho(short x, short z,
     p_mapel->ColHead = new_idx;
 }
 
+/** Removes all ColVectList entries referencing given thing from the chain
+ * of the given map element, moving them onto the free list.
+ *
+ * @return Returns 1 if an entry was found and removed, 0 if the thing
+ *     wasn't referenced within that map element's chain.
+ */
+int del_thing_vectors_from_mapwho(struct MyMapElement *p_mapel, ThingIdx thing)
+{
+#if 0
+    int ret;
+    asm volatile (
+      "call ASM_del_thing_vectors_from_mapwho\n"
+        : "=r" (ret) : "a" (p_mapel), "d" (thing));
+    return ret;
+#endif
+    ushort prev_idx;
+    ushort curr_idx;
+
+    prev_idx = 0;
+    curr_idx = p_mapel->ColHead;
+    while (curr_idx != 0)
+    {
+        struct ColVectList *p_cvlist;
+        ushort next_idx;
+
+        p_cvlist = &game_col_vects_list[curr_idx];
+        next_idx = p_cvlist->NextColList;
+        if (p_cvlist->Object == thing)
+        {
+            if (prev_idx != 0)
+                game_col_vects_list[prev_idx].NextColList = next_idx;
+            else
+                p_mapel->ColHead = next_idx & 0x7FFF;
+            p_cvlist->NextColList = link__MapColListEmptyHead;
+            link__MapColListEmptyHead = curr_idx;
+            return 1;
+        }
+        prev_idx = curr_idx;
+        curr_idx = next_idx & 0x7FFF;
+    }
+    return 0;
+}
+
 ushort dynamic_insert_vect(s32 x1, s32 y1, s32 z1, s32 x2,
   s32 y2, s32 z2, short owner, ubyte vtype)
 {

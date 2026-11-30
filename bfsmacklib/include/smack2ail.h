@@ -34,7 +34,10 @@ extern "C" {
 
 void * RADAPI RADMALLOC(uint32_t size);
 void RADAPI RADFREE(void *mem_ptr);
+
 uint32_t RADAPI SmackTimerRead(void);
+void RADAPI LowSoundCheck(void);
+uint32_t RADAPI LowSoundPlayed(struct SmackSndTrk *p_sstrk);
 
 /** Link Smacker audio output to AIL library interface.
  *

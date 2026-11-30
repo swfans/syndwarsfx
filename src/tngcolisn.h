@@ -20,6 +20,7 @@
 #define TNGCOLISN_H
 
 #include "bftypes.h"
+#include "game_bstype.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -28,6 +29,7 @@ extern "C" {
 #pragma pack(1)
 
 struct Thing;
+struct MyMapElement;
 
 struct ColVect { // sizeof=14
   short X1;
@@ -65,6 +67,8 @@ extern ubyte debug_hud_collision;
 void set_dome_col(struct Thing *p_building, ubyte flag);
 
 void draw_engine_unk3_last(short x, short z);
+
+int del_thing_vectors_from_mapwho(struct MyMapElement *p_mapel, ThingIdx thing);
 
 /** Creates a new collision vector between given points.
  *

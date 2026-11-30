@@ -525,6 +525,15 @@ void person_init_plant_mine_fast(struct Thing *p_thing, short x, short y, short 
 void person_init_plant_mine(struct Thing *p_person, short x, short y, short z, int face);
 void set_person_dead(struct Thing *p_person, ushort anim_mode);
 
+/** Updates mission/scoring stats for a person killed by p_attacker.
+ */
+void person_update_kill_stats(struct Thing *p_attacker, struct Thing *p_victim);
+
+/** Applies a recoil/knockback impulse to a person, in the direction given
+ * by the (vx,vy,vz) vector.
+ */
+void init_recoil(struct Thing *p_person, short vx, short vy, short vz, ushort type);
+
 /** Selects a wielded weapon for the thing, or hides the weapon currently in hands.
  *
  * @param p_person The thing which will have current weapon switched.

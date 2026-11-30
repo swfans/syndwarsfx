@@ -7434,7 +7434,7 @@ GLOBAL_FUNC(ASM_SMACKWAIT)	/* 0x0FC3C0 */
 		pop    %esi
 		ret    $0x4
 	jump_fc3d1:
-		cmpl   $0x0,_sounds
+		cmpl   $0x0,EXPORT_SYMBOL(sounds)
 		je     jump_fc3e0
 		call   *EXPORT_SYMBOL(LowSoundCheckAddr)
 	jump_fc3e0:
@@ -7955,12 +7955,12 @@ GLOBAL_FUNC(ASM_SMACKNEXTFRAME)
 		mov    0xc(%esp),%esi
 		test   %esi,%esi
 		je     jump_fd56c
-		cmpl   $0x0,_sounds
+		cmpl   $0x0,EXPORT_SYMBOL(sounds)
 		je     jump_fd4ed
 		call   *EXPORT_SYMBOL(LowSoundCheckAddr)
 	jump_fd4ed:
 		mov    %esi,%eax
-		call   timeframe_
+		call   ac_timeframe
 		mov    0x370(%esi),%edx
 		mov    0x370(%esi),%ecx
 		mov    0x3b8(%esi),%ebx
@@ -7986,7 +7986,7 @@ GLOBAL_FUNC(ASM_SMACKNEXTFRAME)
 	jump_fd556:
 		mov    %esi,%eax
 		call   ac_setuptheframe
-		cmpl   $0x0,_sounds
+		cmpl   $0x0,EXPORT_SYMBOL(sounds)
 		je     jump_fd56c
 		call   *EXPORT_SYMBOL(LowSoundCheckAddr)
 	jump_fd56c:
@@ -7996,7 +7996,7 @@ GLOBAL_FUNC(ASM_SMACKNEXTFRAME)
 
 
 /*----------------------------------------------------------------*/
-timeframe_:	/* 0x0FD680 */
+GLOBAL_FUNC(ASM_timeframe)	/* 0x0FD680 */
 /*----------------------------------------------------------------*/
 		push   %ebx
 		push   %ecx
@@ -8135,7 +8135,7 @@ GLOBAL_FUNC(ASM_SMACKDOFRAME)	/* 0x0FD7A0 */
 		call   Unsmack
 		add    $0xc,%esp
 	jump_fd859:
-		cmpl   $0x0,_sounds
+		cmpl   $0x0,EXPORT_SYMBOL(sounds)
 		je     jump_fd868
 		call   *EXPORT_SYMBOL(LowSoundCheckAddr)
 	jump_fd868:
@@ -8265,7 +8265,7 @@ soundnext_:
 		mov    %edx,0x44(%eax)
 		test   %edx,%edx
 		jne    jump_fdb15
-		cmpl   $0x0,_sounds
+		cmpl   $0x0,EXPORT_SYMBOL(sounds)
 		je     jump_fd9dd
 		call   *EXPORT_SYMBOL(LowSoundCheckAddr)
 	jump_fd9dd:
@@ -8440,17 +8440,17 @@ GLOBAL_FUNC(ASM_SMACKCLOSE)
 		mov    0x404(%esi),%ebx
 		push   %ebx
 		call   ac_RADFREE
-		mov    _sounds,%ecx
+		mov    EXPORT_SYMBOL(sounds),%ecx
 		dec    %ecx
 		movl   $0x0,0x404(%esi)
-		mov    %ecx,_sounds
+		mov    %ecx,EXPORT_SYMBOL(sounds)
 	jump_fdb9f:
 		add    $0x4,%esi
 		cmp    %edi,%esi
 		jne    jump_fdb5d
 		movl   $0xffffffff,0x420(%ebp)
 	jump_fdbb0:
-		mov    _sounds,%esi
+		mov    EXPORT_SYMBOL(sounds),%esi
 		test   %esi,%esi
 		jne    jump_fdbd0
 		mov    _trackbuf,%edi
@@ -9416,10 +9416,10 @@ GLOBAL_FUNC(ASM_soundopen)
 		mov    0x10(%esp),%al
 		mov    %eax,0x420(%esi)
 	jump_fe957:
-		mov    _sounds,%ebp
+		mov    EXPORT_SYMBOL(sounds),%ebp
 		inc    %ebp
 		mov    $0x1,%al
-		mov    %ebp,_sounds
+		mov    %ebp,EXPORT_SYMBOL(sounds)
 	jump_fe966:
 		add    $0x14,%esp
 		pop    %ebp
@@ -9750,7 +9750,7 @@ GLOBAL_FUNC(ASM_gotoframe)
 		cmp    %esi,%edi
 		jb     jump_fed47
 	jump_fed59:
-		cmp    _sounds,%edx
+		cmp    EXPORT_SYMBOL(sounds),%edx
 		jne    jump_fedac
 		mov    %ebp,%edi
 		lea    0x1c(%ebp),%eax
@@ -9990,7 +9990,7 @@ GLOBAL_FUNC(ASM_blockread)
 		test   %edx,%edx
 		jne    jump_fefde
 	jump_ff0c6:
-		cmpl   $0x0,_sounds
+		cmpl   $0x0,EXPORT_SYMBOL(sounds)
 	jump_ff0cd:
 		je     jump_ff0d5
 		call   *EXPORT_SYMBOL(LowSoundCheckAddr)
@@ -10034,7 +10034,7 @@ GLOBAL_FUNC(ASM_blockread)
 		mov    0x444(%ebp),%edi
 		mov    %ecx,0x10(%esp)
 		add    %eax,%edi
-		mov    _sounds,%eax
+		mov    EXPORT_SYMBOL(sounds),%eax
 		mov    %edi,0x444(%ebp)
 		test   %eax,%eax
 		jmp    jump_ff0cd
@@ -10638,7 +10638,7 @@ GLOBAL (LowSoundOpenAddr)
 GLOBAL (LowSoundOffAddr)
 		.long	0x0
 
-_sounds:
+GLOBAL (sounds)
 		.long	0x0
 _trackbuf:
 		.long	0x0

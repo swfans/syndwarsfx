@@ -210,6 +210,20 @@ TbResult LbRegisterIdleHandler(TbIdleControl cb)
     return Lb_SUCCESS;
 }
 
+TbResult LbUnregisterIdleHandler(TbIdleControl cb)
+{
+    int n;
+
+    for (n=0; ; n++) {
+        if (n >= LB_IDLE_HANDLERS_MAX)
+            return Lb_FAIL;
+        if (lbIdleHandlers[n] == cb)
+            break;
+    }
+    lbIdleHandlers[n] = NULL;
+    return Lb_SUCCESS;
+}
+
 TbResult LbBaseReset(void)
 {
     lbLibInitialised = false;

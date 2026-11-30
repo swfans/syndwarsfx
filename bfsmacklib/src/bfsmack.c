@@ -50,6 +50,8 @@ extern ubyte byte_1E56DC[PALETTE_8b_SIZE];
 extern uint32_t simspeed;
 extern uint32_t forcerate;
 
+extern uint32_t sounds;
+
 #define __DS__ 0
 /******************************************************************************/
 
@@ -115,6 +117,68 @@ uint8_t GetFirstTrack(u32 *p_a1)
 #endif
 }
 
+
+int32_t timeframe(struct Smack *p_smk)
+{
+    uint32_t curr_time, frame_start_time;
+
+    frame_start_time = p_smk->FrameStartTime;
+    curr_time = -1;
+    if (frame_start_time != 0)
+    {
+        uint32_t frame_time, slowest_frame_time;
+
+        curr_time = SmackTimerRead();
+        slowest_frame_time = p_smk->SlowestFrameTime;
+        frame_time = curr_time - p_smk->FrameStartTime;
+        p_smk->FrameStartTime = 0;
+        if (frame_time <= slowest_frame_time)
+        {
+            if ((frame_time > p_smk->Slowest2FrameTime) &&
+              (p_smk->SlowestFrameNum != p_smk->CurrFrameNum))
+            {
+                p_smk->Slowest2FrameTime = frame_time;
+                p_smk->Slowest2FrameNum = p_smk->CurrFrameNum;
+            }
+        }
+        else
+        {
+            if (p_smk->SlowestFrameNum != p_smk->CurrFrameNum)
+            {
+                p_smk->Slowest2FrameTime = p_smk->SlowestFrameTime;
+                p_smk->Slowest2FrameNum = p_smk->SlowestFrameNum;
+                p_smk->SlowestFrameNum = p_smk->CurrFrameNum;
+            }
+            p_smk->SlowestFrameTime = frame_time;
+        }
+    }
+    if ( p_smk->BlitStartTime != 0)
+    {
+        int32_t curr_tm_delta;
+        uint32_t total_time;
+
+        if (curr_time == (uint32_t)-1)
+            curr_time = SmackTimerRead();
+        total_time = p_smk->TotalBlitTime;
+        curr_tm_delta = curr_time - p_smk->BlitStartTime;
+        p_smk->BlitStartTime = 0;
+        p_smk->TotalBlitTime = curr_tm_delta + total_time;
+    }
+    if (p_smk->DecompStartTime != 0)
+    {
+        int32_t curr_tm_delta;
+        uint32_t total_time;
+
+        if (curr_time == (uint32_t)-1)
+            curr_time = SmackTimerRead();
+        total_time = p_smk->TotalDecompTime;
+        curr_tm_delta = curr_time - p_smk->DecompStartTime;
+        p_smk->DecompStartTime = 0;
+        p_smk->TotalDecompTime = total_time + curr_tm_delta;
+        curr_time = curr_tm_delta;
+    }
+    return curr_time;
+}
 
 uint8_t soundopen(struct Smack *p_smk, uint8_t track)
 {
@@ -574,12 +638,60 @@ void RADAPI SMACKNEXTFRAME(struct Smack *p_smk)
 
 uint32_t RADAPI SMACKWAIT(struct Smack *p_smk)
 {
+#if 0
     uint32_t ret;
     asm volatile (
       "push %1\n"
       "call ASM_SMACKWAIT\n"
         : "=r" (ret) : "g" (p_smk));
     return ret;
+#endif
+    uint32_t last_time, curr_time, tm_per_frame;
+
+    if (p_smk == NULL)
+        return 0;
+    if (sounds != 0)
+        LowSoundCheck();
+
+    if (p_smk->field_420 != -1)
+    {
+        struct SmackSndTrk *p_sstrk;
+
+        if ((p_smk->field_424 == 0) || (p_smk->field_428 != 0)) {
+            return 0;
+        }
+        p_sstrk = p_smk->Unkn404PerTrack[p_smk->field_420];
+        if (LowSoundPlayed(p_sstrk) >= p_sstrk->field_20 >> 7) {
+            p_smk->field_424 = 0;
+            return 0;
+        }
+        backgroundload(p_smk);
+        return 1;
+    }
+    if (p_smk->field_3F8 != 0) {
+      return 0;
+    }
+
+    last_time = p_smk->field_3FC;
+    curr_time = 100 * SmackTimerRead();
+    if (last_time == (uint32_t)-1) {
+        p_smk->field_3FC = p_smk->MS100PerFrame + curr_time;
+        backgroundload(p_smk);
+        return 1;
+    }
+    if (curr_time < last_time) {
+        backgroundload(p_smk);
+        return 1;
+    }
+
+    tm_per_frame = p_smk->MS100PerFrame;
+    p_smk->field_3FC = last_time + tm_per_frame;
+    if (curr_time - (last_time + tm_per_frame) > tm_per_frame)
+        p_smk->field_3FC = curr_time + tm_per_frame;
+    if (p_smk->MS100PerFrame != 0)
+        p_smk->field_3F8 = 1;
+
+    return 0;
 }
 
 void RADAPI SMACKCLOSE(struct Smack *p_smk)
