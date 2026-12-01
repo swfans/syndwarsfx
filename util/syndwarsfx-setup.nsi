@@ -180,7 +180,7 @@ inst_music_go:
   File "${BUILDENV_UTIL_DIR}\libcdio_paranoia-2.dll"
   File "${BUILDENV_UTIL_DIR}\libwinpthread-1.dll"
   File "${BUILDENV_UTIL_DIR}\libiconv-2.dll"
-  File "${BUILDENV_UTIL_DIR}\libgcc_s_dw2-1.dll 
+  File "${BUILDENV_UTIL_DIR}\libgcc_s_dw2-1.dll" 
   File "${BUILDENV_UTIL_DIR}\oggenc.exe"
   File "${BUILDENV_UTIL_DIR}\libogg.dll"
   File "${BUILDENV_UTIL_DIR}\libvorbis.dll"
