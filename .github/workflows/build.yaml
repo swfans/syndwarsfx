@@ -304,6 +304,7 @@ jobs:
           cp -v /mingw32/bin/libcdio_paranoia-2.dll util-nsis/
           cp -v /mingw32/bin/libwinpthread-1.dll    util-nsis/
           cp -v /mingw32/bin/libiconv-2.dll         util-nsis/
+          cp -v /mingw32/bin/libgcc_s_dw2-1.dll     util-nsis/
 
       - name: Build installer
         uses: joncloud/makensis-action@v4.1
