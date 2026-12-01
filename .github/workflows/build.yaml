@@ -300,7 +300,7 @@ jobs:
           rm ../util-nsis.zip
           cp -v /mingw32/bin/cd-paranoia.exe        util-nsis/
           cp -v /mingw32/bin/libcdio_cdda-2.dll     util-nsis/
-          cp -v /mingw32/bin/libcdio-21.dll         util-nsis/
+          cp -v /mingw32/bin/libcdio-19.dll         util-nsis/
           cp -v /mingw32/bin/libcdio_paranoia-2.dll util-nsis/
           cp -v /mingw32/bin/libwinpthread-1.dll    util-nsis/
           cp -v /mingw32/bin/libiconv-2.dll         util-nsis/

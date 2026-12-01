@@ -176,7 +176,7 @@ inst_music_go:
   SetOutPath $PLUGINSDIR
   File "${BUILDENV_UTIL_DIR}\cd-paranoia.exe"
   File "${BUILDENV_UTIL_DIR}\libcdio_cdda-2.dll"
-  File "${BUILDENV_UTIL_DIR}\libcdio-21.dll"
+  File "${BUILDENV_UTIL_DIR}\libcdio-19.dll"
   File "${BUILDENV_UTIL_DIR}\libcdio_paranoia-2.dll"
   File "${BUILDENV_UTIL_DIR}\libwinpthread-1.dll"
   File "${BUILDENV_UTIL_DIR}\libiconv-2.dll"
