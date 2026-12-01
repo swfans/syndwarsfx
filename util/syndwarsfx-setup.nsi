@@ -1,7 +1,7 @@
 ; SyndWarsFX install script for NSIS-2
 ; Use it to generate SyndWarsFX installer
 ; Requires:
-; - Simple CD-DA Audio Track ripper by j00ru//vx (rip.exe+akrip32.dll)
+; - CDParanoia from xiph.org (CD-Paranoia.exe+accompanying DLLs)
 ; - OGG Encoder from Vorbis-tools (oggenc.exe+accompanying DLLs)
 ; - GoG ISO Ripper by Moburma (Gogisoripper.exe)
 ; - SyndWarsFX executable, shared libs, lang files and config files (syndwarsfx.exe+*.dll+conf/*+lang/*)
