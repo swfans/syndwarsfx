@@ -215,7 +215,7 @@ FunctionEnd
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
   !insertmacro MUI_DESCRIPTION_TEXT ${Section_0} "Install the Syndicate Wars game files"
-  !insertmacro MUI_DESCRIPTION_TEXT ${Section_1} "Extract the game's CD audio. Needed to have music in-game.$\r$\nIMPORTANT: do not use this option if installing from an iso image mounted in a virtual drive. You must rip the audio yourself in this case."
+  !insertmacro MUI_DESCRIPTION_TEXT ${Section_1} "Extract the game's CD audio. Needed to have music in-game."
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 Function SelectionPage
