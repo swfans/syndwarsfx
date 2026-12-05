@@ -164,6 +164,9 @@ jobs:
           pacman -U --noconfirm https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libogg-1.3.6-1-any.pkg.tar.zst
           pacman -U --noconfirm https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libvorbis-1.3.7-3-any.pkg.tar.zst
           pacman -U --noconfirm https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libpng-1.6.59-2-any.pkg.tar.zst
+          pacman -U --noconfirm https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libcddb-1.3.2-6-any.pkg.tar.zst
+          pacman -U --noconfirm https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libcdio-2.3.0-1-any.pkg.tar.zst
+          pacman -U --noconfirm https://repo.msys2.org/mingw/mingw32/mingw-w64-i686-libcdio-paranoia-10.2%2B2.0.2-1-any.pkg.tar.zst
 
       - name: Install python modules
         run: |
@@ -293,6 +296,13 @@ jobs:
           cd release
           unzip -q ../util-nsis.zip -d util-nsis
           rm ../util-nsis.zip
+          cp -v /mingw32/bin/cd-paranoia.exe        util-nsis/
+          cp -v /mingw32/bin/libcdio_cdda-2.dll     util-nsis/
+          cp -v /mingw32/bin/libcdio-19.dll         util-nsis/
+          cp -v /mingw32/bin/libcdio_paranoia-2.dll util-nsis/
+          cp -v /mingw32/bin/libwinpthread-1.dll    util-nsis/
+          cp -v /mingw32/bin/libiconv-2.dll         util-nsis/
+          cp -v /mingw32/bin/libgcc_s_dw2-1.dll     util-nsis/
 
       - name: Build installer
         uses: joncloud/makensis-action@v4.1
