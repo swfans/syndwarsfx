@@ -1,10 +1,3 @@
-I guess you made some bad choice. Now the game seg faults even when starting without any parameters.
-Well, i finally took the time to test and made a documentation for Debian 13.
-my final offer as additional documentation
-
-still crahes. im out. My change did fix the problem.
-
-
 # Portable Build Guide
 
 This guide walks you through creating a portable build of **SyndWarsFX**.
