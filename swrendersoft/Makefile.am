@@ -49,6 +49,7 @@ libswrender_a_SOURCES = \
   src/app_box.c \
   src/app_box_lt.c \
   src/app_box_tx.c \
+  src/app_box_ns.c \
   src/app_gengh.c \
   src/app_hvline_lt.c \
   src/app_spr_init.c \

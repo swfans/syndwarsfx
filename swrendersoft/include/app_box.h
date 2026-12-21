@@ -48,6 +48,8 @@ TbResult AppDrawVSlantBoxLowTransGrey(s32 X, s32 Y, s32 Width, s32 Height, TbPix
 TbResult AppDrawTexturedFlowSlantBox(s32 X, s32 Y, s32 Width, s32 Height,
   ubyte vecMode, ubyte brig, ubyte tmapNo, ushort nUa, ushort nVb);
 
+void AppDrawNoiseBox(s32 X, s32 Y, s32 Width, s32 Height);
+
 #ifdef __cplusplus
 };
 #endif
