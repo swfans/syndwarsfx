@@ -21,7 +21,19 @@
 
 #include <assert.h>
 
+#include "bfbox.h"
+#include "bfline.h"
+#include "bfscreen.h"
+#include "bftext.h"
+#include "bftringl.h"
+#include "bfscrcopy.h"
+#include "bfsprite.h"
+#include "poly.h"
+
 /******************************************************************************/
+
+struct DrawItemHolo *holo_draw_list = NULL;
+ushort holo_draw_index = 0;
 
 /******************************************************************************/
 
