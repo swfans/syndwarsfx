@@ -62,6 +62,7 @@
 #include "engincolour.h"
 #include "enginprops.h"
 #include "engintxtrmap.h"
+#include "holodrwlstx.h"
 
 #include "bat.h"
 #include "bmbang.h"
@@ -5081,7 +5082,7 @@ void show_menu_screen_st0(void)
         memload_city_prop_text = (char *)scratch_malloc_mem + pos;
         pos += memload_city_prop_text_len;
 
-        purple_draw_list = (struct PurpleDrawItem *)((ubyte *)scratch_malloc_mem + pos);
+        holo_draw_list = (struct DrawItemHolo *)((ubyte *)scratch_malloc_mem + pos);
     }
 
     load_city_data(0);

@@ -31,6 +31,8 @@
 #include "bfsprite.h"
 #include "poly.h"
 
+#include "holodrwlstx.h"
+
 #include "display.h"
 #include "guiboxes.h"
 #include "mydraw.h"
@@ -38,9 +40,6 @@
 /******************************************************************************/
 
 struct ScreenPoint proj_origin = {319, 269};
-
-struct PurpleDrawItem *purple_draw_list = NULL;
-ushort purple_draw_index = 0;
 
 struct ScreenPoint *hotspot_buffer = NULL;
 ushort hotspot_next = 1;
@@ -239,17 +238,17 @@ void screen_hotspot_add(int x, int y)
     hotspot_buffer[hs].Y = y;
 }
 
-static void draw_holo_box(struct DIBox *p_pdbox)
+static void holo_draw_box(struct DIHoloBox *p_diBox)
 {
     short x, y;
     short w, h;
 
-    x = p_pdbox->X;
-    y = p_pdbox->Y;
-    w = p_pdbox->Width;
-    h = p_pdbox->Height;
+    x = p_diBox->X;
+    y = p_diBox->Y;
+    w = p_diBox->Width;
+    h = p_diBox->Height;
 
-    LbDrawBox(x, y, w, h, p_pdbox->Colour);
+    LbDrawBox(x, y, w, h, p_diBox->Colour);
 
     if ((lbDisplay.DrawFlags & 0x8000) != 0)
     {
@@ -261,63 +260,63 @@ static void draw_holo_box(struct DIBox *p_pdbox)
     }
 }
 
-static void draw_holo_text(struct DIText *p_pdtext)
+static void holo_draw_text(struct DIHoloText *p_diText)
 {
     short x, y;
 
-    lbDisplay.DrawColour = p_pdtext->Colour;
-    lbFontPtr = p_pdtext->Font;
-    my_set_text_window(p_pdtext->WindowX, p_pdtext->WindowY,
-      p_pdtext->Width, p_pdtext->Height);
-    my_draw_text(p_pdtext->X, p_pdtext->Y,
-      p_pdtext->Text, p_pdtext->Line);
+    lbDisplay.DrawColour = p_diText->Colour;
+    lbFontPtr = p_diText->Font;
+    my_set_text_window(p_diText->WindowX, p_diText->WindowY,
+      p_diText->Width, p_diText->Height);
+    my_draw_text(p_diText->X, p_diText->Y,
+      p_diText->Text, p_diText->Line);
 
     if ((lbDisplay.DrawFlags & 0x8000) != 0)
     {
         short text_w;
         short shift_w, shift_h;
 
-        text_w = my_string_width(p_pdtext->Text);
-        if ((text_w >= p_pdtext->Width)
+        text_w = my_string_width(p_diText->Text);
+        if ((text_w >= p_diText->Width)
           || ((lbDisplay.DrawFlags & Lb_TEXT_HALIGN_CENTER)) != 0)
         {
-            x = p_pdtext->WindowX;
-            shift_w = p_pdtext->Width >> 1;
+            x = p_diText->WindowX;
+            shift_w = p_diText->Width >> 1;
         }
         else
         {
-            x = p_pdtext->X + p_pdtext->WindowX;
+            x = p_diText->X + p_diText->WindowX;
             shift_w = text_w >> 1;
         }
         shift_h = my_char_height('A') >> 1;
-        y = p_pdtext->WindowY + p_pdtext->Y;
+        y = p_diText->WindowY + p_diText->Y;
         screen_hotspot_add(x + shift_w, y + shift_h);
     }
 }
 
-static void draw_holo_copy_box(struct DIBox *p_pdbox)
+static void holo_draw_copy_box(struct DIHoloBox *p_diBox)
 {
     short x, y;
     short w, h;
 
-    x = p_pdbox->X;
-    y = p_pdbox->Y;
-    w = p_pdbox->Width;
-    h = p_pdbox->Height;
+    x = p_diBox->X;
+    y = p_diBox->Y;
+    w = p_diBox->Width;
+    h = p_diBox->Height;
 
     LbScreenCopyBox(lbDisplay.WScreen, back_buffer,
         x, y, x, y, w, h);
 }
 
-static void draw_holo_sprite(struct DISprite *p_pdsprite)
+static void holo_draw_sprite(struct DIHoloSprite *p_diSprite)
 {
     const struct TbSprite *p_spr;
     short x, y;
 
-    x = p_pdsprite->X;
-    y = p_pdsprite->Y;
-    p_spr = p_pdsprite->Sprite;
-    lbDisplay.DrawColour = p_pdsprite->Colour;
+    x = p_diSprite->X;
+    y = p_diSprite->Y;
+    p_spr = p_diSprite->Sprite;
+    lbDisplay.DrawColour = p_diSprite->Colour;
     if ((lbDisplay.DrawFlags & Lb_TEXT_ONE_COLOR) != 0)
         LbSpriteDrawOneColour(x, y, p_spr, lbDisplay.DrawColour);
     else
@@ -336,7 +335,7 @@ static void draw_holo_sprite(struct DISprite *p_pdsprite)
     }
 }
 
-static void draw_holo_trig(struct PolyPoint *p_ptA,
+static void holo_draw_trig(struct PolyPoint *p_ptA,
   struct PolyPoint *p_ptB, struct PolyPoint *p_ptC, TbPixel color)
 {
     vec_colour = color;
@@ -347,37 +346,37 @@ static void draw_holo_trig(struct PolyPoint *p_ptA,
         trig(p_ptA, p_ptC, p_ptB);
 }
 
-static void draw_holo_flic(struct DIFlic *p_pdflic)
+static void holo_draw_flic(struct DIHoloFlic *p_diFlic)
 {
     //TODO avoid function callbacks from render
-    p_pdflic->Function();
+    p_diFlic->Function();
 }
 
-static void draw_holo_line(struct DILine *p_pdline)
+static void holo_draw_line(struct DIHoloLine *p_diLine)
 {
-    LbDrawLine(p_pdline->X1, p_pdline->Y1,
-      p_pdline->X2, p_pdline->Y2, p_pdline->Colour);
+    LbDrawLine(p_diLine->X1, p_diLine->Y1,
+      p_diLine->X2, p_diLine->Y2, p_diLine->Colour);
 }
 
-static void draw_holo_hvline(struct DILine *p_pdline)
+static void holo_draw_hvline(struct DIHoloLine *p_diLine)
 {
-    LbDrawHVLine(p_pdline->X1, p_pdline->Y1,
-      p_pdline->X2, p_pdline->Y2, p_pdline->Colour);
+    LbDrawHVLine(p_diLine->X1, p_diLine->Y1,
+      p_diLine->X2, p_diLine->Y2, p_diLine->Colour);
 }
 
-static void draw_holo_triangle(struct DITriangle *p_pdtrngl)
+static void holo_draw_triangle(struct DIHoloTriangle *p_diTrngl)
 {
-    LbDrawTriangle(p_pdtrngl->X1, p_pdtrngl->Y1,
-      p_pdtrngl->X2, p_pdtrngl->Y2,
-      p_pdtrngl->X3, p_pdtrngl->Y3, p_pdtrngl->Colour);
+    LbDrawTriangle(p_diTrngl->X1, p_diTrngl->Y1,
+      p_diTrngl->X2, p_diTrngl->Y2,
+      p_diTrngl->X3, p_diTrngl->Y3, p_diTrngl->Colour);
 }
 
-static void draw_purple_drawitems(void)
+void holo_draw_drawitems(void)
 {
     struct PolyPoint point_a;
     struct PolyPoint point_c;
     struct PolyPoint point_b;
-    ushort pditm;
+    ushort ditm;
 
     point_a.X = proj_origin.X;
     point_a.Y = proj_origin.Y;
@@ -385,55 +384,55 @@ static void draw_purple_drawitems(void)
     point_c.S = 0x200000;
     point_b.S = 0x8000;
 
-    for (pditm = 0; pditm < purple_draw_index; pditm++)
+    for (ditm = 0; ditm < holo_draw_index; ditm++)
     {
-        struct PurpleDrawItem *p_pditem;
+        struct DrawItemHolo *p_ditem;
 
-        p_pditem = &purple_draw_list[pditm];
+        p_ditem = &holo_draw_list[ditm];
 
-        lbDisplay.DrawFlags = p_pditem->Flags;
+        lbDisplay.DrawFlags = p_ditem->Flags;
 
-        switch (p_pditem->Type)
+        switch (p_ditem->Type)
         {
-        case PuDT_BOX:
-            draw_holo_box(&p_pditem->U.Box);
+        case DIHoloT_BOX:
+            holo_draw_box(&p_ditem->U.Box);
             break;
-        case PuDT_TEXT:
-            draw_holo_text(&p_pditem->U.Text);
+        case DIHoloT_TEXT:
+            holo_draw_text(&p_ditem->U.Text);
             break;
-        case PuDT_UNK03:
+        case DIHoloT_UNK03:
             break;
-        case PuDT_COPYBOX:
-            draw_holo_copy_box(&p_pditem->U.Box);
+        case DIHoloT_COPYBOX:
+            holo_draw_copy_box(&p_ditem->U.Box);
             break;
-        case PuDT_SPRITE:
-            draw_holo_sprite(&p_pditem->U.Sprite);
+        case DIHoloT_SPRITE:
+            holo_draw_sprite(&p_ditem->U.Sprite);
             break;
-        case PuDT_HOLORAY:
-            point_c.X = p_pditem->U.Line.X1;
-            point_c.Y = p_pditem->U.Line.Y1;
-            point_b.X = p_pditem->U.Line.X2;
-            point_b.Y = p_pditem->U.Line.Y2;
-            draw_holo_trig(&point_a, &point_b, &point_c, p_pditem->U.Line.Colour);
+        case DIHoloT_HOLORAY:
+            point_c.X = p_ditem->U.Line.X1;
+            point_c.Y = p_ditem->U.Line.Y1;
+            point_b.X = p_ditem->U.Line.X2;
+            point_b.Y = p_ditem->U.Line.Y2;
+            holo_draw_trig(&point_a, &point_b, &point_c, p_ditem->U.Line.Colour);
             break;
-        case PuDT_FLIC:
-            draw_holo_flic(&p_pditem->U.Flic);
+        case DIHoloT_FLIC:
+            holo_draw_flic(&p_ditem->U.Flic);
             break;
-        case PuDT_NOISEBOX:
-            draw_noise_box(p_pditem->U.Box.X, p_pditem->U.Box.Y,
-              p_pditem->U.Box.Width, p_pditem->U.Box.Height);
+        case DIHoloT_NOISEBOX:
+            draw_noise_box(p_ditem->U.Box.X, p_ditem->U.Box.Y,
+              p_ditem->U.Box.Width, p_ditem->U.Box.Height);
             break;
-        case PuDT_LINE:
-            draw_holo_line(&p_pditem->U.Line);
+        case DIHoloT_LINE:
+            holo_draw_line(&p_ditem->U.Line);
             break;
-        case PuDT_HVLINE:
-            draw_holo_hvline(&p_pditem->U.Line);
+        case DIHoloT_HVLINE:
+            holo_draw_hvline(&p_ditem->U.Line);
             break;
-        case PuDT_TRIANGLE:
-            draw_holo_triangle(&p_pditem->U.Triangle);
+        case DIHoloT_TRIANGLE:
+            holo_draw_triangle(&p_ditem->U.Triangle);
             break;
-        case PuDT_HOTSPOT:
-            screen_hotspot_add(p_pditem->U.Hotspot.X, p_pditem->U.Hotspot.Y);
+        case DIHoloT_HOTSPOT:
+            screen_hotspot_add(p_ditem->U.Hotspot.X, p_ditem->U.Hotspot.Y);
             break;
         }
     }
@@ -447,8 +446,8 @@ void draw_purple_screen(void)
         lbDisplay.GraphicsScreenHeight);
     screen_hotspots_clear();
     vec_mode = RendVec_mode17;
-    draw_purple_drawitems();
-    purple_draw_index = 0;
+    holo_draw_drawitems();
+    holo_draw_index = 0;
     lbDisplay.DrawFlags = 0;
     // TODO Input should be separated from drawing
     input_screen_hotspots();

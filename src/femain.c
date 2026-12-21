@@ -32,6 +32,7 @@
 #include "app_gentab.h"
 #include "app_sprite.h"
 #include "engincolour.h"
+#include "holodrwlstx.h"
 
 #include "campaign.h"
 #include "display.h"
@@ -1091,7 +1092,7 @@ TbResult load_all_sprites_purple_mode(void)
     short max_detail;
 
     max_detail = 0;//UNKN_sprites_scale / 2;
-    p_buf = (ubyte *)&purple_draw_list[750];
+    p_buf = (ubyte *)&holo_draw_list[750];
     tret = Lb_OK;
 
     pinfo = &game_dirs[DirPlace_LangData];

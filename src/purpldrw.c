@@ -28,6 +28,8 @@
 #include "bfjoyst.h"
 #include "ssampply.h"
 
+#include "holodrwlstx.h"
+
 #include "display.h"
 #include "femain.h"
 #include "game.h"
@@ -74,10 +76,10 @@ static TbBool button_input_suppressed_by_modal_box(struct ScreenButton *p_btn)
 
 void draw_line_purple_list(int x1, int y1, int x2, int y2, int colour)
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
-    p_pditem = &purple_draw_list[purple_draw_index];
-    purple_draw_index++;
+    p_pditem = &holo_draw_list[holo_draw_index];
+    holo_draw_index++;
 
     p_pditem->U.Line.X1 = lbDisplay.GraphicsWindowX + x1;
     p_pditem->U.Line.Y1 = lbDisplay.GraphicsWindowY + y1;
@@ -87,17 +89,17 @@ void draw_line_purple_list(int x1, int y1, int x2, int y2, int colour)
     p_pditem->Flags = lbDisplay.DrawFlags;
 
     if ((x1 == x2) || (y1 == y2))
-        p_pditem->Type = PuDT_HVLINE;
+        p_pditem->Type = DIHoloT_HVLINE;
     else
-        p_pditem->Type = PuDT_LINE;
+        p_pditem->Type = DIHoloT_LINE;
 }
 
 void draw_box_purple_list(int x, int y, uint width, uint height, TbPixel colour)
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
-    p_pditem = &purple_draw_list[purple_draw_index];
-    purple_draw_index++;
+    p_pditem = &holo_draw_list[holo_draw_index];
+    holo_draw_index++;
 
     p_pditem->U.Box.X = lbDisplay.GraphicsWindowX + x;
     p_pditem->U.Box.Y = lbDisplay.GraphicsWindowY + y;
@@ -105,15 +107,15 @@ void draw_box_purple_list(int x, int y, uint width, uint height, TbPixel colour)
     p_pditem->U.Box.Colour = colour;
     p_pditem->U.Box.Height = height;
     p_pditem->Flags = lbDisplay.DrawFlags;
-    p_pditem->Type = PuDT_BOX;
+    p_pditem->Type = DIHoloT_BOX;
 }
 
 void draw_text_purple_list2(int x, int y, const char *text, ushort line)
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
-    p_pditem = &purple_draw_list[purple_draw_index];
-    purple_draw_index++;
+    p_pditem = &holo_draw_list[holo_draw_index];
+    holo_draw_index++;
 
     p_pditem->U.Text.X = x;
     p_pditem->U.Text.Y = y;
@@ -126,30 +128,30 @@ void draw_text_purple_list2(int x, int y, const char *text, ushort line)
     p_pditem->U.Text.Colour = lbDisplay.DrawColour;
     p_pditem->U.Text.Font = lbFontPtr;
     p_pditem->Flags = lbDisplay.DrawFlags;
-    p_pditem->Type = PuDT_TEXT;
+    p_pditem->Type = DIHoloT_TEXT;
 }
 
 void draw_sprite_purple_list(int x, int y, const struct TbSprite *p_sprite)
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
-    p_pditem = &purple_draw_list[purple_draw_index];
-    purple_draw_index++;
+    p_pditem = &holo_draw_list[holo_draw_index];
+    holo_draw_index++;
 
     p_pditem->U.Sprite.Sprite = p_sprite;
     p_pditem->U.Sprite.Colour = lbDisplay.DrawColour;
     p_pditem->Flags = lbDisplay.DrawFlags;
     p_pditem->U.Sprite.X = lbDisplay.GraphicsWindowX + x;
     p_pditem->U.Sprite.Y = lbDisplay.GraphicsWindowY + y;
-    p_pditem->Type = PuDT_SPRITE;
+    p_pditem->Type = DIHoloT_SPRITE;
 }
 
 void draw_trig_purple_list(int x2, int y2, int x3, int y3)
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
-    p_pditem = &purple_draw_list[purple_draw_index];
-    purple_draw_index++;
+    p_pditem = &holo_draw_list[holo_draw_index];
+    holo_draw_index++;
 
     p_pditem->U.Line.Colour = vec_colour;
     p_pditem->Flags = lbDisplay.DrawFlags;
@@ -157,15 +159,15 @@ void draw_trig_purple_list(int x2, int y2, int x3, int y3)
     p_pditem->U.Line.Y1 = lbDisplay.GraphicsWindowY + y2;
     p_pditem->U.Line.X2 = lbDisplay.GraphicsWindowX + x3;
     p_pditem->U.Line.Y2 = lbDisplay.GraphicsWindowY + y3;
-    p_pditem->Type = PuDT_HOLORAY;
+    p_pditem->Type = DIHoloT_HOLORAY;
 }
 
 void copy_box_purple_list(int x, int y, uint width, uint height)
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
-    p_pditem = &purple_draw_list[purple_draw_index];
-    purple_draw_index++;
+    p_pditem = &holo_draw_list[holo_draw_index];
+    holo_draw_index++;
 
     p_pditem->U.Box.Colour = 0;
     p_pditem->Flags = lbDisplay.DrawFlags;
@@ -173,19 +175,19 @@ void copy_box_purple_list(int x, int y, uint width, uint height)
     p_pditem->U.Box.Y = lbDisplay.GraphicsWindowY + y;
     p_pditem->U.Box.Width = width;
     p_pditem->U.Box.Height = height;
-    p_pditem->Type = PuDT_COPYBOX;
+    p_pditem->Type = DIHoloT_COPYBOX;
 }
 
 void draw_hotspot_purple_list(int x, int y)
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
-    p_pditem = &purple_draw_list[purple_draw_index];
-    purple_draw_index++;
+    p_pditem = &holo_draw_list[holo_draw_index];
+    holo_draw_index++;
 
     p_pditem->U.Hotspot.X = lbDisplay.GraphicsWindowX + x;
     p_pditem->U.Hotspot.Y = lbDisplay.GraphicsWindowY + y;
-    p_pditem->Type = PuDT_HOTSPOT;
+    p_pditem->Type = DIHoloT_HOTSPOT;
 }
 
 /** Draw flashy projector effect, part before vectors reach target point.
@@ -1646,10 +1648,10 @@ ubyte info_box_text(struct ScreenInfoBox *p_box)
 void draw_triangle_purple_list(int x1, int y1,
   int x2, int y2, int x3, int y3, TbPixel colour)
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
-    p_pditem = &purple_draw_list[purple_draw_index];
-    purple_draw_index++;
+    p_pditem = &holo_draw_list[holo_draw_index];
+    holo_draw_index++;
 
     p_pditem->U.Triangle.X1 = lbDisplay.GraphicsWindowX + x1;
     p_pditem->U.Triangle.Y1 = lbDisplay.GraphicsWindowY + y1;
@@ -1659,29 +1661,29 @@ void draw_triangle_purple_list(int x1, int y1,
     p_pditem->U.Triangle.Y3 = lbDisplay.GraphicsWindowY + y3;
     p_pditem->U.Triangle.Colour = colour;
     p_pditem->Flags = lbDisplay.DrawFlags;
-    p_pditem->Type = PuDT_TRIANGLE;
+    p_pditem->Type = DIHoloT_TRIANGLE;
 }
 
 void draw_flic_purple_list(void (*fn)())
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
-    p_pditem = &purple_draw_list[purple_draw_index];
-    purple_draw_index++;
+    p_pditem = &holo_draw_list[holo_draw_index];
+    holo_draw_index++;
 
     p_pditem->U.Flic.Function = fn;
     p_pditem->U.Flic.Colour = lbDisplay.DrawColour;
     p_pditem->Flags = lbDisplay.DrawFlags;
-    p_pditem->Type = PuDT_FLIC;
+    p_pditem->Type = DIHoloT_FLIC;
 }
 
 void draw_noise_box_purple_list(int x, int y, ulong width, ulong height)
 {
-    struct PurpleDrawItem *p_pditem;
+    struct DrawItemHolo *p_pditem;
 
     draw_box_purple_list(x, y, width, height, 0);
-    p_pditem = &purple_draw_list[purple_draw_index - 1];
-    p_pditem->Type = PuDT_NOISEBOX;
+    p_pditem = &holo_draw_list[holo_draw_index - 1];
+    p_pditem->Type = DIHoloT_NOISEBOX;
 }
 
 /******************************************************************************/
