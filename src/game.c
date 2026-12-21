@@ -69,7 +69,6 @@
 #include "devcreds.h"
 #include "svesa.h"
 #include "swlog.h"
-#include "bflib_vidraw.h"
 #include "bfjoyst.h"
 #include "ssampply.h"
 #include "matrix.h"

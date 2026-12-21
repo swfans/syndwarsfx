@@ -20,7 +20,6 @@
 
 #include <stdlib.h>
 #include "bfjoyst.h"
-#include "bflib_vidraw.h"
 #include "bfbox.h"
 #include "bfline.h"
 #include "bfmouse.h"
@@ -31,6 +30,7 @@
 #include "bfsprite.h"
 #include "poly.h"
 
+#include "app_box.h"
 #include "holodrwlstx.h"
 
 #include "display.h"
@@ -419,7 +419,7 @@ void holo_draw_drawitems(void)
             holo_draw_flic(&p_ditem->U.Flic);
             break;
         case DIHoloT_NOISEBOX:
-            draw_noise_box(p_ditem->U.Box.X, p_ditem->U.Box.Y,
+            AppDrawNoiseBox(p_ditem->U.Box.X, p_ditem->U.Box.Y,
               p_ditem->U.Box.Width, p_ditem->U.Box.Height);
             break;
         case DIHoloT_LINE:

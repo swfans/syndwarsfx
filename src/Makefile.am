@@ -4,8 +4,6 @@ bindir = $(prefix)/$(PACKAGE)
 MKW = $(PYTHON) $(top_srcdir)/util/mkwrappers
 
 syndwarsfx_SOURCES = \
-	bflib_vidraw.c \
-	bflib_vidraw.h \
 	bflib_vidraw_s.sx \
 	../bfsoundlib/src/ailssa.sx \
 	../bfariadne/include/trfringe.h \
