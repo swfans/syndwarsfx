@@ -28,46 +28,76 @@ extern "C" {
 
 struct TbSprite;
 
+/**
+ * Return byte size of a wide charcode which the given byte starts.
+ *
+ * @param chr the 8-bit char to check
+ * @return Length of the full character, in bytes.
+ */
+static inline ubyte LbTextCharcodeLen(ubyte chr)
+{
+    return 1;
+}
+
+/**
+ * Return the next code and advance by its byte length. Never cross end.
+ */
+static inline u32 LbFontNextChar(const char **cursor, const char *end)
+{
+    ushort code = (ubyte)*(*cursor)++;
+
+    switch (LbTextCharcodeLen(code))
+    {
+    case 2:
+        if ((!end || *cursor < end) && (ubyte)**cursor >= 0xa1 && (ubyte)**cursor <= 0xfe)
+            return (code << 8) | (ubyte)*(*cursor)++;
+        return '?';
+    case 1:
+    default:
+        return code;
+    }
+}
+
 /** Computes standard height of a line of text, in currently set font.
  */
-long LbTextLineHeight(void);
+int LbTextLineHeight(void);
 
 /** Computes height of a line of text, in currently set font.
  */
-long LbTextHeight(const char *text);
+int LbTextHeight(const char *text);
 
 /**
  * Computes width of a single character in current font.
  * For characters that do not have a sprite (like tab), returns 0.
  * The currently set font is used for the computations.
  */
-long LbTextCharWidth(const ulong chr);
+int LbTextCharWidth(const u32 chr);
 
 /**
  * Computes height of a single character in current font.
  * For characters that do not have a sprite (like tab), returns 0.
  * The currently set font is used for the computations.
  */
-long LbTextCharHeight(const ulong chr);
+int LbTextCharHeight(const u32 chr);
 
 /**
  * Computes width of a single character in given font.
  * For characters that do not have a sprite (like tab), returns 0.
  */
-long LbSprFontCharWidth(const struct TbSprite *font, const ulong chr);
+int LbSprFontCharWidth(const struct TbSprite *font, const u32 chr);
 
 /**
  * Computes height of a single character in given font.
  * For characters that do not have a sprite (like tab), returns 0.
  */
-long LbSprFontCharHeight(const struct TbSprite *font, const ulong chr);
+int LbSprFontCharHeight(const struct TbSprite *font, const u32 chr);
 
 /**
  * Returns sprite of a single character in given font.
  * For characters that do not have a sprite, returns NULL.
  */
 const struct TbSprite *LbFontCharSprite(const struct TbSprite *font,
-  const ulong chr);
+  const u32 chr);
 
 /**
  * Draws an underline below the character.

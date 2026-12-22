@@ -41,15 +41,6 @@
 ubyte lbSpacesPerTab;
 const struct TbSprite *lbFontPtr;
 
-/** @internal
- * Returns if the given char starts a wide charcode.
- * @param chr the 8-bit char to check
- */
-TbBool is_wide_charcode(ulong chr)
-{
-    return false;
-}
-
 TbBool LbIApplyControlCharToDrawSettings(const char **c)
 {
     ubyte chr;
@@ -125,11 +116,12 @@ void put_down_simpletext_sprites(const char *sbuf, const char *ebuf, long x, lon
 {
   const char *c;
   const struct TbSprite *spr;
-  ubyte chr;
+  u32 chr;
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
-    chr = (ubyte)(*c);
+    chr = LbFontNextChar(&c, ebuf);
+    c--;
     if (chr > 32)
     {
       spr = LbFontCharSprite(lbFontPtr,chr);
@@ -187,11 +179,12 @@ void put_down_simpletext_sprites_resized(const char *sbuf, const char *ebuf,
 {
   const char *c;
   const struct TbSprite *spr;
-  ubyte chr;
+  u32 chr;
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
-    chr = (ubyte)(*c);
+    chr = LbFontNextChar(&c, ebuf);
+    c--;
     if (chr > 32)
     {
       spr = LbFontCharSprite(lbFontPtr,chr);
@@ -265,7 +258,7 @@ TbBool LbIAlignMethodSet(ushort fdflags)
 int LbTextStringPartWidth(const char *text, int part)
 {
     const char *ebuf;
-    long chr;
+    u32 chr;
     int len;
     int max_len;
 
@@ -277,13 +270,8 @@ int LbTextStringPartWidth(const char *text, int part)
     {
         if (part <= 0) break;
         part--;
-        chr = (ubyte)*ebuf;
-        if (is_wide_charcode(chr))
-        {
-            ebuf++;
-            if (*ebuf == '\0') break;
-            chr = (chr << 8) + (ubyte)*ebuf;
-        }
+        chr = LbFontNextChar(&ebuf, NULL);
+        ebuf--;
         if (chr > 31)
         {
             len += LbTextCharWidth(chr);
@@ -325,13 +313,8 @@ int LbTextStringPartWidthResized(const char *text, int units_per_px, int part)
     {
         if (part <= 0) break;
         part--;
-        chr = (ubyte)*ebuf;
-        if (is_wide_charcode(chr))
-        {
-            ebuf++;
-            if (*ebuf == '\0') break;
-            chr = (chr << 8) + (ubyte)*ebuf;
-        }
+        chr = LbFontNextChar(&ebuf, NULL);
+        ebuf--;
         if (chr > 31)
         {
             len += LbTextCharWidth(chr) * units_per_px / 16;
@@ -360,12 +343,12 @@ int LbTextStringPartWidthResized(const char *text, int units_per_px, int part)
 
 int LbTextStringWidth(const char *text)
 {
-    return LbTextStringPartWidth(text, LONG_MAX);
+    return LbTextStringPartWidth(text, INT_MAX);
 }
 
 int LbTextStringWidthResized(const char *text, int units_per_px)
 {
-    return LbTextStringPartWidthResized(text, units_per_px, LONG_MAX);
+    return LbTextStringPartWidthResized(text, units_per_px, INT_MAX);
 }
 
 int LbSprFontWordWidth(const struct TbSprite *font, const char *text)
@@ -378,9 +361,9 @@ int LbSprFontWordWidth(const struct TbSprite *font, const char *text)
     len = 0;
     while ((*c != ' ') && (*c != '\t') && (*c != '\0') && (*c != '\r') && (*c != '\n'))
     {
-      if ((ubyte)(*c) > 32)
-        len += LbSprFontCharWidth(font, (ubyte)*c);
-      c++;
+      u32 chr = LbFontNextChar(&c, NULL);
+      if (chr > 32)
+        len += LbSprFontCharWidth(font, chr);
     }
     return len;
 }
@@ -416,7 +399,7 @@ int LbTextWrapStringHeightResized(int posx, int posy, int units_per_px, const ch
     s32 startx,starty;
     const char *ebuf;
     const char *prev_ebuf;
-    s32 chr;
+    u32 chr;
     s32 len;
     s32 w, h;
 
@@ -432,14 +415,9 @@ int LbTextWrapStringHeightResized(int posx, int posy, int units_per_px, const ch
     h = LbTextLineHeight() * units_per_px / 16;
     for (ebuf=text; *ebuf != '\0'; ebuf++)
     {
-        prev_ebuf=ebuf-1;
-        chr = (ubyte)*ebuf;
-        if (is_wide_charcode(chr))
-        {
-            ebuf++;
-            if (*ebuf == '\0') break;
-            chr = (chr<<8) + (ubyte)*ebuf;
-        }
+        prev_ebuf = ebuf;
+        chr = LbFontNextChar(&ebuf, NULL);
+        ebuf--;
 
         if (chr > 32)
         {
@@ -546,7 +524,7 @@ TbBool LbTextDrawResized(int posx, int posy, int units_per_px, const char *text)
     const char *sbuf;
     const char *ebuf;
     const char *prev_ebuf;
-    s32 chr;
+    u32 chr;
     s32 x, y, len;
     s32 w, h;
 
@@ -565,14 +543,9 @@ TbBool LbTextDrawResized(int posx, int posy, int units_per_px, const char *text)
     sbuf = text;
     for (ebuf=text; *ebuf != '\0'; ebuf++)
     {
-        prev_ebuf=ebuf-1;
-        chr = (ubyte)*ebuf;
-        if (is_wide_charcode(chr))
-        {
-            ebuf++;
-            if (*ebuf == '\0') break;
-            chr = (chr<<8) + (ubyte)*ebuf;
-        }
+        prev_ebuf = ebuf;
+        chr = LbFontNextChar(&ebuf, NULL);
+        ebuf--;
 
         if (chr > 32)
         {

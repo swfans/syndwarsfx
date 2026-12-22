@@ -112,27 +112,27 @@ void LbDrawCharUnderline(long pos_x, long pos_y, long width, long height,
     }
 }
 
-long LbTextLineHeight(void)
+int LbTextLineHeight(void)
 {
     return LbSprFontCharHeight(lbFontPtr, 'W');
 }
 
-long LbTextHeight(const char *text)
+int LbTextHeight(const char *text)
 {
     return LbSprFontCharHeight(lbFontPtr, 'W');
 }
 
-long LbTextCharWidth(const ulong chr)
+int LbTextCharWidth(const u32 chr)
 {
-    return LbSprFontCharWidth(lbFontPtr,(ubyte)chr);
+    return LbSprFontCharWidth(lbFontPtr, chr);
 }
 
-long LbTextCharHeight(const ulong chr)
+int LbTextCharHeight(const u32 chr)
 {
-    return LbSprFontCharHeight(lbFontPtr,(ubyte)chr);
+    return LbSprFontCharHeight(lbFontPtr, chr);
 }
 
-long LbSprFontCharWidth(const struct TbSprite *font, const ulong chr)
+int LbSprFontCharWidth(const struct TbSprite *font, const u32 chr)
 {
     const struct TbSprite *spr;
 
@@ -142,7 +142,7 @@ long LbSprFontCharWidth(const struct TbSprite *font, const ulong chr)
     return spr->SWidth;
 }
 
-long LbSprFontCharHeight(const struct TbSprite *font, const ulong chr)
+int LbSprFontCharHeight(const struct TbSprite *font, const u32 chr)
 {
   const struct TbSprite *spr;
   spr = LbFontCharSprite(font, chr);
@@ -152,7 +152,7 @@ long LbSprFontCharHeight(const struct TbSprite *font, const ulong chr)
 }
 
 const struct TbSprite *LbFontCharSprite(const struct TbSprite *font,
-  const ulong chr)
+  const u32 chr)
 {
     if (font == NULL)
         return NULL;
