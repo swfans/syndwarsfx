@@ -15,3 +15,5 @@ ltmain.sh
 missing
 *~
 test-driver
+/util/__pycache__/
+/lang/kor/

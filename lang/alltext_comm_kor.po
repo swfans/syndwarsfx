@@ -1,0 +1,1994 @@
+# *****************************************************************************
+#  Syndicate Wars Fan Expansion, source port of the classic game from Bullfrog.
+# *****************************************************************************
+#   @file alltext_comm_kor.po
+#      Menu text for SyndWarsFX translation file
+#  @par Purpose:
+#      Contains translation of the national text in the game.
+#  @par Comment:
+#      Use this file to improve the translation for specific language.
+#  @author   Syndicate Wars Fans
+#  @date     20 Aug 2023 - 02 Sep 2023
+#  @par  Copying and copyrights:
+#      This program is free software; you can redistribute it and/or modify
+#      it under the terms of the GNU General Public License as published by
+#      the Free Software Foundation; either version 2 of the License, or
+#      (at your option) any later version.
+#
+# *****************************************************************************
+msgid ""
+msgstr ""
+"Project-Id-Version: Menu text for SyndWarsFX\n"
+"Report-Msgid-Bugs-To: https://github.com/swfans/syndwarsfx/issues\n"
+"POT-Creation-Date: 2023-09-05 11:43+0200\n"
+"PO-Revision-Date: 2026-12-21 00:00+0900\n"
+"Last-Translator: Syndicate Wars Fans\n"
+"Language-Team: Korean\n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0.1\n"
+"X-Poedit-SourceCharset: utf-8\n"
+
+#: scanner.objective:1
+msgctxt "objective text shown on scanner"
+msgid "Eliminate the Unguided"
+msgstr "비통제자 제거"
+
+#: scanner.objective:2
+msgctxt "objective text shown on scanner"
+msgid "Return to HQ"
+msgstr "본부로 복귀"
+
+#: scanner.objective:3
+msgctxt "objective text shown on scanner"
+msgid "Persuade Yamaguchi technicians"
+msgstr "야마구치 기술자 세뇌"
+
+#: scanner.objective:4
+msgctxt "objective text shown on scanner"
+msgid "Evacuate"
+msgstr "철수"
+
+#: scanner.objective:5
+msgctxt "objective text shown on scanner"
+msgid "Technician fatality"
+msgstr "기술자 사망"
+
+#: scanner.objective:6
+msgctxt "objective text shown on scanner"
+msgid "Persuade Yamaguchi executives"
+msgstr "야마구치 간부 세뇌"
+
+#: scanner.objective:7
+msgctxt "objective text shown on scanner"
+msgid "Executive fatality"
+msgstr "간부 사망"
+
+#: scanner.objective:8
+msgctxt "objective text shown on scanner"
+msgid "Neutralise Yamaguchi agents"
+msgstr "야마구치 요원 무력화"
+
+#: scanner.objective:9
+msgctxt "objective text shown on scanner"
+msgid "Agent fatality"
+msgstr "요원 사망"
+
+#: scanner.objective:10
+msgctxt "objective text shown on scanner"
+msgid "Persuade Bluesky scientists"
+msgstr "블루스카이 과학자 세뇌"
+
+#: scanner.objective:11 scanner.objective:161
+msgctxt "objective text shown on scanner"
+msgid "Persuade Bluesky scientist"
+msgstr "블루스카이 과학자 세뇌"
+
+#: scanner.objective:12
+msgctxt "objective text shown on scanner"
+msgid "Mission update: eliminate Unguided threat"
+msgstr "임무 변경: 비통제자 제거"
+
+#: scanner.objective:13 scanner.objective:38
+msgctxt "objective text shown on scanner"
+msgid "Escort scientists to IML link"
+msgstr "과학자를 IML 연결소까지 호위"
+
+#: scanner.objective:14
+msgctxt "objective text shown on scanner"
+msgid "Steal bullion car"
+msgstr "금괴 수송차 탈취"
+
+#: scanner.objective:15 scanner.objective:100
+msgctxt "objective text shown on scanner"
+msgid "The bullion car has been destroyed"
+msgstr "금괴 수송차 파괴됨"
+
+#: scanner.objective:16
+msgctxt "objective text shown on scanner"
+msgid "The bullion car has reached Tang HQ"
+msgstr "금괴 수송차가 탕 본부에 도착함"
+
+#: scanner.objective:17
+msgctxt "objective text shown on scanner"
+msgid "Deliver car to evac zone"
+msgstr "수송차를 철수 지점으로 이동"
+
+#: scanner.objective:18
+msgctxt "objective text shown on scanner"
+msgid "Steal cult technology from temple"
+msgstr "사원에서 교단 기술 탈취"
+
+#: scanner.objective:19
+msgctxt "objective text shown on scanner"
+msgid "Deliver cult artefact to evac zone"
+msgstr "교단 유물을 철수 지점으로 운반"
+
+#: scanner.objective:20
+msgctxt "objective text shown on scanner"
+msgid "Remove Unguided stronghold"
+msgstr "비통제자 거점 파괴"
+
+#: scanner.objective:21
+msgctxt "objective text shown on scanner"
+msgid "Eliminate rioters"
+msgstr "폭도 제거"
+
+#: scanner.objective:22
+msgctxt "objective text shown on scanner"
+msgid "Sterilise sector"
+msgstr "구역 내 전원 제거"
+
+#: scanner.objective:23
+msgctxt "objective text shown on scanner"
+msgid "Eliminate guards"
+msgstr "경비원 제거"
+
+#: scanner.objective:24
+msgctxt "objective text shown on scanner"
+msgid "Eliminate agent"
+msgstr "요원 제거"
+
+#: scanner.objective:25
+msgctxt "objective text shown on scanner"
+msgid "Persuade agent"
+msgstr "요원 세뇌"
+
+#: scanner.objective:26
+msgctxt "objective text shown on scanner"
+msgid "Target agent has died"
+msgstr "목표 요원 사망"
+
+#: scanner.objective:27
+msgctxt "objective text shown on scanner"
+msgid "Target agent has escaped"
+msgstr "목표 요원 도주"
+
+#: scanner.objective:28
+msgctxt "objective text shown on scanner"
+msgid "Persuade NAA employee"
+msgstr "NAA 직원 세뇌"
+
+#: scanner.objective:29
+msgctxt "objective text shown on scanner"
+msgid "Persuade Jennifer Taks"
+msgstr "제니퍼 탁스 세뇌"
+
+#: scanner.objective:30
+msgctxt "objective text shown on scanner"
+msgid "Escort Taks to IML link"
+msgstr "탁스를 IML 연결소까지 호위"
+
+#: scanner.objective:31
+msgctxt "objective text shown on scanner"
+msgid "Jennifer Taks is dead"
+msgstr "제니퍼 탁스 사망"
+
+#: scanner.objective:32
+msgctxt "objective text shown on scanner"
+msgid "Eliminate Zealots"
+msgstr "광신도 제거"
+
+#: scanner.objective:33
+msgctxt "objective text shown on scanner"
+msgid "Persuade Gel Data scientist"
+msgstr "젤 데이터 과학자 세뇌"
+
+#: scanner.objective:34
+msgctxt "objective text shown on scanner"
+msgid "Persuade Gel Data scientists"
+msgstr "젤 데이터 과학자 세뇌"
+
+#: scanner.objective:35
+msgctxt "objective text shown on scanner"
+msgid "Persuade Hexagon scientist"
+msgstr "헥사곤 과학자 세뇌"
+
+#: scanner.objective:36
+msgctxt "objective text shown on scanner"
+msgid "Persuade Hexagon scientists"
+msgstr "헥사곤 과학자 세뇌"
+
+#: scanner.objective:37
+msgctxt "objective text shown on scanner"
+msgid "Escort scientist to IML link"
+msgstr "과학자를 IML 연결소까지 호위"
+
+#: scanner.objective:39
+msgctxt "objective text shown on scanner"
+msgid "Update: eliminate Zealot threat"
+msgstr "명령 변경: 광신도 제거"
+
+#: scanner.objective:40
+msgctxt "objective text shown on scanner"
+msgid "Vehicle destroyed: agents stranded"
+msgstr "차량 파괴: 요원 고립"
+
+#: scanner.objective:41
+msgctxt "objective text shown on scanner"
+msgid "Scientist lost"
+msgstr "과학자 손실"
+
+#: scanner.objective:42
+msgctxt "objective text shown on scanner"
+msgid "Persuade C3 scientists"
+msgstr "C3 과학자 세뇌"
+
+#: scanner.objective:43
+msgctxt "objective text shown on scanner"
+msgid "C3 scientists eliminated"
+msgstr "C3 과학자 사망"
+
+#: scanner.objective:44
+msgctxt "objective text shown on scanner"
+msgid "Laboratory destroyed"
+msgstr "연구소 파괴됨"
+
+#: scanner.objective:45
+msgctxt "objective text shown on scanner"
+msgid "Facility destroyed"
+msgstr "시설 파괴됨"
+
+#: scanner.objective:46
+msgctxt "objective text shown on scanner"
+msgid "Sterilise city"
+msgstr "도시 내 전원 제거"
+
+#: scanner.objective:47
+msgctxt "objective text shown on scanner"
+msgid "Protect Drennan"
+msgstr "드레넌 보호"
+
+#: scanner.objective:48
+msgctxt "objective text shown on scanner"
+msgid "Protect Professor's assistant"
+msgstr "교수의 조수 보호"
+
+#: scanner.objective:49
+msgctxt "objective text shown on scanner"
+msgid "Protect executives"
+msgstr "간부 보호"
+
+#: scanner.objective:50
+msgctxt "objective text shown on scanner"
+msgid "Professor Drennan is dead"
+msgstr "드레넌 교수 사망"
+
+#: scanner.objective:51
+msgctxt "objective text shown on scanner"
+msgid "Professor Drennan's aide is dead"
+msgstr "드레넌 교수의 조수 사망"
+
+#: scanner.objective:52
+msgctxt "objective text shown on scanner"
+msgid "EuroCorp executives have been wiped out"
+msgstr "유로코프 간부 전멸"
+
+#: scanner.objective:53
+msgctxt "objective text shown on scanner"
+msgid "Rescue professor Drennan"
+msgstr "드레넌 교수 구출"
+
+#: scanner.objective:54
+msgctxt "objective text shown on scanner"
+msgid "Escort professor Drennan to EuroCorp facility"
+msgstr "드레넌 교수를 유로코프 시설까지 호위"
+
+#: scanner.objective:55
+msgctxt "objective text shown on scanner"
+msgid "Mission update: evacuate all personnel"
+msgstr "임무 변경: 전원 철수"
+
+#: scanner.objective:56
+msgctxt "objective text shown on scanner"
+msgid "Evacuation failed"
+msgstr "철수 실패"
+
+#: scanner.objective:57
+msgctxt "objective text shown on scanner"
+msgid "Persuade Mirabelle Lucy De Saxo"
+msgstr "미라벨 루시 드 삭소 세뇌"
+
+#: scanner.objective:58
+msgctxt "objective text shown on scanner"
+msgid "De Saxo has fled: new orders available"
+msgstr "드 삭소 도주: 새 명령 수신"
+
+#: scanner.objective:59
+msgctxt "objective text shown on scanner"
+msgid "Eliminate Mirabelle Lucy De Saxo"
+msgstr "미라벨 루시 드 삭소 제거"
+
+#: scanner.objective:60
+msgctxt "objective text shown on scanner"
+msgid "Crush the uprising"
+msgstr "봉기 진압"
+
+#: scanner.objective:61
+msgctxt "objective text shown on scanner"
+msgid "Eliminate Unguided rebels"
+msgstr "비통제자 반군 제거"
+
+#: scanner.objective:62
+msgctxt "objective text shown on scanner"
+msgid "Protect the Bahrain AI"
+msgstr "바레인 AI 보호"
+
+#: scanner.objective:63
+msgctxt "objective text shown on scanner"
+msgid "Bahrain AI has been destroyed"
+msgstr "바레인 AI 파괴됨"
+
+#: scanner.objective:64
+msgctxt "objective text shown on scanner"
+msgid "Secure orbital elevator"
+msgstr "궤도 승강기 확보"
+
+#: scanner.objective:65
+msgctxt "objective text shown on scanner"
+msgid "Insufficient agents to complete mission"
+msgstr "임무 수행 요원 부족"
+
+#: scanner.objective:66
+msgctxt "objective text shown on scanner"
+msgid "The orbital elevator has been destroyed"
+msgstr "궤도 승강기 파괴됨"
+
+#: scanner.objective:67
+msgctxt "objective text shown on scanner"
+msgid "The space station has been destroyed"
+msgstr "우주 정거장 파괴됨"
+
+#: scanner.objective:68
+msgctxt "objective text shown on scanner"
+msgid "Get shuttle nav computer"
+msgstr "왕복선 항법 컴퓨터 확보"
+
+#: scanner.objective:69
+msgctxt "objective text shown on scanner"
+msgid "Station self-destruct armed: de-activate"
+msgstr "정거장 자폭 장치 가동: 해제할 것"
+
+#: scanner.objective:70
+msgctxt "objective text shown on scanner"
+msgid "Get shuttle life support module"
+msgstr "왕복선 생명 유지 모듈 확보"
+
+#: scanner.objective:71
+msgctxt "objective text shown on scanner"
+msgid "Access lunar shuttle craft"
+msgstr "달 왕복선 탑승"
+
+#: scanner.objective:72
+msgctxt "objective text shown on scanner"
+msgid "Eliminate The Nine"
+msgstr "9인회 제거"
+
+#: scanner.objective:73
+msgctxt "objective text shown on scanner"
+msgid "The Nine have activated the ion gate. You have been defeated."
+msgstr "9인회가 이온 관문을 가동했다. 패배했다."
+
+#: scanner.objective:74
+msgctxt "objective text shown on scanner"
+msgid "Eliminate the Unguided heathens"
+msgstr "비통제자 이교도 제거"
+
+#: scanner.objective:75
+msgctxt "objective text shown on scanner"
+msgid "Our garden of meditations has been destroyed"
+msgstr "명상 정원이 파괴됨"
+
+#: scanner.objective:76
+msgctxt "objective text shown on scanner"
+msgid "Convert EuroCorp agent"
+msgstr "유로코프 요원 개종"
+
+#: scanner.objective:77
+msgctxt "objective text shown on scanner"
+msgid "Escort agent to IML link"
+msgstr "요원을 IML 연결소까지 호위"
+
+#: scanner.objective:78
+msgctxt "objective text shown on scanner"
+msgid "Your target has been eliminated"
+msgstr "목표 사망"
+
+#: scanner.objective:79 scanner.objective:162
+msgctxt "objective text shown on scanner"
+msgid "Your target has escaped"
+msgstr "목표 도주"
+
+#: scanner.objective:80
+msgctxt "objective text shown on scanner"
+msgid "Acquire funds"
+msgstr "자금 확보"
+
+#: scanner.objective:81
+msgctxt "objective text shown on scanner"
+msgid "You have lost your quarry"
+msgstr "추적 대상 놓침"
+
+#: scanner.objective:82
+msgctxt "objective text shown on scanner"
+msgid "Take dr Schweizer to see father Black"
+msgstr "슈바이처 박사를 블랙 신부에게 인도"
+
+#: scanner.objective:83
+msgctxt "objective text shown on scanner"
+msgid "Dr Schweizer is dead"
+msgstr "슈바이처 박사 사망"
+
+#: scanner.objective:84
+msgctxt "objective text shown on scanner"
+msgid "Father Black is dead"
+msgstr "블랙 신부 사망"
+
+#: scanner.objective:85
+msgctxt "objective text shown on scanner"
+msgid "Protect your brethren and the temple"
+msgstr "형제들과 사원 보호"
+
+#: scanner.objective:86
+msgctxt "objective text shown on scanner"
+msgid "Your brethren are all dead"
+msgstr "형제들 전원 사망"
+
+#: scanner.objective:87
+msgctxt "objective text shown on scanner"
+msgid "The temple has been destroyed"
+msgstr "사원 파괴됨"
+
+#: scanner.objective:88
+msgctxt "objective text shown on scanner"
+msgid "Vanquish the unbelievers"
+msgstr "불신자 격멸"
+
+#: scanner.objective:89
+msgctxt "objective text shown on scanner"
+msgid "Punish the rioters"
+msgstr "폭도 응징"
+
+#: scanner.objective:90
+msgctxt "objective text shown on scanner"
+msgid "Annihilate the forces of chaos"
+msgstr "혼돈의 세력 전멸"
+
+#: scanner.objective:91
+msgctxt "objective text shown on scanner"
+msgid "Destroy the Unguided vermin"
+msgstr "비통제자 말살"
+
+#: scanner.objective:92
+msgctxt "objective text shown on scanner"
+msgid "Wipe out EuroCorp personnel"
+msgstr "유로코프 인원 전멸"
+
+#: scanner.objective:93
+msgctxt "objective text shown on scanner"
+msgid "Eliminate EuroCorp agents"
+msgstr "유로코프 요원 제거"
+
+#: scanner.objective:94
+msgctxt "objective text shown on scanner"
+msgid "Assist Acolytes"
+msgstr "사도 지원"
+
+#: scanner.objective:95
+msgctxt "objective text shown on scanner"
+msgid "Assassinate the saboteur"
+msgstr "파괴 공작원 암살"
+
+#: scanner.objective:96
+msgctxt "objective text shown on scanner"
+msgid "Vanquish the desecrators"
+msgstr "신성 모독자 격멸"
+
+#: scanner.objective:97
+msgctxt "objective text shown on scanner"
+msgid "Protect the order of Acolytes"
+msgstr "사도단 보호"
+
+#: scanner.objective:98
+msgctxt "objective text shown on scanner"
+msgid "The order of Acolytes has been completely eliminated"
+msgstr "사도단 전멸"
+
+#: scanner.objective:99
+msgctxt "objective text shown on scanner"
+msgid "Deliver bullion car to collection point"
+msgstr "금괴 수송차를 인수 지점으로 이동"
+
+#: scanner.objective:101
+msgctxt "objective text shown on scanner"
+msgid "Assassinate the professor's assistant"
+msgstr "교수의 조수 암살"
+
+#: scanner.objective:102
+msgctxt "objective text shown on scanner"
+msgid "Take the assistant's place by the professor's side"
+msgstr "조수를 대신해 교수 곁으로 이동"
+
+#: scanner.objective:103
+msgctxt "objective text shown on scanner"
+msgid "Collect video data for lecture"
+msgstr "강의용 영상 자료 확보"
+
+#: scanner.objective:104
+msgctxt "objective text shown on scanner"
+msgid "Go to podium"
+msgstr "연단으로 이동"
+
+#: scanner.objective:105
+msgctxt "objective text shown on scanner"
+msgid "Attend lecture"
+msgstr "강의 참석"
+
+#: scanner.objective:106
+msgctxt "objective text shown on scanner"
+msgid "Escort professor Drennan"
+msgstr "드레넌 교수 호위"
+
+#: scanner.objective:107
+msgctxt "objective text shown on scanner"
+msgid "The professor has met his assistant"
+msgstr "교수가 조수와 만남"
+
+#: scanner.objective:108
+msgctxt "objective text shown on scanner"
+msgid "The professor is dead"
+msgstr "교수 사망"
+
+#: scanner.objective:109
+msgctxt "objective text shown on scanner"
+msgid "Mirabelle Lucy De Saxo is dead"
+msgstr "미라벨 루시 드 삭소 사망"
+
+#: scanner.objective:110
+msgctxt "objective text shown on scanner"
+msgid "Destroy EuroCorp weapons bunker"
+msgstr "유로코프 무기 벙커 파괴"
+
+#: scanner.objective:111
+msgctxt "objective text shown on scanner"
+msgid "Steal EuroCorp weapon design"
+msgstr "유로코프 무기 설계도 탈취"
+
+#: scanner.objective:112
+msgctxt "objective text shown on scanner"
+msgid "Upload weapon design"
+msgstr "무기 설계도 전송"
+
+#: scanner.objective:113
+msgctxt "objective text shown on scanner"
+msgid "Return"
+msgstr "복귀"
+
+#: scanner.objective:114
+msgctxt "objective text shown on scanner"
+msgid "Acolytes stranded: cannot complete mission"
+msgstr "사도 고립: 임무 완료 불가"
+
+#: scanner.objective:115
+msgctxt "objective text shown on scanner"
+msgid "Assassinate hacker"
+msgstr "해커 암살"
+
+#: scanner.objective:116
+msgctxt "objective text shown on scanner"
+msgid "Eliminate EuroCorp personnel controlling river port"
+msgstr "하항을 장악한 유로코프 인원 제거"
+
+#: scanner.objective:117
+msgctxt "objective text shown on scanner, uses across campaigns"
+msgid "Return to IML link"
+msgstr "IML 연결소로 복귀"
+
+#: scanner.objective:118
+msgctxt "objective text shown on scanner, Church, mission The Dead Zone"
+msgid "Abduct EuroCorp captive"
+msgstr "유로코프 포로 납치"
+
+#: scanner.objective:119
+msgctxt "objective text shown on scanner, Church, mission The Dead Zone"
+msgid "The target has been eliminated"
+msgstr "목표 사망"
+
+#: scanner.objective:120
+msgctxt "objective text shown on scanner, Church, mission Deconstruction"
+msgid "Destroy R&D facilities"
+msgstr "연구 개발 시설 파괴"
+
+#: scanner.objective:121
+msgctxt "objective text shown on scanner, Church, mission Deconstruction"
+msgid "Eliminate agents of EuroCorp"
+msgstr "유로코프 요원 제거"
+
+#: scanner.objective:122
+msgctxt "objective text shown on scanner, Church, mission Friendly Fire"
+msgid "De Saxo must perish"
+msgstr "드 삭소 처단"
+
+#: scanner.objective:123
+msgctxt "objective text shown on scanner, Church, few missions"
+msgid "Leave this place"
+msgstr "이곳에서 탈출"
+
+#: scanner.objective:124
+msgctxt "objective text shown on scanner, Church, mission Armour Of The Gods"
+msgid "Subdue the Unguided"
+msgstr "비통제자 제압"
+
+#: scanner.objective:125
+msgctxt "objective text shown on scanner, Church, mission Vissick Hunt"
+msgid "Seek and destroy the leader of the uprising"
+msgstr "봉기 주동자 수색 및 제거"
+
+#: scanner.objective:126
+msgctxt "objective text shown on scanner, Church, mission Recapture"
+msgid "Rescue IX and guide him to rendezvous"
+msgstr "IX 구출 후 접선 지점으로 인도"
+
+#: scanner.objective:127
+msgctxt "objective text shown on scanner, Church, mission Recapture"
+msgid "Protect IX"
+msgstr "IX 보호"
+
+#: scanner.objective:128
+msgctxt "objective text shown on scanner, Church, mission Recapture"
+msgid "You have allowed IX to perish"
+msgstr "IX 보호 실패"
+
+#: scanner.objective:129
+msgctxt "objective text shown on scanner"
+msgid "Nothing can stop The Nine now. You have been defeated."
+msgstr "이제 누구도 9인회를 막을 수 없다. 패배했다."
+
+#: scanner.objective:130
+msgctxt "objective text shown on scanner, Church, mission Deliver The Ninth"
+msgid "Do nothing: obey The Nine"
+msgstr "행동 금지: 9인회에 복종"
+
+#: scanner.objective:131
+msgctxt "objective text shown on scanner, EuroCorp, mission The Unguided"
+msgid "All citizens converted by Zealots"
+msgstr "광신도가 모든 시민을 개종시킴"
+
+#: scanner.objective:132
+msgctxt "objective text shown on scanner"
+msgid "Eliminate intruder"
+msgstr "침입자 제거"
+
+#: scanner.objective:133
+msgctxt "objective text shown on scanner"
+msgid "Eliminate intruders"
+msgstr "침입자 제거"
+
+#: scanner.objective:134
+msgctxt "objective text shown on scanner"
+msgid "Persuade infiltrator"
+msgstr "잠입자 세뇌"
+
+#: scanner.objective:135
+msgctxt "objective text shown on scanner, uses across campaigns"
+msgid "Proceed to IML link"
+msgstr "IML 연결소로 이동"
+
+#: scanner.objective:136
+msgctxt "objective text shown on scanner"
+msgid "Target eliminated"
+msgstr "목표 제거됨"
+
+#: scanner.objective:137
+msgctxt "objective text shown on scanner, Church, mission Free Passage"
+msgid "Activate IML link"
+msgstr "IML 연결소 가동"
+
+#: scanner.objective:138
+msgctxt "objective text shown on scanner, uses across campaigns"
+msgid "IML link destroyed"
+msgstr "IML 연결소 파괴됨"
+
+#: scanner.objective:139
+msgctxt "objective text shown on scanner"
+msgid "Eliminate agents"
+msgstr "요원 제거"
+
+#: scanner.objective:140
+msgctxt "objective text shown on scanner, Church, mission Harbinger"
+msgid "Penetrate bunker: release virus"
+msgstr "벙커 침투 후 바이러스 방출"
+
+#: scanner.objective:141
+msgctxt "objective text shown on scanner, Church, few missions"
+msgid "Depart"
+msgstr "출발"
+
+#: scanner.objective:142
+msgctxt "objective text shown on scanner, Church, few missions"
+msgid "Retreat"
+msgstr "후퇴"
+
+#: scanner.objective:143
+msgctxt "objective text shown on scanner, Church, mission The Knowledge"
+msgid "Convert Ormandoz"
+msgstr "오르만도즈 개종"
+
+#: scanner.objective:144
+msgctxt "objective text shown on scanner, Church, mission The Knowledge"
+msgid "Convert Ramirez"
+msgstr "라미레즈 개종"
+
+#: scanner.objective:145
+msgctxt "objective text shown on scanner, Church, mission The Knowledge"
+msgid "Bring them to us"
+msgstr "두 사람을 우리에게 인도"
+
+#: scanner.objective:146
+msgctxt "objective text shown on scanner, Church, mission The Knowledge"
+msgid "You have allowed Ormandoz to perish"
+msgstr "오르만도즈 보호 실패"
+
+#: scanner.objective:147
+msgctxt "objective text shown on scanner, Church, mission The Knowledge"
+msgid "You have allowed Ramirez to perish"
+msgstr "라미레즈 보호 실패"
+
+#: scanner.objective:148
+msgctxt "objective text shown on scanner, Church, mission Soul Crusader"
+msgid "Steal dr Schweizer's work"
+msgstr "슈바이처 박사의 연구 자료 탈취"
+
+#: scanner.objective:149
+msgctxt "objective text shown on scanner, Church, few missions"
+msgid "Return to us"
+msgstr "우리에게 복귀"
+
+#: scanner.objective:150
+msgctxt "objective text shown on scanner, Church"
+msgid "EuroCorp agents must join us or die"
+msgstr "유로코프 요원을 개종시키거나 처단"
+
+#: scanner.objective:151
+msgctxt "objective text shown on scanner, Church, mission Spies Like Us"
+msgid "Neutralise EuroCorp agents"
+msgstr "유로코프 요원 무력화"
+
+#: scanner.objective:152
+msgctxt "objective text shown on scanner, Church, mission Powermonger"
+msgid "Assassinate Koto Sek"
+msgstr "코토 섹 암살"
+
+#: scanner.objective:153
+msgctxt "objective text shown on scanner, Church, few missions"
+msgid "Neutralise all EuroCorp agents"
+msgstr "유로코프 요원 전원 무력화"
+
+#: scanner.objective:154
+msgctxt "objective text shown on scanner, Church, mission Fall Among Thieves"
+msgid "Let no harm come to De Saxo"
+msgstr "드 삭소를 무사히 보호"
+
+#: scanner.objective:155
+msgctxt "objective text shown on scanner"
+msgid "Take control of the IML link"
+msgstr "IML 연결소 장악"
+
+#: scanner.objective:156
+msgctxt "objective text shown on scanner, Church, missions with De Saxo"
+msgid "Our blessed daughter is dead"
+msgstr "축복받은 딸 사망"
+
+#: scanner.objective:157
+msgctxt "objective text shown on scanner, Church"
+msgid "You will die for this heresy!"
+msgstr "이단의 대가는 죽음이다!"
+
+#: scanner.objective:158
+msgctxt "objective text shown on scanner, Church, mission Spies Like Us"
+msgid "EuroCorp must choose between our faith or death"
+msgstr "유로코프에 개종 또는 죽음을 요구"
+
+#: scanner.objective:159
+msgctxt "objective text shown on scanner, Church, few missions"
+msgid "Seek sanctuary"
+msgstr "성역으로 대피"
+
+#: scanner.objective:160
+msgctxt "objective text shown on scanner, Church, mission Recapture"
+msgid "Get in"
+msgstr "탑승"
+
+#: scanner.objective:163
+msgctxt "objective text shown on scanner"
+msgid "Target persuaded"
+msgstr "목표 세뇌 완료"
+
+#: scanner.objective:164
+msgctxt "objective text shown on scanner, EuroCorp, few missions"
+msgid "Neutralise agent"
+msgstr "요원 무력화"
+
+#: scanner.objective:165
+msgctxt "objective text shown on scanner, EuroCorp, mission Tokyo Fuseki"
+msgid "Seek and destroy - category U - Unguided citizens"
+msgstr "U등급 비통제 시민 수색 및 제거"
+
+#: scanner.objective:166
+msgctxt "objective text shown on scanner, EuroCorp, mission Tokyo Fuseki"
+msgid "Mission update: eliminate cultists"
+msgstr "임무 변경: 교단원 제거"
+
+#: scanner.objective:167
+msgctxt "objective text shown on scanner, EuroCorp, mission Tokyo Fuseki"
+msgid "Professor Klein detected - persuade the Professor"
+msgstr "클라인 교수 발견: 교수 세뇌"
+
+#: scanner.objective:168
+msgctxt "objective text shown on scanner, EuroCorp, mission Tokyo Fuseki"
+msgid "Protect Professor Klein - evacuate"
+msgstr "클라인 교수 보호 및 철수"
+
+#: scanner.objective:169
+msgctxt "objective text shown on scanner, EuroCorp, mission Tokyo Fuseki"
+msgid "Professor Klein is dead"
+msgstr "클라인 교수 사망"
+
+#: scanner.objective:170
+msgctxt "objective text shown on scanner, Church, mission The Shining"
+msgid "Destroy ground station"
+msgstr "지상국 파괴"
+
+#: scanner.objective:171
+msgctxt "objective text shown on scanner, Church, mission The Shining"
+msgid "Smite our enemy"
+msgstr "적을 응징하라"
+
+#: mapscreen.title
+msgctxt "syndicate & church map screen title"
+msgid "UTOPIA"
+msgstr "유토피아"
+
+#: mapscreen.city1:1
+msgctxt "map screen location - name"
+msgid "London"
+msgstr "런던"
+
+#: mapscreen.city1:2
+msgctxt "map screen location - population size"
+msgid "21.13 M"
+msgstr "21.13 M"
+
+#: mapscreen.city1:3
+msgctxt "map screen location - landscape"
+msgid "Post-industrial"
+msgstr "탈산업 지대"
+
+#: mapscreen.city1:4
+msgctxt "map screen location - language"
+msgid "Low English"
+msgstr "하층 영어"
+
+#: mapscreen.city1:5
+msgctxt "map screen location - industry"
+msgid "Software Engineering, Financial Services"
+msgstr "소프트웨어 개발, 금융"
+
+#: mapscreen.city1:6 mapscreen.city21:6 mapscreen.city34:6
+msgctxt "map screen location - toxicity"
+msgid "Chemical Waste, Human Effluent"
+msgstr "화학 폐기물, 생활 하수"
+
+#: mapscreen.city2:1
+msgctxt "map screen location - name"
+msgid "Detroit"
+msgstr "디트로이트"
+
+#: mapscreen.city2:2 mapscreen.city11:2
+msgctxt "map screen location - population size"
+msgid "10.98 M"
+msgstr "10.98 M"
+
+#: mapscreen.city2:3 mapscreen.city3:3 mapscreen.city7:3 mapscreen.city9:3
+#: mapscreen.city11:3 mapscreen.city13:3 mapscreen.city15:3 mapscreen.city19:3
+#: mapscreen.city23:3 mapscreen.city26:3 mapscreen.city27:3 mapscreen.city36:3
+#: mapscreen.city38:3 mapscreen.city45:3 mapscreen.city48:3
+msgctxt "map screen location - landscape"
+msgid "Complex Urban"
+msgstr "복합 도시"
+
+#: mapscreen.city2:4 mapscreen.city22:4
+msgctxt "map screen location - language"
+msgid "New American"
+msgstr "신미국어"
+
+#: mapscreen.city2:5
+msgctxt "map screen location - industry"
+msgid "Vehicle Manufacture"
+msgstr "자동차 제조"
+
+#: mapscreen.city2:6
+msgctxt "map screen location - toxicity"
+msgid "Heavy Industrial, Radioactive Waste"
+msgstr "중공업, 방사성 폐기물"
+
+#: mapscreen.city3:1
+msgctxt "map screen location - name"
+msgid "Hong Kong"
+msgstr "홍콩"
+
+#: mapscreen.city3:2
+msgctxt "map screen location - population size"
+msgid "17.55 M"
+msgstr "17.55 M"
+
+#: mapscreen.city3:4
+msgctxt "map screen location - language"
+msgid "Indo-Chinese"
+msgstr "인도차이나어"
+
+#: mapscreen.city3:5
+msgctxt "map screen location - industry"
+msgid "Memory Plastics"
+msgstr "형상 기억 플라스틱"
+
+#: mapscreen.city3:6 mapscreen.city5:6 mapscreen.city7:6 mapscreen.city22:6
+#: mapscreen.city31:6 mapscreen.city32:6 mapscreen.city38:6 mapscreen.city39:6
+#: mapscreen.city40:6 mapscreen.city42:6
+msgctxt "map screen location - toxicity"
+msgid "Light Industrial"
+msgstr "경공업"
+
+#: mapscreen.city4:1
+msgctxt "map screen location - name"
+msgid "Beijing"
+msgstr "베이징"
+
+#: mapscreen.city4:2
+msgctxt "map screen location - population size"
+msgid "38.89 M"
+msgstr "38.89 M"
+
+#: mapscreen.city4:3 mapscreen.city8:3 mapscreen.city20:3 mapscreen.city21:3
+#: mapscreen.city25:3 mapscreen.city49:3
+msgctxt "map screen location - landscape"
+msgid "Ultra-Metropolitan"
+msgstr "초거대 도시"
+
+#: mapscreen.city4:4
+msgctxt "map screen location - language"
+msgid "Proto-Mandarin"
+msgstr "원시 북경어"
+
+#: mapscreen.city4:5
+msgctxt "map screen location - industry"
+msgid "Plastics Fabrication, Hardware Manufacture"
+msgstr "플라스틱 가공, 하드웨어 제조"
+
+#: mapscreen.city4:6
+msgctxt "map screen location - toxicity"
+msgid "Radioactive Waste, Human Effluent"
+msgstr "방사성 폐기물, 생활 하수"
+
+#: mapscreen.city5:1
+msgctxt "map screen location - name"
+msgid "Vienna"
+msgstr "빈"
+
+#: mapscreen.city5:2
+msgctxt "map screen location - population size"
+msgid "6.99 M"
+msgstr "6.99 M"
+
+#: mapscreen.city5:3 mapscreen.city6:3 mapscreen.city16:3 mapscreen.city17:3
+#: mapscreen.city18:3 mapscreen.city22:3 mapscreen.city24:3 mapscreen.city28:3
+#: mapscreen.city29:3 mapscreen.city31:3 mapscreen.city33:3 mapscreen.city37:3
+#: mapscreen.city41:3 mapscreen.city42:3 mapscreen.city44:3
+msgctxt "map screen location - landscape"
+msgid "Simple Urban"
+msgstr "단순 도시"
+
+#: mapscreen.city5:4 mapscreen.city6:4
+msgctxt "map screen location - language"
+msgid "C.C.E. (Common Central European)"
+msgstr "중부 유럽 공용어"
+
+#: mapscreen.city5:5
+msgctxt "map screen location - industry"
+msgid "Mineral Re-processing"
+msgstr "광물 재처리"
+
+#: mapscreen.city6:1
+msgctxt "map screen location - name"
+msgid "Geneva"
+msgstr "제네바"
+
+#: mapscreen.city6:2
+msgctxt "map screen location - population size"
+msgid "7.65 M"
+msgstr "7.65 M"
+
+#: mapscreen.city6:5 mapscreen.city18:5 mapscreen.city22:5 mapscreen.city29:5
+msgctxt "map screen location - industry"
+msgid "Water Detoxification, Air Re-processing"
+msgstr "수질 정화, 대기 재처리"
+
+#: mapscreen.city6:6 mapscreen.city9:6 mapscreen.city18:6 mapscreen.city29:6
+msgctxt "map screen location - toxicity"
+msgid "Radioactive Waste"
+msgstr "방사성 폐기물"
+
+#: mapscreen.city7:1
+msgctxt "map screen location - name"
+msgid "Salzburg"
+msgstr "잘츠부르크"
+
+#: mapscreen.city7:2
+msgctxt "map screen location - population size"
+msgid "9.27 M"
+msgstr "9.27 M"
+
+#: mapscreen.city7:4
+msgctxt "map screen location - language"
+msgid "Neu-Slavik"
+msgstr "신슬라브어"
+
+#: mapscreen.city7:5
+msgctxt "map screen location - industry"
+msgid "Vegetative Regeneration"
+msgstr "식생 재생"
+
+#: mapscreen.city8:1
+msgctxt "map screen location - name"
+msgid "Singapore"
+msgstr "싱가포르"
+
+#: mapscreen.city8:2
+msgctxt "map screen location - population size"
+msgid "21.71 M"
+msgstr "21.71 M"
+
+#: mapscreen.city8:4
+msgctxt "map screen location - language"
+msgid "Pseudo-Malay"
+msgstr "유사 말레이어"
+
+#: mapscreen.city8:5
+msgctxt "map screen location - industry"
+msgid "Water Detoxification, Hardware Manufacture"
+msgstr "수질 정화, 하드웨어 제조"
+
+#: mapscreen.city8:6
+msgctxt "map screen location - toxicity"
+msgid "Human Effluent, Heavy Industrial"
+msgstr "생활 하수, 중공업"
+
+#: mapscreen.city9:1
+msgctxt "map screen location - name"
+msgid "Phoenix"
+msgstr "피닉스"
+
+#: mapscreen.city9:2
+msgctxt "map screen location - population size"
+msgid "13.26 M"
+msgstr "13.26 M"
+
+#: mapscreen.city9:4
+msgctxt "map screen location - language"
+msgid "American Continental Interior"
+msgstr "미 대륙 내륙어"
+
+#: mapscreen.city9:5
+msgctxt "map screen location - industry"
+msgid "Power Generation"
+msgstr "발전"
+
+#: mapscreen.city10:1
+msgctxt "map screen location - name"
+msgid "Rome"
+msgstr "로마"
+
+#: mapscreen.city10:2
+msgctxt "map screen location - population size"
+msgid "10.92 M"
+msgstr "10.92 M"
+
+#: mapscreen.city10:3
+msgctxt "map screen location - landscape"
+msgid "Post-Industrial"
+msgstr "탈산업 지대"
+
+#: mapscreen.city10:4
+msgctxt "map screen location - language"
+msgid "Low Latin"
+msgstr "민중 라틴어"
+
+#: mapscreen.city10:5
+msgctxt "map screen location - industry"
+msgid "Consumer Durables"
+msgstr "내구 소비재"
+
+#: mapscreen.city10:6 mapscreen.city15:6 mapscreen.city20:6 mapscreen.city23:6
+#: mapscreen.city28:6 mapscreen.city41:6 mapscreen.city45:6
+msgctxt "map screen location - toxicity"
+msgid "Heavy Industrial"
+msgstr "중공업"
+
+#: mapscreen.city11:1
+msgctxt "map screen location - name"
+msgid "Al Manamah"
+msgstr "마나마"
+
+#: mapscreen.city11:4 mapscreen.city24:4 mapscreen.city28:4 mapscreen.city34:4
+msgctxt "map screen location - language"
+msgid "New Arabic"
+msgstr "신아랍어"
+
+#: mapscreen.city11:5
+msgctxt "map screen location - industry"
+msgid "Fuel Refining, Mineral Processing"
+msgstr "연료 정제, 광물 가공"
+
+#: mapscreen.city11:6 mapscreen.city13:6 mapscreen.city17:6 mapscreen.city24:6
+#: mapscreen.city43:6 mapscreen.city47:6
+msgctxt "map screen location - toxicity"
+msgid "Chemical Waste"
+msgstr "화학 폐기물"
+
+#: mapscreen.city12:1
+msgctxt "map screen location - name"
+msgid "New York"
+msgstr "뉴욕"
+
+#: mapscreen.city12:2
+msgctxt "map screen location - population size"
+msgid "25.24 M"
+msgstr "25.24 M"
+
+#: mapscreen.city12:3
+msgctxt "map screen location - landscape"
+msgid "Post Industrial"
+msgstr "탈산업 지대"
+
+#: mapscreen.city12:4
+msgctxt "map screen location - language"
+msgid "High English"
+msgstr "상층 영어"
+
+#: mapscreen.city12:5 mapscreen.city34:5 mapscreen.city48:5
+msgctxt "map screen location - industry"
+msgid "Weaponry Manufacture"
+msgstr "무기 제조"
+
+#: mapscreen.city12:6
+msgctxt "map screen location - toxicity"
+msgid "Ultra-Heavy Industrial, Radioactive Waste, Human Effluent"
+msgstr "초중공업, 방사성 폐기물, 생활 하수"
+
+#: mapscreen.city13:1
+msgctxt "map screen location - name"
+msgid "Santiago"
+msgstr "산티아고"
+
+#: mapscreen.city13:2
+msgctxt "map screen location - population size"
+msgid "7.81 M"
+msgstr "7.81 M"
+
+#: mapscreen.city13:4
+msgctxt "map screen location - language"
+msgid "Neu-Spanish"
+msgstr "신스페인어"
+
+#: mapscreen.city13:5
+msgctxt "map screen location - industry"
+msgid "Rubber Production"
+msgstr "고무 생산"
+
+#: mapscreen.city14:1
+msgctxt "map screen location - name"
+msgid "Buenos Aires"
+msgstr "부에노스아이레스"
+
+#: mapscreen.city14:2
+msgctxt "map screen location - population size"
+msgid "15.71 M"
+msgstr "15.71 M"
+
+#: mapscreen.city14:3
+msgctxt "map screen location - landscape"
+msgid "Ultra Metropolitan"
+msgstr "초거대 도시"
+
+#: mapscreen.city14:4
+msgctxt "map screen location - language"
+msgid "Modul"
+msgstr "모듈어"
+
+#: mapscreen.city14:5
+msgctxt "map screen location - industry"
+msgid "Foodstuff Manufacture"
+msgstr "식품 제조"
+
+#: mapscreen.city14:6
+msgctxt "map screen location - toxicity"
+msgid "Heavy Industrial, Human Effluent"
+msgstr "중공업, 생활 하수"
+
+#: mapscreen.city15:1
+msgctxt "map screen location - name"
+msgid "Cape Town"
+msgstr "케이프타운"
+
+#: mapscreen.city15:2
+msgctxt "map screen location - population size"
+msgid "10.27 M"
+msgstr "10.27 M"
+
+#: mapscreen.city15:4 mapscreen.city23:4
+msgctxt "map screen location - language"
+msgid "Afrikaans (Ancient)"
+msgstr "고대 아프리칸스어"
+
+#: mapscreen.city15:5 mapscreen.city23:5
+msgctxt "map screen location - industry"
+msgid "Mineral Processing"
+msgstr "광물 가공"
+
+#: mapscreen.city16:1
+msgctxt "map screen location - name"
+msgid "Adelaide"
+msgstr "애들레이드"
+
+#: mapscreen.city16:2
+msgctxt "map screen location - population size"
+msgid "8.7 M"
+msgstr "8.7 M"
+
+#: mapscreen.city16:4
+msgctxt "map screen location - language"
+msgid "Sub English"
+msgstr "하위 영어"
+
+#: mapscreen.city16:5
+msgctxt "map screen location - industry"
+msgid "Brewing, Animal Husbandry"
+msgstr "양조, 축산"
+
+#: mapscreen.city16:6
+msgctxt "map screen location - toxicity"
+msgid "Chemical Waste, Animal Effluent"
+msgstr "화학 폐기물, 축산 폐수"
+
+#: mapscreen.city17:1
+msgctxt "map screen location - name"
+msgid "Christchurch"
+msgstr "크라이스트처치"
+
+#: mapscreen.city17:2
+msgctxt "map screen location - population size"
+msgid "4.9 M"
+msgstr "4.9 M"
+
+#: mapscreen.city17:4 mapscreen.city43:4
+msgctxt "map screen location - language"
+msgid "Idiom Bahasa"
+msgstr "바하사 방언"
+
+#: mapscreen.city17:5
+msgctxt "map screen location - industry"
+msgid "Clothing Fabrication, Foodstuff Preparation"
+msgstr "의류 제조, 식품 가공"
+
+#: mapscreen.city18:1
+msgctxt "map screen location - name"
+msgid "Reykjavik"
+msgstr "레이캬비크"
+
+#: mapscreen.city18:2
+msgctxt "map screen location - population size"
+msgid "4.37 M"
+msgstr "4.37 M"
+
+#: mapscreen.city18:4 mapscreen.city46:4
+msgctxt "map screen location - language"
+msgid "Demi-Scando"
+msgstr "준북유럽어"
+
+#: mapscreen.city19:1
+msgctxt "map screen location - name"
+msgid "Moscow"
+msgstr "모스크바"
+
+#: mapscreen.city19:2
+msgctxt "map screen location - population size"
+msgid "16.54 M"
+msgstr "16.54 M"
+
+#: mapscreen.city19:4 mapscreen.city26:4
+msgctxt "map screen location - language"
+msgid "Moldav"
+msgstr "몰도바어"
+
+#: mapscreen.city19:5
+msgctxt "map screen location - industry"
+msgid "Clothing Fabrication, Distilling"
+msgstr "의류 제조, 증류"
+
+#: mapscreen.city19:6
+msgctxt "map screen location - toxicity"
+msgid "Radioactive Fallout, Human Effluent"
+msgstr "방사성 낙진, 생활 하수"
+
+#: mapscreen.city20:1
+msgctxt "map screen location - name"
+msgid "Tokyo"
+msgstr "도쿄"
+
+#: mapscreen.city20:2
+msgctxt "map screen location - population size"
+msgid "16.70 M"
+msgstr "16.70 M"
+
+#: mapscreen.city20:4
+msgctxt "map screen location - language"
+msgid "Neo-Japanese"
+msgstr "신일본어"
+
+#: mapscreen.city20:5
+msgctxt "map screen location - industry"
+msgid "Hi-Tech Manufacture, Financial Services"
+msgstr "첨단 제조업, 금융"
+
+#: mapscreen.city21:1
+msgctxt "map screen location - name"
+msgid "Bangkok"
+msgstr "방콕"
+
+#: mapscreen.city21:2
+msgctxt "map screen location - population size"
+msgid "24.37 M"
+msgstr "24.37 M"
+
+#: mapscreen.city21:4
+msgctxt "map screen location - language"
+msgid "Pseudo-Thai"
+msgstr "유사 태국어"
+
+#: mapscreen.city21:5
+msgctxt "map screen location - industry"
+msgid "Simulant Manufacture, Tourism"
+msgstr "인조인간 제조, 관광"
+
+#: mapscreen.city22:1
+msgctxt "map screen location - name"
+msgid "Honolulu"
+msgstr "호놀룰루"
+
+#: mapscreen.city22:2
+msgctxt "map screen location - population size"
+msgid "7.01 M"
+msgstr "7.01 M"
+
+#: mapscreen.city23:1
+msgctxt "map screen location - name"
+msgid "Johannesburg"
+msgstr "요하네스버그"
+
+#: mapscreen.city23:2
+msgctxt "map screen location - population size"
+msgid "15.64 M"
+msgstr "15.64 M"
+
+#: mapscreen.city24:1
+msgctxt "map screen location - name"
+msgid "Cairo"
+msgstr "카이로"
+
+#: mapscreen.city24:2
+msgctxt "map screen location - population size"
+msgid "3.16 M"
+msgstr "3.16 M"
+
+#: mapscreen.city24:5
+msgctxt "map screen location - industry"
+msgid "Historical Artefacts, Tourism"
+msgstr "역사 유물, 관광"
+
+#: mapscreen.city25:1
+msgctxt "map screen location - name"
+msgid "New Delhi"
+msgstr "뉴델리"
+
+#: mapscreen.city25:2
+msgctxt "map screen location - population size"
+msgid "28.73 M"
+msgstr "28.73 M"
+
+#: mapscreen.city25:4
+msgctxt "map screen location - language"
+msgid "Proto-Hindustani"
+msgstr "원시 힌두스탄어"
+
+#: mapscreen.city25:5
+msgctxt "map screen location - industry"
+msgid "Intelligent Clothing"
+msgstr "지능형 의류"
+
+#: mapscreen.city25:6
+msgctxt "map screen location - toxicity"
+msgid "Heavy Industrial, Chemical Waste, Human Effluent"
+msgstr "중공업, 화학 폐기물, 생활 하수"
+
+#: mapscreen.city26:1
+msgctxt "map screen location - name"
+msgid "Sevastopol"
+msgstr "세바스토폴"
+
+#: mapscreen.city26:2
+msgctxt "map screen location - population size"
+msgid "9.26 M"
+msgstr "9.26 M"
+
+#: mapscreen.city26:5 mapscreen.city33:5 mapscreen.city40:5
+msgctxt "map screen location - industry"
+msgid "Distilling"
+msgstr "증류"
+
+#: mapscreen.city26:6 mapscreen.city27:6 mapscreen.city33:6 mapscreen.city35:6
+msgctxt "map screen location - toxicity"
+msgid "Radioactive Fallout"
+msgstr "방사성 낙진"
+
+#: mapscreen.city27:1
+msgctxt "map screen location - name"
+msgid "Tripoli"
+msgstr "트리폴리"
+
+#: mapscreen.city27:2
+msgctxt "map screen location - population size"
+msgid "8.73 M"
+msgstr "8.73 M"
+
+#: mapscreen.city27:4
+msgctxt "map screen location - language"
+msgid "Arabic (Ancient)"
+msgstr "고대 아랍어"
+
+#: mapscreen.city27:5 mapscreen.city28:5
+msgctxt "map screen location - industry"
+msgid "Fuel Refining"
+msgstr "연료 정제"
+
+#: mapscreen.city28:1
+msgctxt "map screen location - name"
+msgid "Riyadh"
+msgstr "리야드"
+
+#: mapscreen.city28:2
+msgctxt "map screen location - population size"
+msgid "2.03 M"
+msgstr "2.03 M"
+
+#: mapscreen.city29:1
+msgctxt "map screen location - name"
+msgid "Colombo"
+msgstr "콜롬보"
+
+#: mapscreen.city29:2
+msgctxt "map screen location - population size"
+msgid "3.35 M"
+msgstr "3.35 M"
+
+#: mapscreen.city29:4
+msgctxt "map screen location - language"
+msgid "New Sinhalese"
+msgstr "신싱할라어"
+
+#: mapscreen.city30:1
+msgctxt "map screen location - name"
+msgid "Colombo Orbit Station"
+msgstr "콜롬보 궤도 정거장"
+
+#: mapscreen.city30:2
+msgctxt "map screen location - population size"
+msgid "0.0001 M"
+msgstr "0.0001 M"
+
+#: mapscreen.city30:3
+msgctxt "map screen location - landscape"
+msgid "Experimental"
+msgstr "실험 지구"
+
+#: mapscreen.city30:4
+msgctxt "map screen location - language"
+msgid "EuroCorp Technical Multi-State Code"
+msgstr "유로코프 다국적 기술 코드"
+
+#: mapscreen.city30:5
+msgctxt "map screen location - industry"
+msgid "Interstellar Transport, Microgravitic Manufacture"
+msgstr "성간 운송, 미세 중력 제조"
+
+#: mapscreen.city30:6
+msgctxt "map screen location - toxicity"
+msgid "Nil"
+msgstr "없음"
+
+#: mapscreen.city31:1
+msgctxt "map screen location - name"
+msgid "Matochkin Shar"
+msgstr "마토치킨 해협"
+
+#: mapscreen.city31:2
+msgctxt "map screen location - population size"
+msgid "0.017 M"
+msgstr "0.017 M"
+
+#: mapscreen.city31:4
+msgctxt "map screen location - language"
+msgid "Proto-Moldav"
+msgstr "원시 몰도바어"
+
+#: mapscreen.city31:5
+msgctxt "map screen location - industry"
+msgid "Air Re-processing"
+msgstr "대기 재처리"
+
+#: mapscreen.city32:1
+msgctxt "map screen location - name"
+msgid "Voss"
+msgstr "보스"
+
+#: mapscreen.city32:2
+msgctxt "map screen location - population size"
+msgid "0.023 M"
+msgstr "0.023 M"
+
+#: mapscreen.city32:3 mapscreen.city35:3 mapscreen.city39:3 mapscreen.city40:3
+#: mapscreen.city43:3 mapscreen.city47:3
+msgctxt "map screen location - landscape"
+msgid "Sub-Simple Urban"
+msgstr "소도시"
+
+#: mapscreen.city32:4
+msgctxt "map screen location - language"
+msgid "Omni Scando"
+msgstr "범북유럽어"
+
+#: mapscreen.city32:5
+msgctxt "map screen location - industry"
+msgid "Forestry"
+msgstr "임업"
+
+#: mapscreen.city33:1
+msgctxt "map screen location - name"
+msgid "Omsk"
+msgstr "옴스크"
+
+#: mapscreen.city33:2
+msgctxt "map screen location - population size"
+msgid "0.48 M"
+msgstr "0.48 M"
+
+#: mapscreen.city33:4
+msgctxt "map screen location - language"
+msgid "Russian (Ancient)"
+msgstr "고대 러시아어"
+
+#: mapscreen.city34:1
+msgctxt "map screen location - name"
+msgid "Beirut"
+msgstr "베이루트"
+
+#: mapscreen.city34:2
+msgctxt "map screen location - population size"
+msgid "0.75 M"
+msgstr "0.75 M"
+
+#: mapscreen.city34:3
+msgctxt "map screen location - landscape"
+msgid "Sub-Sub-Simple Urban"
+msgstr "소규모 취락"
+
+#: mapscreen.city35:1
+msgctxt "map screen location - name"
+msgid "Ulan Bator"
+msgstr "울란바토르"
+
+#: mapscreen.city35:2
+msgctxt "map screen location - population size"
+msgid "0.274 M"
+msgstr "0.274 M"
+
+#: mapscreen.city35:4
+msgctxt "map screen location - language"
+msgid "Mongol-Chinese"
+msgstr "몽골중국어"
+
+#: mapscreen.city35:5 mapscreen.city41:5 mapscreen.city43:5
+msgctxt "map screen location - industry"
+msgid "Ore Extraction"
+msgstr "광석 채굴"
+
+#: mapscreen.city36:1
+msgctxt "map screen location - name"
+msgid "Seoul"
+msgstr "서울"
+
+#: mapscreen.city36:2
+msgctxt "map screen location - population size"
+msgid "6.5 M"
+msgstr "6.5 M"
+
+#: mapscreen.city36:4
+msgctxt "map screen location - language"
+msgid "United Korean"
+msgstr "통일 한국어"
+
+#: mapscreen.city36:5
+msgctxt "map screen location - industry"
+msgid "Chemical Processing, Vehicle Manufacture"
+msgstr "화학 가공, 자동차 제조"
+
+#: mapscreen.city36:6
+msgctxt "map screen location - toxicity"
+msgid "Chemical Waste, Heavy Industrial"
+msgstr "화학 폐기물, 중공업"
+
+#: mapscreen.city37:1
+msgctxt "map screen location - name"
+msgid "Hanoi"
+msgstr "하노이"
+
+#: mapscreen.city37:2
+msgctxt "map screen location - population size"
+msgid "3.3 M"
+msgstr "3.3 M"
+
+#: mapscreen.city37:4 mapscreen.city38:4
+msgctxt "map screen location - language"
+msgid "Zonal Mandarin"
+msgstr "지역 북경어"
+
+#: mapscreen.city37:5
+msgctxt "map screen location - industry"
+msgid "Animal Husbandry, Vegetative Re-processing"
+msgstr "축산, 식물 재처리"
+
+#: mapscreen.city37:6
+msgctxt "map screen location - toxicity"
+msgid "Animal Effluent, Chemical Waste"
+msgstr "축산 폐수, 화학 폐기물"
+
+#: mapscreen.city38:1
+msgctxt "map screen location - name"
+msgid "Manila"
+msgstr "마닐라"
+
+#: mapscreen.city38:2
+msgctxt "map screen location - population size"
+msgid "8.5 M"
+msgstr "8.5 M"
+
+#: mapscreen.city38:5
+msgctxt "map screen location - industry"
+msgid "Furniture Manufacture"
+msgstr "가구 제조"
+
+#: mapscreen.city39:1
+msgctxt "map screen location - name"
+msgid "Freetown"
+msgstr "프리타운"
+
+#: mapscreen.city39:2
+msgctxt "map screen location - population size"
+msgid "0.18 M"
+msgstr "0.18 M"
+
+#: mapscreen.city39:4 mapscreen.city40:4 mapscreen.city41:4
+msgctxt "map screen location - language"
+msgid "Idiom Afrikaans"
+msgstr "아프리칸스 방언"
+
+#: mapscreen.city39:5
+msgctxt "map screen location - industry"
+msgid "Ore Processing"
+msgstr "광석 가공"
+
+#: mapscreen.city40:1
+msgctxt "map screen location - name"
+msgid "Monrovia"
+msgstr "몬로비아"
+
+#: mapscreen.city40:2
+msgctxt "map screen location - population size"
+msgid "0.65 M"
+msgstr "0.65 M"
+
+#: mapscreen.city41:1
+msgctxt "map screen location - name"
+msgid "Lagos"
+msgstr "라고스"
+
+#: mapscreen.city41:2
+msgctxt "map screen location - population size"
+msgid "1.25 M"
+msgstr "1.25 M"
+
+#: mapscreen.city42:1
+msgctxt "map screen location - name"
+msgid "Nairobi"
+msgstr "나이로비"
+
+#: mapscreen.city42:2
+msgctxt "map screen location - population size"
+msgid "2.3 M"
+msgstr "2.3 M"
+
+#: mapscreen.city42:4
+msgctxt "map screen location - language"
+msgid "Neutral Somali"
+msgstr "중립 소말리어"
+
+#: mapscreen.city42:5
+msgctxt "map screen location - industry"
+msgid "Animal Husbandry, Tanning"
+msgstr "축산, 가죽 가공"
+
+#: mapscreen.city43:1
+msgctxt "map screen location - name"
+msgid "Port Moresby"
+msgstr "포트모르즈비"
+
+#: mapscreen.city43:2
+msgctxt "map screen location - population size"
+msgid "0.93 M"
+msgstr "0.93 M"
+
+#: mapscreen.city44:1
+msgctxt "map screen location - name"
+msgid "Anchorage"
+msgstr "앵커리지"
+
+#: mapscreen.city44:2
+msgctxt "map screen location - population size"
+msgid "0.86 M"
+msgstr "0.86 M"
+
+#: mapscreen.city44:4
+msgctxt "map screen location - language"
+msgid "Anglo-Cyrillic"
+msgstr "영어 키릴 혼합어"
+
+#: mapscreen.city44:5
+msgctxt "map screen location - industry"
+msgid "Weather Manipulation"
+msgstr "기상 조작"
+
+#: mapscreen.city44:6
+msgctxt "map screen location - toxicity"
+msgid "High Radioactive, Light Industrial"
+msgstr "고준위 방사능, 경공업"
+
+#: mapscreen.city45:1
+msgctxt "map screen location - name"
+msgid "Vancouver"
+msgstr "밴쿠버"
+
+#: mapscreen.city45:2
+msgctxt "map screen location - population size"
+msgid "3.5 M"
+msgstr "3.5 M"
+
+#: mapscreen.city45:4
+msgctxt "map screen location - language"
+msgid "Lingvo Pseud"
+msgstr "링보 슈드"
+
+#: mapscreen.city45:5
+msgctxt "map screen location - industry"
+msgid "Magnetic Processing"
+msgstr "자기 처리"
+
+#: mapscreen.city46:1
+msgctxt "map screen location - name"
+msgid "Nuuk"
+msgstr "누크"
+
+#: mapscreen.city46:2
+msgctxt "map screen location - population size"
+msgid "0.065 M"
+msgstr "0.065 M"
+
+#: mapscreen.city46:3
+msgctxt "map screen location - landscape"
+msgid "Municipality"
+msgstr "자치 도시"
+
+#: mapscreen.city46:5
+msgctxt "map screen location - industry"
+msgid "Air"
+msgstr "공기"
+
+#: mapscreen.city46:6
+msgctxt "map screen location - toxicity"
+msgid "Low Radioactive"
+msgstr "저준위 방사능"
+
+#: mapscreen.city47:1
+msgctxt "map screen location - name"
+msgid "Georgetown"
+msgstr "조지타운"
+
+#: mapscreen.city47:2
+msgctxt "map screen location - population size"
+msgid "0.08 M"
+msgstr "0.08 M"
+
+#: mapscreen.city47:4 mapscreen.city48:4
+msgctxt "map screen location - language"
+msgid "Idiom Spania"
+msgstr "스페인 방언"
+
+#: mapscreen.city47:5 mapscreen.city49:5
+msgctxt "map screen location - industry"
+msgid "Mineral Extraction"
+msgstr "광물 채굴"
+
+#: mapscreen.city48:1
+msgctxt "map screen location - name"
+msgid "Lima"
+msgstr "리마"
+
+#: mapscreen.city48:2
+msgctxt "map screen location - population size"
+msgid "3.4 M"
+msgstr "3.4 M"
+
+#: mapscreen.city48:6
+msgctxt "map screen location - toxicity"
+msgid "High Radioactive Waste, Heavy Industrial"
+msgstr "고준위 방사성 폐기물, 중공업"
+
+#: mapscreen.city49:1
+msgctxt "map screen location - name"
+msgid "Sao Paulo"
+msgstr "상파울루"
+
+#: mapscreen.city49:2
+msgctxt "map screen location - population size"
+msgid "18.9 M"
+msgstr "18.9 M"
+
+#: mapscreen.city49:4
+msgctxt "map screen location - language"
+msgid "Portuguese (Ancient)"
+msgstr "고대 포르투갈어"
+
+#: mapscreen.city49:6
+msgctxt "map screen location - toxicity"
+msgid "Radioactive Waste, Light Industrial"
+msgstr "방사성 폐기물, 경공업"
+
+#: sci.death.reason:1
+msgctxt "scientists death reason"
+msgid "Laboratory accident"
+msgstr "실험실 사고"
+
+#: sci.death.reason:2
+msgctxt "scientists death reason"
+msgid "Natural causes"
+msgstr "자연사"
+
+#: sci.death.reason:3
+msgctxt "scientists death reason"
+msgid "Time-delay virus"
+msgstr "시한성 바이러스"
+
+#: sci.death.reason:4
+msgctxt "scientists death reason"
+msgid "Experimental error"
+msgstr "실험 오류"
+
+#: sci.death.reason:5
+msgctxt "scientists death reason"
+msgid "Fatal miscalculation"
+msgstr "치명적 계산 착오"
+
+#: sci.death.reason:6
+msgctxt "scientists death reason"
+msgid "Illogical deduction"
+msgstr "비논리적 추론"
+
+#: sci.death.reason:7
+msgctxt "scientists death reason"
+msgid "Terminal delusion"
+msgstr "말기 망상"
+
+#: sci.death.reason:8
+msgctxt "scientists death reason"
+msgid "Rash judgement"
+msgstr "성급한 판단"
+
+#: sci.death.reason:9
+msgctxt "scientists death reason"
+msgid "Flawed reasoning"
+msgstr "추론 오류"
+
+#: sci.death.reason:10
+msgctxt "scientists death reason"
+msgid "Insanity"
+msgstr "정신 이상"
+
+#: sci.death.reason:11
+msgctxt "scientists death reason"
+msgid "Negligence"
+msgstr "부주의"
+
+#: sci.death.reason:12
+msgctxt "scientists death reason"
+msgid "Unsafe procedure"
+msgstr "안전 절차 위반"
+
+#: sci.death.reason:13
+msgctxt "scientists death reason"
+msgid "Mental collapse"
+msgstr "정신 붕괴"
+
+#: sci.death.reason:14
+msgctxt "scientists death reason"
+msgid "Equipment malfunction"
+msgstr "장비 오작동"
+
+#: sci.death.reason:15
+msgctxt "scientists death reason"
+msgid "Unsuccessful test"
+msgstr "시험 실패"
+
+#: sci.death.reason:16
+msgctxt "scientists death reason"
+msgid "Cardiac arrest"
+msgstr "심정지"
+
+#: sci.death.reason:17
+msgctxt "scientists death reason"
+msgid "Incorrect assumption"
+msgstr "잘못된 가정"
+
+#: sci.death.reason:18
+msgctxt "scientists death reason"
+msgid "Electrocution"
+msgstr "감전"
+
+#: sci.death.reason:19
+msgctxt "scientists death reason"
+msgid "Disintegration"
+msgstr "분해"
+
+#: sci.death.reason:20
+msgctxt "scientists death reason"
+msgid "Misadventure"
+msgstr "불의의 사고"

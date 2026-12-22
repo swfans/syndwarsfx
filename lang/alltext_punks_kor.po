@@ -1,0 +1,1119 @@
+# *****************************************************************************
+#  Syndicate Wars Fan Expansion, source port of the classic game from Bullfrog.
+# *****************************************************************************
+#   @file alltext_punks_kor.po
+#      Menu text for SyndWarsFX translation file
+#  @par Purpose:
+#      Contains translation of the national text in the game.
+#  @par Comment:
+#      Use this file to improve the translation for specific language.
+#  @author   Syndicate Wars Fans
+#  @date     20 Aug 2023 - 02 Sep 2023
+#  @par  Copying and copyrights:
+#      This program is free software; you can redistribute it and/or modify
+#      it under the terms of the GNU General Public License as published by
+#      the Free Software Foundation; either version 2 of the License, or
+#      (at your option) any later version.
+#
+# *****************************************************************************
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Menu text for SyndWarsFX\n"
+"Report-Msgid-Bugs-To: https://github.com/swfans/syndwarsfx/issues\n"
+"POT-Creation-Date: 2025-12-15 22:09+0100\n"
+"PO-Revision-Date: 2026-12-21 00:00+0900\n"
+"Last-Translator: Syndicate Wars Fans\n"
+"Language-Team: Korean\n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0.1\n"
+"X-Poedit-SourceCharset: utf-8\n"
+
+#: mapscreen.heading:1
+msgctxt "map screen headings - name"
+msgid "Dropsite"
+msgstr "투입 지점"
+
+#: mapscreen.heading:2
+msgctxt "map screen headings - population size"
+msgid "UTOPIA Identkeys"
+msgstr "유토피아 식별키"
+
+#: mapscreen.heading:3
+msgctxt "map screen headings - landscape"
+msgid "Infra-structure"
+msgstr "기반 시설"
+
+#: mapscreen.heading:4
+msgctxt "map screen headings - language"
+msgid "Dialect"
+msgstr "언어"
+
+#: mapscreen.heading:5
+msgctxt "map screen headings - industry"
+msgid "Commerce"
+msgstr "산업"
+
+#: mapscreen.heading:6
+msgctxt "map screen headings - toxicity"
+msgid "Toxicity"
+msgstr "오염원"
+
+#: mission.title:68
+msgctxt "mission title"
+msgid "Zealot Attack"
+msgstr "광신도의 습격"
+
+#: mission.brief.mail1.par1.h mission.brief.mail2.par1.h
+#: mission.brief.mail3.par1.h mission.brief.mail4.par1.h
+#: mission.brief.mail5.par1.h mission.brief.mail6.par1.h
+#: mission.brief.mail7.par1.h mission.brief.mail8.par1.h
+#: mission.brief.mail12.par1.h mission.brief.mail13.par1.h
+#: mission.brief.mail14.par1.h mission.brief.mail15.par1.h
+#: mission.brief.mail17.par1.h mission.brief.mail18.par1.h
+#: mission.brief.mail19.par1.h mission.brief.mail21.par1.h
+#: mission.brief.mail23.par1.h mission.brief.mail25.par1.h
+#: mission.brief.mail26.par1.h mission.brief.mail27.par1.h
+#: mission.brief.mail30.par1.h
+msgctxt "mission brief email header"
+msgid "Mission Objectives:"
+msgstr "임무 목표:"
+
+#: mission.brief.mail1.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill the Zealots "
+msgstr "1. 광신도를 제거하라"
+
+#: mission.brief.mail1.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Return to the Detroit IML link"
+msgstr "2. 디트로이트 IML 연결소로 복귀하라"
+
+#: mission.brief.mail1.map35.level4:1
+msgctxt "mission brief tactical information"
+msgid "Zealots leaving Detroit AI base"
+msgstr "디트로이트 AI 기지를 떠나는 광신도들"
+
+#: mission.title:80
+msgctxt "mission title"
+msgid "Clean-Up"
+msgstr "소탕 작전"
+
+#: mission.brief.mail2.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Protect civilian groups from Eurocorp agents"
+msgstr "1. 유로코프 요원들로부터 시민들을 보호하라"
+
+#: mission.brief.mail2.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Kill remaining defending agents"
+msgstr "2. 남은 방어 요원들을 제거하라"
+
+#: mission.brief.mail2.map35.level7:1
+msgctxt "mission brief tactical information"
+msgid "Protest groups"
+msgstr "시위대"
+
+#: mission.brief.mail2.map35.level7:2
+msgctxt "mission brief tactical information"
+msgid "Eurocorp Compound"
+msgstr "유로코프 단지"
+
+#: mission.title:4
+msgctxt "mission title"
+msgid "Clean Up"
+msgstr "잔당 처리"
+
+#: mission.brief.mail3.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill Eurocorp agents (m07l22)"
+msgstr "1. 유로코프 요원들을 제거하라 (m07l22)"
+
+#: mission.brief.mail3.map7.level22:1
+msgctxt "mission brief tactical information"
+msgid "Eurocorp Patrols"
+msgstr "유로코프 순찰대"
+
+#: mission.title:77
+msgctxt "mission title"
+msgid "Guns Guns Guns"
+msgstr "총, 총, 총"
+
+#: mission.brief.mail4.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill the zealot scientist"
+msgstr "1. 광신도 과학자를 제거하라"
+
+#: mission.brief.mail4.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Return to the Riyadh IML link"
+msgstr "2. 리야드 IML 연결소로 복귀하라"
+
+#: mission.brief.mail4.map20.level7:1
+msgctxt "mission brief tactical information"
+msgid "Scientist Location"
+msgstr "과학자 위치"
+
+#: mission.title:60
+msgctxt "mission title"
+msgid "Guns Guns Guns 2"
+msgstr "총, 총, 총 2"
+
+#: mission.brief.mail5.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Gather unguided comrades"
+msgstr "1. 비통제자 동료들을 모아라"
+
+#: mission.brief.mail5.par3.c2
+msgctxt "mission brief email orders"
+msgid "2 Raid Eurocorp armoury"
+msgstr "2. 유로코프 무기고를 습격하라"
+
+#: mission.brief.mail5.par4.c2
+msgctxt "mission brief email orders"
+msgid "3. Kill all Eurocorp Agents"
+msgstr "3. 유로코프 요원을 모두 제거하라"
+
+#: mission.brief.mail5.par5.c2
+msgctxt "mission brief email orders"
+msgid "4. Recover unguided bike"
+msgstr "4. 비통제자의 오토바이를 되찾아라"
+
+#: mission.brief.mail5.map20.level2:1
+msgctxt "mission brief tactical information"
+msgid "Unguided groups"
+msgstr "비통제자 무리"
+
+#: mission.brief.mail5.map20.level2:2
+msgctxt "mission brief tactical information"
+msgid "Eurocorp Armoury"
+msgstr "유로코프 무기고"
+
+#: mission.brief.mail5.map20.level2:3
+msgctxt "mission brief tactical information"
+msgid "Infrastructure targets"
+msgstr "기반 시설 목표물"
+
+#: mission.brief.mail5.map20.level2:4
+msgctxt "mission brief tactical information"
+msgid "Impounded unguided bike"
+msgstr "압수된 비통제자 오토바이"
+
+#: mission.title:64
+msgctxt "mission title"
+msgid "Serve And Shoot"
+msgstr "복무와 사격"
+
+#: mission.brief.mail6.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill the Church of the New Epoch scientist"
+msgstr "1. 신시대 교단 과학자를 제거하라"
+
+#: mission.brief.mail6.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Eliminate all Zealots "
+msgstr "2. 광신도를 모두 제거하라"
+
+#: mission.brief.mail6.par4.c2
+msgctxt "mission brief email orders"
+msgid "3. Evacuate via the IML link "
+msgstr "3. IML 연결소로 철수하라"
+
+#: mission.brief.mail6.map3.level22:1
+msgctxt "mission brief tactical information"
+msgid "Scientist Location (m03l22)"
+msgstr "과학자 위치 (m03l22)"
+
+#: mission.brief.mail6.map3.level22:2
+msgctxt "mission brief tactical information"
+msgid "Zealot Congregation"
+msgstr "광신도 집회"
+
+#: mission.brief.mail6.map3.level22:3
+msgctxt "mission brief tactical information"
+msgid "Exit IML link"
+msgstr "탈출용 IML 연결소"
+
+# #: mission.title:3
+# msgctxt "mission title"
+# msgid "Need Some Prep"
+# msgstr ""
+#: mission.brief.mail7.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Eliminate Eurocorp agents"
+msgstr "1. 유로코프 요원들을 제거하라"
+
+#: mission.brief.mail7.map47.level30:1
+msgctxt "mission brief tactical information"
+msgid "Eurocorp Compound (m47l30)"
+msgstr "유로코프 단지 (m47l30)"
+
+# #: mission.title:1
+# msgctxt "mission title"
+# msgid "General Takeout"
+# msgstr ""
+#: mission.brief.mail8.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill the soldiers before they escape"
+msgstr "1. 병사들이 달아나기 전에 제거하라"
+
+#: mission.brief.mail8.map4.level7:1
+msgctxt "mission brief tactical information"
+msgid "Military Convoy"
+msgstr "군 수송대"
+
+#: mission.title:78
+msgctxt "mission title"
+msgid "Communications"
+msgstr "통신"
+
+#: mission.brief.mail12.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill Eurocorp agents"
+msgstr "1. 유로코프 요원들을 제거하라"
+
+#: mission.brief.mail12.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Collect Explosives"
+msgstr "2. 폭약을 확보하라"
+
+#: mission.brief.mail12.par4.c2
+msgctxt "mission brief email orders"
+msgid "3. Destroy building"
+msgstr "3. 건물을 파괴하라"
+
+#: mission.brief.mail12.par5.c2
+msgctxt "mission brief email orders"
+msgid "4. Evacuate"
+msgstr "4. 철수하라"
+
+#: mission.title:70
+msgctxt "mission title"
+msgid "Art Attack"
+msgstr "예술 테러"
+
+#: mission.brief.mail13.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Destroy the statue"
+msgstr "1. 동상을 파괴하라"
+
+#: mission.brief.mail13.par3.c2
+msgctxt "mission brief email orders"
+msgid " Hint: Explosives are hidden somewhere in the level "
+msgstr "힌트: 지도 어딘가에 폭약이 숨겨져 있다"
+
+#: mission.brief.mail13.map1.level7:1
+msgctxt "mission brief tactical information"
+msgid "Statue location"
+msgstr "동상 위치"
+
+#: mission.title:66
+msgctxt "mission title"
+msgid "The Purge"
+msgstr "숙청"
+
+#: mission.brief.mail14.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill Eurocorp agents (m09l07)"
+msgstr "1. 유로코프 요원들을 제거하라 (m09l07)"
+
+#: mission.brief.mail14.map44.level30:1
+msgctxt "mission brief tactical information"
+msgid "Eurocorp Compound (m44l30)"
+msgstr "유로코프 단지 (m44l30)"
+
+#: mission.title:81
+msgctxt "mission title"
+msgid "Godfather"
+msgstr "대부"
+
+#: mission.brief.mail15.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill the Godfather"
+msgstr "1. 대부를 제거하라"
+
+#: mission.brief.mail15.map9.level7:1
+msgctxt "mission brief tactical information"
+msgid "Godfather's Compound"
+msgstr "대부의 거점"
+
+#: mission.title:62
+msgctxt "mission title"
+msgid "The Rescue"
+msgstr "구출 작전"
+
+#: mission.brief.mail17.par2.c2
+msgctxt "mission brief email orders"
+msgid ""
+"1. Kill Eurocorp scientist and recover location of our imprisoned scientist "
+"ally"
+msgstr "1. 유로코프 과학자를 제거하고 아군 과학자의 감금 장소를 알아내라"
+
+#: mission.brief.mail17.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Rescue imprisoned scientist and evacuate with him"
+msgstr "2. 갇힌 과학자를 구출하고 함께 철수하라"
+
+#: mission.brief.mail17.par4.c2
+msgctxt "mission brief email orders"
+msgid ""
+"Hint: Eurocorp will likely kill the scientist once they know we are coming. "
+"Time is of the essence"
+msgstr "힌트: 우리가 접근하는 걸 알면 유로코프는 과학자를 죽일 것이다. 서둘러라."
+
+#: mission.brief.mail17.par5.c2
+msgctxt "mission brief email orders"
+msgid "Try saving the scientist first"
+msgstr "과학자를 먼저 구출해 보라"
+
+#: mission.brief.mail17.map28.level2:1
+msgctxt "mission brief tactical information"
+msgid "Scientist with Briefcase"
+msgstr "서류 가방을 든 과학자"
+
+#: mission.brief.mail17.map28.level2:2
+msgctxt "mission brief tactical information"
+msgid "Eurocorp Prison"
+msgstr "유로코프 감옥"
+
+#: mission.brief.mail17.map28.level2:3
+msgctxt "mission brief tactical information"
+msgid "Safehouse"
+msgstr "은신처"
+
+#: mission.title:61
+msgctxt "mission title"
+msgid "Dumped"
+msgstr "버림받다"
+
+#: mission.brief.mail19.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Destroy Zealot Vehicles"
+msgstr "1. 광신도 차량을 파괴하라"
+
+#: mission.brief.mail19.map2.level7:1
+msgctxt "mission brief tactical information"
+msgid "Industrial Depot"
+msgstr "산업 창고"
+
+#: mission.brief.mail19.map2.level7:2
+msgctxt "mission brief tactical information"
+msgid "Zealot Temple"
+msgstr "광신도 사원"
+
+#: mission.brief.mail21.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill all Eurocorp agents"
+msgstr "1. 유로코프 요원을 모두 제거하라"
+
+#: mission.brief.mail21.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Recover weapon"
+msgstr "2. 무기를 회수하라"
+
+#: mission.brief.mail21.par4.c2
+msgctxt "mission brief email orders"
+msgid "3. Evacuate"
+msgstr "3. 철수하라"
+
+#: mission.brief.mail21.map40.level15:1
+msgctxt "mission brief tactical information"
+msgid "Eurocorp Armoury (m40l15)"
+msgstr "유로코프 무기고 (m40l15)"
+
+#: mission.brief.mail21.map40.level15:2
+msgctxt "mission brief tactical information"
+msgid "Evac point"
+msgstr "철수 지점"
+
+#: mission.title:75
+msgctxt "mission title"
+msgid "Ferocity"
+msgstr "맹공"
+
+#: mission.brief.mail23.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Assassinate Eurocorp Executives"
+msgstr "1. 유로코프 간부들을 암살하라"
+
+#: mission.brief.mail23.map30.level23:1
+msgctxt "mission brief tactical information"
+msgid "Target Locations"
+msgstr "목표 위치"
+
+#: mission.brief.mail23.map30.level23:2
+msgctxt "mission brief tactical information"
+msgid "Friendly contact"
+msgstr "아군 연락책"
+
+#: mission.title:67
+msgctxt "mission title"
+msgid "Talks Ambush"
+msgstr "회담장 매복"
+
+#: mission.brief.mail25.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Attend the peace talks"
+msgstr "1. 평화 회담에 참석하라"
+
+#: mission.brief.mail25.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Re-arm from weapons cache"
+msgstr "2. 숨겨 둔 무기로 재무장하라"
+
+#: mission.brief.mail25.par4.c2
+msgctxt "mission brief email orders"
+msgid "3. Eliminate all Eurocorp agents"
+msgstr "3. 유로코프 요원을 모두 제거하라"
+
+#: mission.brief.mail25.map26.level4:1
+msgctxt "mission brief tactical information"
+msgid "Talks Location"
+msgstr "회담 장소"
+
+#: mission.brief.mail25.map26.level4:2
+msgctxt "mission brief tactical information"
+msgid "Safe Haven"
+msgstr "피난처"
+
+#: mission.title:5
+msgctxt "mission title"
+msgid "Access Violation"
+msgstr "접근 위반"
+
+#: mission.brief.mail26.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Infiltrate Eurocorp Base via stealth"
+msgstr "1. 유로코프 기지에 은밀히 침투하라"
+
+#: mission.brief.mail26.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Acquire Clone Shield device"
+msgstr "2. 복제 위장막을 확보하라"
+
+#: mission.brief.mail26.par4.c2
+msgctxt "mission brief email orders"
+msgid "3. Forcibly recover C3 research data from Eurocorp scientist"
+msgstr "3. 유로코프 과학자에게서 C3 연구 자료를 빼앗아라"
+
+#: mission.brief.mail26.par5.c2
+msgctxt "mission brief email orders"
+msgid "4. Eliminate remaining Eurocorp scientist"
+msgstr "4. 남은 유로코프 과학자를 제거하라"
+
+#: mission.brief.mail26.map79.level4:1
+msgctxt "mission brief tactical information"
+msgid "Guard patrol safe observation point"
+msgstr "경비 순찰을 안전하게 관찰할 수 있는 곳"
+
+#: mission.brief.mail26.map79.level4:2
+msgctxt "mission brief tactical information"
+msgid "Clone Shield location"
+msgstr "복제 위장막 위치"
+
+#: mission.brief.mail26.map79.level4:3
+msgctxt "mission brief tactical information"
+msgid "Scientist with data briefcase"
+msgstr "자료 가방을 든 과학자"
+
+#: mission.brief.mail26.map79.level4:4
+msgctxt "mission brief tactical information"
+msgid "Secondary Scientist target"
+msgstr "두 번째 목표 과학자"
+
+#: mission.title:8
+msgctxt "mission title"
+msgid "Reformation"
+msgstr "개혁"
+
+#: mission.brief.mail27.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Destroy Church Buildings"
+msgstr "1. 교단 건물들을 파괴하라"
+
+#: mission.brief.mail27.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Kill All Zealots"
+msgstr "2. 광신도를 모두 제거하라"
+
+#: mission.brief.mail27.map25.level4:1
+msgctxt "mission brief tactical information"
+msgid "Zealot church locations"
+msgstr "광신도 교회 위치"
+
+#: mission.brief.mail27.map25.level4:2
+msgctxt "mission brief tactical information"
+msgid "Known collusion between zealots and local police"
+msgstr "광신도와 현지 경찰의 결탁 확인"
+
+#: mission.title:69
+msgctxt "mission title"
+msgid "Trash Church"
+msgstr "교단 박살"
+
+#: mission.brief.mail28.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Kill All Zealots"
+msgstr "1. 광신도를 모두 제거하라"
+
+#: mission.brief.mail28.par3.c2
+msgctxt "mission brief email orders"
+msgid "2. Destroy Building"
+msgstr "2. 건물을 파괴하라"
+
+#: mission.brief.mail28.map36.level4:1
+msgctxt "mission brief tactical information"
+msgid "Zealot cathedral location"
+msgstr "광신도 대성당 위치"
+
+#: mission.brief.mail28.map36.level4:2
+msgctxt "mission brief tactical information"
+msgid "Unguided reinforcements hiding in bar"
+msgstr "술집에 숨은 비통제자 지원군"
+
+#: mission.title:103
+msgctxt "mission title"
+msgid "A Tale of Two Cities"
+msgstr "두 도시 이야기"
+
+#: mission.brief.mail30.par2.c2
+msgctxt "mission brief email orders"
+msgid "1. Destroy Buildings"
+msgstr "1. 건물들을 파괴하라"
+
+#: mission.brief.mail30.map60.level15:1
+msgctxt "mission brief tactical information"
+msgid "Building Targets"
+msgstr "목표 건물"
+
+#: message.win:1
+msgctxt "game win message"
+msgid "You won. The message is TODO."
+msgstr "승리했습니다. 종료 메시지는 준비 중입니다."
+
+#: weapons.UZI.description
+msgctxt "weapons description - uzi"
+msgid ""
+"Forged from the chaos of mid 20th century street-fighting, the energy pellet"
+" modified Uzi 9mm machine gun is still the basis of EuroCorp operations "
+"tech. It's an inexpensive and lightweight backup for agents dealing with "
+"cases of dropout psychosis."
+msgstr ""
+"20세기 중반 시가전의 혼란 속에서 탄생한 우지 9mm 기관단총은 에너지탄을 쓰도록 개량된 지금도 유로코프 작전 장비의 기본이다. 칩 "
+"이탈로 정신 이상을 보이는 시민을 상대할 때 쓰기 좋은 저렴하고 가벼운 보조 무기다."
+
+#: weapons.MINIGUN.description
+msgctxt "weapons description - minigun"
+msgid ""
+"Throughout the New Calendar syndicate deployment of inertia-damped chain "
+"gunners has become more commonplace. This 20mm plasma powered, torque "
+"stabilised version has foam alloy barrels to reduce mass and production "
+"costs."
+msgstr ""
+"신력 시대 들어 신디케이트는 관성 감쇠 장치를 갖춘 기관포 사수를 점점 더 자주 배치하고 있다. 플라스마로 구동되는 이 20mm 모델은 "
+"회전 반동을 억제하며, 발포 합금 총열로 무게와 생산비를 줄였다."
+
+#: weapons.ELLASER.description
+msgctxt "weapons description - electron mace"
+msgid ""
+"This is proof of the Church's revolutionary scientific thinking. Simply put,"
+" it's a kind of lightning whip. We've never made such devices practical; the"
+" energy input required was always prohibitive. This device uses a "
+"sophisticated system of subatomic levers to ensure the absolute minimum "
+"possible drain on a personal power pack, yet it can still be overcharged. "
+"Impressive technology indeed."
+msgstr ""
+"교단의 혁신적인 과학 기술을 보여 주는 일종의 번개 채찍이다. 우리도 실용화를 시도했지만 막대한 전력 소모가 문제였다. 교단은 정교한 "
+"아원자 지렛대 장치로 개인용 전원 팩의 소모를 최소화하면서도 과충전 기능을 살렸다. 실로 놀라운 기술이다."
+
+#: weapons.LASER.description
+msgctxt "weapons description - pulse laser"
+msgid ""
+"This laser makes use of the base TriSodium 89 gas (developed circa -20 NC). "
+"The weapon can be overcharged by delaying trigger release. In critical close"
+" quarters situations, a single overcharged burst of laser fire may be hot "
+"enough to disintegrate its target."
+msgstr ""
+"신력 기원전 20년경 개발된 트리소듐 89 기체를 이용하는 레이저다. 방아쇠를 오래 당겼다가 놓으면 과충전된다. 급박한 근접전에서는 "
+"과충전된 레이저 한 발의 열로도 표적을 분해할 수 있다."
+
+#: weapons.BEAM.description
+msgctxt "weapons description - plasma lance"
+msgid ""
+"Electron annihilation techniques have led to the development of this "
+"powerful weapon. It uses a monopolar focus to project a beam-structured "
+"field which converts atmospheric molecules into plasma. Solid matter is "
+"vapourised on contact with the plasma, releasing even more energy. The field"
+" can wreak utter devastation over a considerable distance. Pull back the "
+"monopolar focus by delaying trigger release for more effective results "
+"against dense or tempered materials."
+msgstr ""
+"전자 소멸 기술로 개발한 강력한 무기다. 단극 초점으로 광선 형태의 장을 만들어 대기 분자를 플라스마로 바꾼다. 접촉한 고체는 기화하며 "
+"더 큰 에너지를 방출하므로 먼 거리까지 초토화할 수 있다. 고밀도 물질이나 강화 소재에는 방아쇠를 오래 당겨 초점을 뒤로 옮기면 더욱 "
+"효과적이다."
+
+#: weapons.RAP.description
+msgctxt "weapons description - launcher"
+msgid ""
+"Designed to face the challenge of New Calendar cyber-proliferation, this "
+"rocket launcher fires a homing grenade which releases a spray of cluster-"
+"bomblets on impact. Rocket guidance features target-seek gyro-stabilization."
+msgstr ""
+"신력 시대의 사이보그 확산에 대응해 개발한 로켓 발사기다. 자이로 안정식 유도 장치로 표적을 추적하는 유탄을 발사한다. 유탄은 충돌과 "
+"동시에 수많은 자탄을 흩뿌린다."
+
+#: weapons.NUCLGREN.description
+msgctxt "weapons description - nuclear grenade"
+msgid ""
+"Stressed Techium in this thermonuclear device's casing dampens blast "
+"products, keeping the chain reaction within a tightly contained area. A "
+"custom isotope core ensures radiation levels drop to within tolerance levels"
+" moments after the explosion. These advancements enable a detonator to be "
+"enclosed in a hand-held casing for the first time. Nevertheless, the blast's"
+" effective radius demands attention be paid to safety."
+msgstr ""
+"특수 처리한 테키움 외피가 폭발 생성물의 확산을 억제해 열핵 연쇄 반응을 좁은 구역에 가둔다. 맞춤형 동위원소 코어 덕분에 폭발 직후 "
+"방사선량은 허용치 이내로 떨어진다. 이 기술로 처음으로 휴대용 외피 안에 기폭 장치까지 넣을 수 있게 됐다. 그래도 폭발 반경을 고려해 "
+"안전거리를 확보해야 한다."
+
+#: weapons.PERSUADER.description
+msgctxt "weapons description - persuadertron"
+msgid ""
+"A standard issue utility for seizing the higher level brain functions of "
+"citizens equipped with UTOPIA CHIPs. Although very low power and "
+"lightweight, the Persuadertron's historical significance should not be "
+"under-estimated, as it was instrumental in bringing about EuroCorp's global "
+"domination. Persuaded subjects follow the controlling agent without "
+"question, to the extent of equipping themselves for combat and engaging in "
+"hostilities without fear."
+msgstr ""
+"유토피아 칩을 이식한 시민의 고등 뇌 기능을 장악하는 표준 장비다. 가볍고 전력 소모도 적지만 유로코프가 세계를 지배하는 데 결정적인 "
+"역할을 했다. 세뇌된 시민은 담당 요원을 무조건 따르며 스스로 무장하고 두려움 없이 전투에 뛰어든다."
+
+#: weapons.FLAMER.description
+msgctxt "weapons description - flamer"
+msgid ""
+"Retro-research recommends this short-range, hand-held napalm jet. When "
+"activated, the weapon squirts ignited petroleum jelly. In contact with "
+"organic matter, the napalm sticks and burns fiercely. A highly effective "
+"crowd control solution."
+msgstr ""
+"구식 무기 연구팀이 추천하는 휴대용 근거리 네이팜 분사기다. 점화된 젤 형태의 연료를 뿜는다. 네이팜은 유기물에 달라붙어 맹렬히 "
+"타오른다. 군중 통제에 매우 효과적이다."
+
+#: weapons.H2HTASER.description
+msgctxt "weapons description - disrupter"
+msgid ""
+"This close-proximity device activates a resonant ion wave which interferes "
+"with CHIP programming of those caught in the wavefront. Put simply, this has"
+" the effect of rendering persuaded individuals un-persuaded once more. The "
+"disrupter would prove most effective against a persuadertron user, where the"
+" ion wave would attack the signal at source, reverting all the targets "
+"persuaded followers to their previously un-persuaded state."
+msgstr ""
+"근거리에서 공명 이온파를 일으켜 범위 안에 있는 사람들의 칩 프로그램을 교란하고 세뇌를 해제한다. 세뇌기 사용자를 직접 겨냥하면 신호의 "
+"근원을 차단하므로 그를 따르던 모든 사람을 한꺼번에 해방할 수 있다."
+
+#: weapons.CRAZYGAS.description
+msgctxt "weapons description - psycho gas"
+msgid ""
+"Research into the narcotic properties of the Creation planet fungus have "
+"yielded the active ingredient of this dangerous hallucinogenic. The hand-"
+"held canister contains a mixture of fungal spores and an oxidising agent "
+"which is released in a cloud, causing psychotic behaviour in anyone within "
+"it. This weapon provides a useful diversionary tactic when the number of "
+"hostiles is too great for other forms of neutralization, though results are "
+"unpredictable."
+msgstr ""
+"크리에이션 행성의 균류에서 추출한 강력한 환각제다. 휴대용 용기에서 방출되는 구름 속에 들어간 사람은 정신 이상 행동을 보인다. 적이 "
+"너무 많아 통상적인 방법으로 제압하기 어려울 때 주의를 돌리기 좋지만 결과를 예측하기는 어렵다."
+
+#: weapons.KOGAS.description
+msgctxt "weapons description - knockout gas"
+msgid ""
+"This hand grenade contains an asphyxiating nerve agent. The cloud emitted on"
+" detonation renders all personnel in the area unconscious for a limited "
+"time."
+msgstr "질식을 유발하는 신경 작용제가 든 수류탄이다. 폭발 시 퍼지는 가스 구름은 범위 내의 모든 사람을 잠시 기절시킨다."
+
+#: weapons.ELEMINE.description
+msgctxt "weapons description - ion mine"
+msgid ""
+"A proximity triggered, electromagnetic pulse mine. Equipment caught in the "
+"pulse's field is temporarily, or even permanently, disabled and the "
+"electrical mechanisms of organic tissue are burned out. Conductors such as "
+"vehicles, street furniture and cyborgs take most of the charge. Can affect "
+"persuaded status of anyone caught in its area of effect."
+msgstr ""
+"접근을 감지하면 전자기 펄스를 방출하는 지뢰다. 범위 안의 장비는 일시적으로 작동을 멈추거나 영구적으로 망가지며 생체 조직의 전기 신호 "
+"체계도 타 버린다. 차량, 가로 시설물, 사이보그 같은 전도체에 전하가 집중된다. 세뇌 상태에도 영향을 줄 수 있다."
+
+#: weapons.EXPLMINE.description
+msgctxt "weapons description - high explosive"
+msgid ""
+"With an impressive area of effect and enough explosive power to inflict "
+"terminal damage on vehicles and do serious damage to buildings, this is a "
+"basic but effective weapon. Place at will in a strategic position in the "
+"mission zone and withdraw your agents to a safe distance. High Explosive's "
+"detonation is triggered by a timer."
+msgstr ""
+"넓은 범위에 걸쳐 차량을 파괴하고 건물에도 큰 피해를 주는 단순하고 강력한 폭약이다. 작전 구역의 요충지에 설치한 뒤 요원들을 안전거리 "
+"밖으로 철수시켜라. 타이머가 끝나면 폭발한다."
+
+#: weapons.LONGRANGE.description
+msgctxt "weapons description - long range rifle"
+msgid ""
+"The new LR Rifle uses monopolar sled technology to accelerate high calibre "
+"depleted uranium ammunition to Mach 5.2. The sled's capacitors completely "
+"discharge in a single shot and must be fully recharged before firing again "
+"but accuracy and operational range are unequalled by other delivery systems."
+" In keeping with the design spec, the rate-of-fire sacrifice buys on-the-fly"
+" re-calibration, making this the optimal sniper's weapon."
+msgstr ""
+"신형 장거리 소총은 단극 활주 장치로 대구경 열화우라늄탄을 마하 5.2까지 가속한다. 한 발에 축전기가 완전히 방전되어 재충전이 "
+"필요하지만 정확도와 사거리는 타의 추종을 불허한다. 연사 속도를 희생한 대신 실시간 조준 보정이 가능해 저격에 최적이다."
+
+#: weapons.AIRSTRIKE.description
+msgctxt "weapons description - satellite rain"
+msgid ""
+"Every satellite in UTOPIA's network of geo-synchronous orbital platforms is "
+"equipped with a stockpile of tungsten-uranium alloy rods on a steerable "
+"mounting. When these rods are launched, the process of atmospheric re-entry "
+"heats them to the point at which they liquefy, producing a plasma rain with "
+"true battlefield potential. We can now successfully over-ride the system "
+"lockouts triggered by Harbinger. By transmitting re-initialisation "
+"protocols, the system can be placed at your agents' disposal. This can be "
+"done using a hand-held activator but caution should be exercised; the cost "
+"of firing this system is extremely high."
+msgstr ""
+"유토피아의 모든 정지 궤도 위성에는 방향을 조절할 수 있는 발사대와 텅스텐 우라늄 합금봉이 비축되어 있다. 발사된 합금봉은 대기권 재진입"
+" 열로 녹아 플라스마 비를 뿌린다. 전령으로 인한 시스템 잠금을 해제하는 데 성공했다. 휴대용 작동기로 재초기화 명령을 전송해 위성을 "
+"사용할 수 있다. 발사 비용이 막대하므로 주의하라."
+
+#: weapons.QDEVASTATOR.description
+msgctxt "weapons description - graviton gun"
+msgid ""
+"Twin graviton prisms in a Noxon-filled chamber act as a catalyst for a chain"
+" reaction which inverts the strong molecular force along a path defined by "
+"gravitic polarisation. The chain reaction begins when the trigger is pressed"
+" and is contained in the Noxon chamber, where it builds up until the trigger"
+" is released. Targeted matter is ripped apart molecule by molecule. The "
+"weapon may cause collateral damage as it emits tendrils of excess energy."
+msgstr ""
+"녹슨 기체가 든 챔버의 중력자 프리즘 한 쌍이 중력 편광 경로를 따라 분자 결합력을 역전시키는 연쇄 반응을 일으킨다. 방아쇠를 당기면 "
+"반응이 시작되고 놓을 때까지 챔버 안에 에너지가 축적된다. 표적은 분자 단위로 찢어진다. 잉여 에너지가 사방으로 뻗어 주변에도 피해를 줄"
+" 수 있다."
+
+#: weapons.RAZORWIRE.description
+msgctxt "weapons description - razor wire"
+msgid ""
+"This titanium-steel alloy wire is fashioned into a very long, very thin and "
+"very sharp spiked coil. Its use prevents access to secure areas by "
+"unauthorised civilians and presents a considerable obstacle for even "
+"cybernetically enhanced intruders to overcome. Its lethal nature is enhanced"
+" by its near invisibility to unmodified eyes."
+msgstr ""
+"티타늄강 합금으로 만든 길고 가늘며 날카로운 가시 철선이다. 민간인의 보안 구역 무단 출입을 막고 신체를 개조한 침입자에게도 상당한 "
+"장애가 된다. 개조하지 않은 눈으로는 거의 보이지 않아 더욱 치명적이다."
+
+#: weapons.PERSUADER2.description
+msgctxt "weapons description - persuadertron ii"
+msgid ""
+"Drennan's on-going research into Church technology has paid off with the "
+"development of the Persuadertron II. This device is capable of infiltrating "
+"the minds of even the most battle-hardened zealot. Once exposed to its "
+"influence, cultists will obey your orders as doggedly as they followed the "
+"Church's twisted teachings."
+msgstr ""
+"드레넌이 교단 기술을 꾸준히 연구한 끝에 세뇌기 II를 개발했다. 아무리 노련한 광신도의 정신에도 침투할 수 있다. 세뇌된 교단원은 "
+"교단의 뒤틀린 가르침을 따르던 그 열성 그대로 당신의 명령에 복종한다."
+
+#: weapons.STASISFLD.description
+msgctxt "weapons description - stasis field"
+msgid ""
+"This portable field generator actually alters the rate at which time passes "
+"within the field. Held in near-suspended animation, the reaction speed of "
+"anyone or anything in the field is negligible, thus making the target much "
+"more vulnerable to other forms of attack. The energy required to activate "
+"the field is considerable and the timing of its operation should be chosen "
+"with care."
+msgstr ""
+"범위 안의 시간 흐름을 바꾸는 휴대용 발생기다. 사람과 사물의 반응이 거의 정지할 정도로 느려져 다른 공격에 취약해진다. 가동에 막대한 "
+"에너지가 필요하므로 사용할 순간을 신중하게 선택하라."
+
+#: weapons.SOULGUN.description
+msgctxt "weapons description - chromotap"
+msgid ""
+"In one of the Nine's most esoteric breakthroughs, they have learned how to "
+"unlock the electrochemical forces still locked away in the bodies of "
+"terminated organisms. The understanding of these mechanisms we now have "
+"gives us complete power over them. The Chromotap is based on this "
+"technology. It extracts energy from organic matter at the cellular level and"
+" transfers it to the device's controller. The Chromotap is especially useful"
+" for recharging agents after a firefight, as it can still utilise the "
+"cellular energy of casualties."
+msgstr ""
+"9인회는 죽은 생물의 몸에 남은 전기화학 에너지를 끌어내는 비법을 알아냈다. 이제 우리도 그 원리를 완전히 이해한다. 이 기술을 이용한 "
+"크로모탭은 유기물에서 세포 단위로 에너지를 추출해 사용자에게 전달한다. 사망자의 세포 에너지도 이용할 수 있어 교전 후 요원의 에너지를 "
+"보충하기에 특히 유용하다."
+
+#: weapons.TIMEGUN.description
+msgctxt "weapons description - displacertron"
+msgid ""
+"Professor Drennan has come up with the goods again. The Displacertron uses a"
+" core of ultra-dense matter surrounded by a stroboscopic stasis shell to "
+"provide limited access to higher dimensional time. This causes the target to"
+" vanish entirely and reappear at a point in the near future. Never has the "
+"saboteur been given a more powerful tool."
+msgstr ""
+"드레넌 교수가 또 한 건 해냈다. 초고밀도 물질 코어를 빠르게 점멸하는 정지장으로 감싸 고차원 시간에 잠시 접근한다. 표적은 완전히 "
+"사라졌다가 가까운 미래의 한 시점에 다시 나타난다. 파괴 공작원에게 이보다 강력한 도구는 없었다."
+
+#: weapons.CEREBUSIFF.description
+msgctxt "weapons description - cerberus iff"
+msgid ""
+"This electronic guardian can make a big difference to your agents' defensive"
+" actions and attacks. Positioned in an appropriate area and armed with a "
+"pulse laser, it takes on sentry duty and will open fire on any unsuspecting "
+"hostile target that comes in range until it exhausts its power pack or is "
+"destroyed."
+msgstr ""
+"공격과 방어 양쪽에서 위력을 발휘하는 전자 경비 장치다. 적절한 위치에 설치하면 펄스 레이저로 경계 임무를 수행한다. 전원이 바닥나거나 "
+"파괴될 때까지 사거리 안에 들어온 적을 자동으로 공격한다."
+
+#: weapons.MEDI1.description
+msgctxt "weapons description - medikit"
+msgid ""
+"This multifunction pack can be used to quickly repair the kinds of wounds "
+"and damage sustained in combat. The kit comprises a toughened skin graft "
+"patch impregnated with anaesthetic and surgical nanobots. Can be used once "
+"only."
+msgstr ""
+"전투 중 입은 부상과 손상을 신속히 치료하는 다기능 키트다. 마취제와 수술용 나노봇이 들어 있는 강화 피부 이식 패치로 구성된다. 한 "
+"번만 사용할 수 있다."
+
+#: weapons.MEDI2.description
+msgctxt "weapons description - automedikit"
+msgid ""
+"Like the Medikit, except that this upgraded version is worn by the user, so "
+"that it can automatically detect the level of damage sustained. If it drops "
+"below a critical level, the AutoMedikit activates itself and conducts "
+"accelerated surgical repairs. The AutoMedikit takes a few moments to start "
+"working, so a user who is continually sustaining damage might perish before "
+"the kit has a chance to work."
+msgstr ""
+"착용자의 손상 정도를 자동 감지하는 개량형 구급 키트다. 체력이 위험 수준으로 떨어지면 자동으로 작동해 긴급 수술을 한다. 작동까지 "
+"약간의 시간이 걸리므로 계속 공격받으면 치료가 시작되기 전에 사망할 수도 있다."
+
+#: weapons.EXPLWIRE.description
+msgctxt "weapons description - trigger wire"
+msgid ""
+"Similar to Razor Wire, Trigger Wire is an excellent tool for access-"
+"prevention. Just a few molecules thick, Trigger Wire is very difficult to "
+"see with even the later modification eyes, yet when touched activates "
+"multiple explosions along its length."
+msgstr ""
+"면도날 철선처럼 접근 차단에 적합하다. 두께가 분자 몇 개에 불과해 최신 개조 안구로도 식별하기 어렵다. 건드리면 철선을 따라 여러 "
+"곳에서 폭발이 일어난다."
+
+#: weapons.CLONESHLD.description
+msgctxt "weapons description - clone shield"
+msgid ""
+"Produces a disguise so effective it fools even UTOPIA scanner readouts. The "
+"Clone Shield organically alters clothing and an agent's features, turning "
+"the user into an ordinary executive for a time. This can be extremely useful"
+" to agents on infiltration assignments, as they blend into any executive "
+"zone."
+msgstr ""
+"유토피아 스캐너까지 속이는 위장 장치다. 요원의 옷과 외모를 유기적으로 바꿔 한동안 평범한 간부처럼 보이게 한다. 간부 전용 구역에 "
+"자연스럽게 섞일 수 있어 잠입 작전에 매우 유용하다."
+
+#: mods.LEGS1.description
+msgctxt "mods description - legs 1"
+msgid ""
+"Constructed of a lightweight plasteel core with vat-grown organic outer "
+"coating, these artificial legs provide immediate improvement to both an "
+"agent's health and top speed. Stamina is also improved, thereby increasing "
+"the range an agent fitted with these legs can cover at maximum speed."
+msgstr ""
+"가벼운 플라스틸 골격에 배양한 생체 조직을 입힌 의족이다. 요원의 체력과 최고 속도가 즉시 향상된다. 지구력도 높아져 최고 속도로 더 "
+"멀리 달릴 수 있다."
+
+#: mods.LEGS2.description
+msgctxt "mods description - legs 2"
+msgid ""
+"Advances in foam-metal technologies have produced this cybernetic limb "
+"system. Legs 2 deliver an impressive boost to speed, stamina and health, "
+"which prolongs an agent's maximum operational capacity still further."
+msgstr ""
+"발포 금속 기술의 발전으로 탄생한 사이버 의족이다. 속도와 지구력, 체력이 크게 향상되어 요원이 더 오랫동안 최대 능력을 발휘할 수 "
+"있다."
+
+#: mods.LEGS3.description
+msgctxt "mods description - legs 3"
+msgid ""
+"Level 3 legs replace the fibre-optic nervous transmission found at lower "
+"levels with Super-Synapse memory plastic. The deployment of agents modified "
+"with level 3 legs is likely to have a profound impact on combat zone "
+"performance."
+msgstr ""
+"하위 모델의 광섬유 신경 전달계를 슈퍼 시냅스 형상 기억 플라스틱으로 교체했다. 3단계 의족을 장착한 요원은 전장에서 한층 뛰어난 활약을"
+" 보일 것이다."
+
+#: mods.ARMS1.description
+msgctxt "mods description - arms 1"
+msgid ""
+"With the tungsten tendons and steel sinews of cybernetic arms, your agents "
+"will experience an immediate improvement in accuracy when shooting, and a "
+"subsequent saving in energy. The operational lifespan of an agent equipped "
+"with these arms is also lengthened by the characteristic health boost which "
+"accompanies cybernetic enhancement."
+msgstr ""
+"텅스텐 힘줄과 강철 근섬유로 사격 정확도가 즉시 향상되어 에너지를 절약할 수 있다. 신체 개조에 따른 체력 증가로 요원의 작전 가능 "
+"시간도 늘어난다."
+
+#: mods.ARMS2.description
+msgctxt "mods description - arms 2"
+msgid ""
+"The foam-metal manufacturing process is now being successfully applied to "
+"precision cybernetics. With less inertia to overcome, these lightweight arms"
+" not only deliver a demonstrable improvement to accuracy but to range of "
+"throw as well."
+msgstr ""
+"발포 금속 제조 공정을 정밀 신체 개조에 적용하는 데 성공했다. 가벼워진 팔은 관성이 작아 사격 정확도가 향상되며 물체를 더 멀리 던질 "
+"수 있다."
+
+#: mods.ARMS3.description
+msgctxt "mods description - arms 3"
+msgid ""
+"The ultimate in forelimb technology is at your disposal. As our agents are "
+"facing increasingly well-equipped punks and cultists, the tangible "
+"improvements to combat proficiency these limbs provide will help to sustain "
+"our mission objective success rate."
+msgstr ""
+"현존하는 최고 수준의 의수다. 갈수록 좋은 장비를 갖추는 펑크족과 교단원을 상대로 요원의 전투 능력을 크게 높여 임무 성공률을 유지하는 "
+"데 도움을 준다."
+
+#: mods.CHEST1.description
+msgctxt "mods description - body 1"
+msgid ""
+"For significantly increased survivability in hostile environments, encase an"
+" agent's vital organs in triple-plate titanium alloy. An enhanced body "
+"modification provides the single biggest protection from punishment you can "
+"give a cyborg. Note that this modification must be fitted in order for the "
+"cyborg to support any other mods."
+msgstr ""
+"주요 장기를 삼중 티타늄 합금판으로 감싸 적대적인 환경에서 생존율을 크게 높인다. 몸통 개조는 사이보그에게 가장 큰 방어력 향상을 "
+"제공한다. 다른 개조를 장착하려면 먼저 몸통을 개조해야 한다."
+
+#: mods.CHEST2.description
+msgctxt "mods description - body 2"
+msgid ""
+"This enhancement uses the honeycombed superstructure of foam-metal, forged "
+"in the microgravity of low orbit, to make it lighter than the body "
+"prosthetic currently in use and a higher tensile strength. Improved energy "
+"reserve is just one of the advantages of a level 2 body upgrade. "
+"Operationally, this translates into having more power and there being less "
+"risk of critical damage. With a level 2 body, the way is clear for you to "
+"upgrade to level 3 modifications in all other categories."
+msgstr ""
+"저궤도의 미세 중력에서 만든 벌집 구조의 발포 금속으로 기존 몸통보다 가볍고 인장 강도가 높다. 에너지 저장량이 늘어 더 큰 출력을 내고"
+" 치명상을 입을 위험도 줄어든다. 2단계 몸통을 장착하면 나머지 부위를 모두 3단계까지 개조할 수 있다."
+
+#: mods.CHEST3.description
+msgctxt "mods description - body 3"
+msgid ""
+"Memory plastic tendons replace the steel micro-fibres of earlier mods, "
+"making the cyborg now significantly tougher than any with lower tech "
+"upgrades. Most notably, this enhancement protects an agent from all known "
+"nerve gas weapons."
+msgstr ""
+"기존의 강철 미세 섬유를 형상 기억 플라스틱 힘줄로 교체해 하위 모델보다 훨씬 튼튼하다. 특히 지금까지 알려진 모든 신경 가스 무기로부터"
+" 요원을 보호한다."
+
+#: mods.BRAIN1.description
+msgctxt "mods description - brain 1"
+msgid ""
+"It's the ability to make decisions independently of Executive control that "
+"differentiates a decisive agent from a dead agent. This unit contains "
+"diamond processors in a 3D matrix integrated with the cyborg's conventional "
+"cognitive biomass. It increases basic perceptions and contains trauma "
+"management software to improve the cyborg's ability to withstand otherwise "
+"critical damage."
+msgstr ""
+"간부의 지시 없이도 독자적으로 판단할 수 있느냐에 요원의 생사가 달려 있다. 다이아몬드 프로세서를 입체 배열로 구성해 기존 인지 조직과 "
+"통합했다. 기본 지각 능력을 높이고 외상 관리 소프트웨어로 치명적인 손상을 견디게 한다."
+
+#: mods.BRAIN2.description
+msgctxt "mods description - brain 2"
+msgid ""
+"Holographic core memory decreases reaction lag and boosts persuadertron "
+"range and signal strength. It also increases the cyborg's resistance to "
+"attempts to persuade it. This brain model brings perceptual enhancements "
+"across the board and further improvements to the trauma software, increasing"
+" the cyborg's survivability margin."
+msgstr ""
+"홀로그램 코어 메모리로 반응 지연을 줄이고 세뇌기의 사거리와 신호 강도를 높인다. 적의 세뇌에 대한 저항력도 향상된다. 전반적인 지각 "
+"능력과 외상 관리 소프트웨어를 개선해 생존율을 높였다."
+
+#: mods.BRAIN3.description
+msgctxt "mods description - brain 3"
+msgid ""
+"The apogee of portable artificial intelligence technology. At level 3 a "
+"modified brain not only delivers increased health but also guarantees "
+"improved targeting accuracy; hit rate and energy efficiency benefits. The "
+"cyborg can be exposed to environments which would destroy the biological "
+"brain almost instantly; this unit can completely backup the biological data "
+"and enable the agent to continue to function."
+msgstr ""
+"휴대용 인공지능 기술의 정점이다. 체력과 조준 정확도가 높아져 명중률과 에너지 효율이 향상된다. 생체 두뇌가 순식간에 파괴되는 환경에서도"
+" 모든 생체 데이터를 백업해 요원이 계속 활동할 수 있다."
+
+#: mods.SKIN1.description
+msgctxt "mods description - hard skin"
+msgid ""
+"This is complex cellular cyberskin, weaved to provide a bullet-resistant "
+"epidermis that radically reduces damage from projectile weapons. Development"
+" of a pachyderm/steel mesh hybrid and careful cosmetic enhancement has "
+"produced a substance that is extraordinarily tough but just as flexible as "
+"normal, vat-grown cyborg flesh."
+msgstr ""
+"투사체 무기의 피해를 크게 줄이는 복합 세포 인공 피부다. 두꺼운 동물 가죽과 강철 그물망을 결합하고 외관을 정교하게 다듬어 매우 "
+"질기면서도 일반 배양 사이보그 피부만큼 유연하다."
+
+#: mods.SKIN2.description
+msgctxt "mods description - flame skin"
+msgid ""
+"This cyberskin takes advantage of the latest form of non-toxic asbestos "
+"designed for use in spacecraft re-entry. When carrying out operations during"
+" firestorm conditions, an agent wearing this skin would suffer far less from"
+" incendiary damage than an unprotected counterpart."
+msgstr ""
+"우주선의 대기권 재진입을 위해 개발한 최신 무독성 석면을 사용한다. 화염이 휘몰아치는 작전 환경에서도 보호 장비가 없는 요원보다 소이 "
+"무기의 피해를 훨씬 적게 받는다."
+
+#: mods.SKIN3.description
+msgctxt "mods description - energy skin"
+msgid ""
+"This is a cyberskin variant based on hydrocarbon polymer augmented by fibre-"
+"optic micro-filaments. It should absorb much of the destructive power of "
+"energy-based weapon systems. The energy is dispersed from the point of "
+"impact around the modified agent's body, and recycled to sustain the skin's "
+"protective properties."
+msgstr ""
+"탄화수소 중합체를 미세 광섬유로 강화한 인공 피부다. 에너지 무기의 파괴력을 상당 부분 흡수한다. 충격 지점에서 온몸으로 에너지를 분산한"
+" 뒤 피부의 방어력을 유지하는 데 재활용한다."
+
+#: mods.SKIN4.description
+msgctxt "mods description - stealth skin"
+msgid ""
+"This is cutting edge cyberskin technology. The skin uses asynchronous "
+"temporal phase-shifting cells to confuse targetting systems, making weapon "
+"lock very hard to get. An agent wearing this skin would be almost invisible "
+"to his opponents' firepower."
+msgstr ""
+"최첨단 인공 피부 기술이다. 비동기식 시간 위상 변환 세포로 조준 장치를 교란해 표적 고정을 어렵게 만든다. 적의 무기에는 착용자가 거의"
+" 보이지 않는다."

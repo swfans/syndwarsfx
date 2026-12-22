@@ -24,6 +24,7 @@
 #include "bfscreen.h"
 #include "bfsprite.h"
 #include "bftext.h"
+#include "bffont.h"
 #include "poly.h"
 #include "bfjoyst.h"
 #include "ssampply.h"
@@ -548,6 +549,17 @@ short get_text_box_lines_visible(struct ScreenTextBox *p_box)
     return get_text_box_window_lines_visible(p_box);
 }
 
+/* Fade positions are byte offsets. Keep colour codes and Hangul pairs intact. */
+static int fade_next_offset(const char *text, int offset, int length)
+{
+    if (offset < 0 || offset >= length)
+        return offset + 1;
+    if (lbKoreanFont && offset + 1 < length &&
+        (text[offset] == 14 || is_wide_charcode((ubyte)text[offset])))
+        return offset + 2;
+    return offset + 1;
+}
+
 TbBool flashy_draw_text(int x, int y, const char *text, ubyte speed, int top_line, short *textpos, int cyan_flag)
 {
     char *gtext;
@@ -569,48 +581,27 @@ TbBool flashy_draw_text(int x, int y, const char *text, ubyte speed, int top_lin
         LbMemoryCopy(gtext, text, pos);
     if (pos <= 0)
         pos = 0;
-    if (cyan_flag)
+    chunk_no = cyan_flag ? 12 : 6;
+    gtext[pos++] = 27;
+    chunk_end = *textpos;
+    for (i = 0; i < (cyan_flag ? 4 : 6) && chunk_end < text_tot_len; i++, chunk_no++)
     {
-        chunk_no = 12;
-        gtext[pos] = 27;
-        pos += 1;
-        for (i = 0; i < 4; i++)
-        {
-            chunk_end = i + *textpos;
-            if ((chunk_end >= 0) && (chunk_end < text_tot_len))
-            {
-              gtext[pos + 0] = 14;
-              gtext[pos + 1] = chunk_no;
-              gtext[pos + 2] = text[i + *textpos];
-              pos += 3;
-            }
-            ++chunk_no;
-        }
-    }
-    else
-    {
-        chunk_no = 6;
-        gtext[pos] = 27;
-        pos += 1;
-        for (i = 0; i < 6; i++)
-        {
-            chunk_end = i + *textpos;
-            if ((chunk_end >= 0) && (chunk_end < text_tot_len))
-            {
-              gtext[pos + 0] = 14;
-              gtext[pos + 1] = chunk_no;
-              gtext[pos + 2] = text[i + *textpos];
-              pos += 3;
-            }
-            ++chunk_no;
-        }
+        int begin = chunk_end;
+        chunk_end = fade_next_offset(text, begin, text_tot_len);
+        if (begin < 0)
+            continue;
+        gtext[pos++] = 14;
+        gtext[pos++] = chunk_no;
+        while (begin < chunk_end)
+            gtext[pos++] = text[begin++];
     }
     gtext[pos + 0] = 28;
     gtext[pos + 1] = 0;
     pos += 2;
     text_buf_pos += pos;
 
-    *textpos += speed;
+    for (i = 0; i < speed && *textpos < text_tot_len; i++)
+        *textpos = fade_next_offset(text, *textpos, text_tot_len);
     draw_text_purple_list2(x, y, gtext, top_line);
     play_sample_using_heap(0, 114, 127, 64, 100, 0, 3);
     return 0;

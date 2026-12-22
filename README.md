@@ -60,13 +60,26 @@ installation.
 
 * Multi-lingual CD contains `eng` `fre` `ita` `spa` `swe`,
 * German release is required to use `ger`,
-* Japaneses "SW Premium" release contains `eng` `fre` `jap`, but asian fonts
-  are not supported by the port.
+* Japanese "SW Premium" release contains `eng` `fre` `jap`, but the port
+  does not support Japanese fonts.
 
 After installing, you can change the language manually by editing `config.ini`.
 Some fanmade translations can be actually only enabled this way. However,
 several media files which are not packaged with **SyndWarsFX** will stay
 at the language version chosen during installation, so it still matters.
+
+For the partial Korean translation, install with an available CD language,
+then set `Language = kor` in `config.ini`. Both the updated executable and
+the `language/kor` files are required. Keep the English menu icons from the
+SyndWarsFX graphics pack in `language/eng`. Untranslated entries use English.
+The Korean text tools accept ASCII and the 2,350 precomposed Hangul
+syllables of KS X 1001. The bundled bitmap subset comes from
+[Galmuri9](https://github.com/quiple/galmuri) 2.404 by Lee Minseo
+([SIL OFL 1.1](bflibrary/Galmuri-OFL.md)). To regenerate it:
+
+```
+python3 util/galmuri.py Galmuri9.bdf > bflibrary/src/general/galmuri.inc
+```
 
 The steps you need to take for installation vary depending on your operating system.
 

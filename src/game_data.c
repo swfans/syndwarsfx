@@ -19,7 +19,9 @@
 #include "game_data.h"
 
 #include <assert.h>
+#include <string.h>
 #include "bffile.h"
+#include "bffont.h"
 #include "bfdir.h"
 #include "bffnuniq.h"
 #include "bfmemut.h"
@@ -282,6 +284,7 @@ void setup_file_names(void)
 
 void setup_language_file_names(void)
 {
+    lbKoreanFont = strcmp(language_3str, "kor") == 0;
     snprintf(game_dir_language, sizeof(game_dir_language), "language/%s", language_3str);
 }
 

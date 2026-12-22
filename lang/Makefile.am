@@ -250,6 +250,55 @@ $(langallpol_WADFILES_P): $(langallpol_POFILES_P)
 	$(MKDIR_P) "$(@D)"
 	$(TEXTWAD) -t "$(word 1,$(langall_eu_ETBLS))" -m "$(word 1,$(langall_eu_ETBLS))" -w $@ -c $+
 
+langallkor_DATFILES_C = \
+    kor/guitext.dat
+
+langallkor_WADFILES_S = \
+    kor/alltext-s.wad \
+    kor/alltext-s.idx
+
+langallkor_WADFILES_Z = \
+    kor/alltext-z.wad \
+    kor/alltext-z.idx
+
+langallkor_WADFILES_P = \
+    kor/alltext-p.wad \
+    kor/alltext-p.idx
+
+langallkor_POFILES_C = \
+    guitext_comm_kor.po
+
+langallkor_POFILES_S = \
+	alltext_syndct_kor.po \
+	alltext_comm_kor.po
+
+langallkor_POFILES_Z = \
+	alltext_church_kor.po \
+	alltext_comm_kor.po
+
+langallkor_POFILES_P = \
+	alltext_punks_kor.po \
+	alltext_comm_kor.po
+
+langallkordir = $(prefix)/$(PACKAGE)/language/kor
+langallkor_DATA = $(langallkor_DATFILES_C) $(langallkor_WADFILES_S) $(langallkor_WADFILES_Z) $(langallkor_WADFILES_P)
+
+$(langallkor_DATFILES_C): $(langallkor_POFILES_C)
+	$(MKDIR_P) "$(@D)"
+	$(TEXTDAT) -t euc_kr -d $@ -c $+
+
+$(langallkor_WADFILES_S): $(langallkor_POFILES_S)
+	$(MKDIR_P) "$(@D)"
+	$(TEXTWAD) -t euc_kr -m euc_kr -w $@ -c $+
+
+$(langallkor_WADFILES_Z): $(langallkor_POFILES_Z)
+	$(MKDIR_P) "$(@D)"
+	$(TEXTWAD) -t euc_kr -m euc_kr -w $@ -c $+
+
+$(langallkor_WADFILES_P): $(langallkor_POFILES_P)
+	$(MKDIR_P) "$(@D)"
+	$(TEXTWAD) -t euc_kr -m euc_kr -w $@ -c $+
+
 langallspa_DATFILES_C = \
     spa/guitext.dat
 
@@ -348,7 +397,7 @@ $(langallswe_WADFILES_P): $(langallswe_POFILES_P)
 	$(MKDIR_P) "$(@D)"
 	$(TEXTWAD) -t "$(word 1,$(langall_eu_ETBLS))" -m "$(word 1,$(langall_eu_ETBLS))" -w $@ -c $+
 
-EXTRA_DIST = \
+EXTRA_DIST = $(langallkor_POFILES_C) $(langallkor_POFILES_S) $(langallkor_POFILES_Z) $(langallkor_POFILES_P) \
 	langallfre \
 	langallger \
 	langallita \

@@ -47,6 +47,10 @@ TbResult KEvent(const SDL_Event *ev);
 TbResult JEvent(const SDL_Event *ev);
 TbResult LbIScreenSurfaceRestoreLost(void);
 
+/* A null Win32 cursor can revert to the host arrow under Wine. Give the
+ * game window a transparent cursor while it draws its own sprite. */
+static SDL_Cursor *game_cursor;
+
 TbResult LbBaseInitialise(void)
 {
 #if 0
@@ -77,7 +81,15 @@ TbResult LbBaseInitialise(void)
         LOGERR("SDL init: %s",SDL_GetError());
         return Lb_FAIL;
     }
-    SDL_ShowCursor(SDL_DISABLE);
+    if (SDL_GetHintBoolean("SWFX_TRANSPARENT_CURSOR", SDL_FALSE) && !game_cursor) {
+        static const Uint8 blank[32] = {0};
+        game_cursor = SDL_CreateCursor(blank, blank, 16, 16, 0, 0);
+        if (!game_cursor)
+            LOGERR("Cannot create transparent cursor: %s", SDL_GetError());
+    }
+    if (game_cursor)
+        SDL_SetCursor(game_cursor);
+    SDL_ShowCursor(game_cursor ? SDL_ENABLE : SDL_DISABLE);
     // Setup the atexit() call to un-initialize
 #if defined(LBI_SDL_QUIT_USE_ATEXIT)
     atexit(SDL_Quit);
@@ -108,6 +120,14 @@ TbResult WEvent(const SDL_Event *ev)
             lbAppActive = (ev->window.event == SDL_WINDOWEVENT_FOCUS_GAINED);
             LOGNO("Active = %d",(int)lbAppActive);
             LbInputRestate();
+        }
+        if (game_cursor) {
+            if (ev->window.event == SDL_WINDOWEVENT_FOCUS_LOST ||
+                ev->window.event == SDL_WINDOWEVENT_LEAVE)
+                SDL_SetCursor(SDL_GetDefaultCursor());
+            else if (ev->window.event == SDL_WINDOWEVENT_FOCUS_GAINED ||
+                (lbAppActive && ev->window.event == SDL_WINDOWEVENT_ENTER))
+                SDL_SetCursor(game_cursor);
         }
         LbIScreenSurfaceRestoreLost();
         if ((lbAppActive) && (lbDisplay.Palette != NULL)) {
@@ -226,6 +246,11 @@ TbResult LbUnregisterIdleHandler(TbIdleControl cb)
 
 TbResult LbBaseReset(void)
 {
+    if (game_cursor) {
+        SDL_SetCursor(SDL_GetDefaultCursor());
+        SDL_FreeCursor(game_cursor);
+        game_cursor = NULL;
+    }
     lbLibInitialised = false;
     LbMemorySet(lbIdleHandlers, 0, sizeof(lbIdleHandlers));
 #if !defined(LBI_SDL_QUIT_USE_ATEXIT)

@@ -19,6 +19,7 @@
 /******************************************************************************/
 #include <stdbool.h>
 #include <SDL.h>
+#include "viewport.h"
 #include "bfmouse.h"
 
 #if defined(HAVE_CONFIG_H)
@@ -271,6 +272,27 @@ TbResult LbMouseOnMove(struct TbPoint pos)
     return Lb_SUCCESS;
 }
 
+static bool desktop_mouse_position(struct TbPoint *pos)
+{
+    int w, h;
+    SDL_GetWindowSize(lbWindow, &w, &h);
+    int sw = lbScreenSurfaceDimensions.Width, sh = lbScreenSurfaceDimensions.Height;
+    int gw = lbDisplay.GraphicsScreenWidth, gh = lbDisplay.GraphicsScreenHeight;
+    if (w <= 0 || h <= 0 || sw <= 0 || sh <= 0 || gw <= 0 || gh <= 0)
+        return false;
+    SDL_Rect view = LbGameViewport(sw, sh, gw, gh);
+    SDL_Point pixel = {LbWindowPixel(pos->x, w, sw), LbWindowPixel(pos->y, h, sh)};
+    pos->x = LbViewportCoord(pixel.x, view.x, view.w, gw);
+    pos->y = LbViewportCoord(pixel.y, view.y, view.h, gh);
+    return SDL_PointInRect(&pixel, &view);
+}
+
+static bool desktop_fullscreen(void)
+{
+    return lbWindow && (SDL_GetWindowFlags(lbWindow) & SDL_WINDOW_FULLSCREEN_DESKTOP)
+        == SDL_WINDOW_FULLSCREEN_DESKTOP;
+}
+
 void MouseToScreen(struct TbPoint *pos)
 {
     // Static variables for storing last mouse coordinates; needed
@@ -279,6 +301,11 @@ void MouseToScreen(struct TbPoint *pos)
     static long my = 0;
     struct TbRect clip;
     struct TbPoint orig;
+
+    if (desktop_fullscreen()) {
+        desktop_mouse_position(pos);
+        return;
+    }
 
     if (!pointerHandler.GetMouseWindow(&clip))
         return;
@@ -388,6 +415,12 @@ TbResult MEvent(const SDL_Event *ev)
         action = MouseButtonActionsMapping(ev->type, &ev->button);
         pos.x = ev->button.x;
         pos.y = ev->button.y;
+        // Ignore presses in the bars, but always deliver releases after a drag.
+        if (ev->type == SDL_MOUSEBUTTONDOWN && desktop_fullscreen()) {
+            struct TbPoint check = pos;
+            if (!desktop_mouse_position(&check))
+                return Lb_OK;
+        }
         ret = mouseControl(action, &pos);
         return ret;
     case SDL_MOUSEWHEEL:

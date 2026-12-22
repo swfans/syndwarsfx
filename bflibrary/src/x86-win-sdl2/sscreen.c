@@ -20,6 +20,7 @@
 #include <assert.h>
 #include <SDL.h>
 #include <SDL_syswm.h>
+#include "viewport.h"
 #include "bfscreen.h"
 
 #if defined(HAVE_CONFIG_H)
@@ -392,7 +393,8 @@ static void LbIGetSDLFlagsForMode(ulong *sdlFlags, ulong *sdlPxFormat, TbScreenM
         // SDL2 always does double buffering
     }
     if ((mdinfo->VideoMode & Lb_VF_WINDOWED) == 0) {
-        Flags |= SDL_WINDOW_FULLSCREEN;
+        Flags |= SDL_GetHintBoolean("SWFX_DESKTOP_FULLSCREEN", SDL_FALSE)
+            ? SDL_WINDOW_FULLSCREEN_DESKTOP : SDL_WINDOW_FULLSCREEN;
     }
     *sdlFlags = Flags;
     *sdlPxFormat = PxFormat;
@@ -446,10 +448,6 @@ TbResult LbScreenSetupAnyMode(TbScreenMode mode, TbScreenCoord width,
         return Lb_FAIL;
     }
     LbIGetScreenModeDimensions(&mdWidth, &mdHeight, mdinfo);
-    lbScreenSurfaceDimensions.Width = mdWidth;
-    lbScreenSurfaceDimensions.Height = mdHeight;
-    LOGDBG("screen surface dimensions set to %ldx%ld for mode %d (%s)",
-      mdWidth, mdHeight, (int)mode, mdinfo->Desc);
 
     // No need for video buffer paging when using SDL
     lbDisplay.VesaIsSetUp = false;
@@ -532,6 +530,8 @@ TbResult LbScreenSetupAnyMode(TbScreenMode mode, TbScreenCoord width,
         return Lb_FAIL;
     }
 
+    lbScreenSurfaceDimensions.Width = to_SDLSurf(lbScreenSurface)->w;
+    lbScreenSurfaceDimensions.Height = to_SDLSurf(lbScreenSurface)->h;
     LbScreenUpdateIcon();
 
     // The graphics screen size is required for DrawSurface creation
@@ -548,7 +548,7 @@ TbResult LbScreenSetupAnyMode(TbScreenMode mode, TbScreenCoord width,
     // lbScreenSurface->format for current BPP.
     if ((mdinfo->BitsPerPixel != lbEngineBPP) ||
         (to_SDLSurf(lbScreenSurface)->format->BitsPerPixel != mdinfo->BitsPerPixel) ||
-        (mdWidth != width) || (mdHeight != height))
+        (lbScreenSurfaceDimensions.Width != width) || (lbScreenSurfaceDimensions.Height != height))
 #endif
     {
         TbResult ret;
@@ -766,6 +766,8 @@ TbResult LbIScreenSurfaceRestoreLost(void)
         LOGERR("surface restore failed: %s", SDL_GetError());
         return Lb_FAIL;
     }
+    lbScreenSurfaceDimensions.Width = to_SDLSurf(lbScreenSurface)->w;
+    lbScreenSurfaceDimensions.Height = to_SDLSurf(lbScreenSurface)->h;
     return Lb_SUCCESS;
 }
 
@@ -848,7 +850,12 @@ TbBool LbHwCheckIsModeAvailable(TbScreenMode mode)
         SDL_FreeSurface(draw_surface);
     }
 
-    if (sdlFlags & SDL_WINDOW_FULLSCREEN)
+    if ((sdlFlags & SDL_WINDOW_FULLSCREEN_DESKTOP) == SDL_WINDOW_FULLSCREEN_DESKTOP)
+    {
+        // The desktop stays at its current resolution for every game mode.
+        firstSurfaceOk = true;
+    }
+    else if (sdlFlags & SDL_WINDOW_FULLSCREEN)
     {
         // See if the desired fullscreen mode is a valid mode for the current display
         SDL_DisplayMode desired = {sdlPxFormat, mdWidth, mdHeight, 0, 0};
@@ -1151,6 +1158,24 @@ TbResult LbIScreenDrawSurfaceCheck(void)
 #endif
 }
 
+static int blit_game_surface(void)
+{
+    SDL_Surface *src = to_SDLSurf(lbDrawSurface);
+    SDL_Surface *dst = to_SDLSurf(lbScreenSurface);
+    if ((SDL_GetWindowFlags(lbWindow) & SDL_WINDOW_FULLSCREEN_DESKTOP) != SDL_WINDOW_FULLSCREEN_DESKTOP)
+        return LbI_SDL_BlitScaled(src, NULL, dst, NULL);
+
+    SDL_Rect view = LbGameViewport(dst->w, dst->h, src->w, src->h);
+    SDL_Rect bars[] = {
+        {0, 0, view.x, dst->h},
+        {view.x + view.w, 0, dst->w - view.x - view.w, dst->h},
+        {0, 0, dst->w, view.y},
+        {0, view.y + view.h, dst->w, dst->h - view.y - view.h}
+    };
+    SDL_FillRects(dst, bars, 4, 0);
+    return LbI_SDL_BlitScaled(src, NULL, dst, &view);
+}
+
 TbResult LbScreenSwap(void)
 {
     TbResult ret;
@@ -1168,8 +1193,7 @@ TbResult LbScreenSwap(void)
     // Put the data from Draw Surface onto Screen Surface
     if ((ret == Lb_SUCCESS) && (lbHasSecondSurface))
     {
-        blresult = LbI_SDL_BlitScaled(to_SDLSurf(lbDrawSurface), NULL,
-          to_SDLSurf(lbScreenSurface), NULL);
+        blresult = blit_game_surface();
         if (blresult < 0) {
             LOGERR("blit failed: %s", SDL_GetError());
             ret = Lb_FAIL;
@@ -1206,8 +1230,7 @@ TbResult LbScreenSwapClear(TbPixel colour)
     // Put the data from Draw Surface onto Screen Surface
     if ((ret == Lb_SUCCESS) && (lbHasSecondSurface))
     {
-        blresult = LbI_SDL_BlitScaled(to_SDLSurf(lbDrawSurface), NULL,
-          to_SDLSurf(lbScreenSurface), NULL);
+        blresult = blit_game_surface();
         if (blresult < 0) {
             LOGERR("blit failed: %s", SDL_GetError());
             ret = Lb_FAIL;
@@ -1260,9 +1283,9 @@ TbResult LbScreenSwapBox(ubyte *sourceBuf, long sourceX, long sourceY,
     if ((ret == Lb_SUCCESS) && (lbHasSecondSurface))
     {
         SDL_Rect clipRect = {destX, destY, width, height};
-        SDL_SetClipRect(to_SDLSurf(lbScreenSurface), &clipRect);
-        blresult = LbI_SDL_BlitScaled(to_SDLSurf(lbDrawSurface), NULL,
-          to_SDLSurf(lbScreenSurface), NULL);
+        if ((SDL_GetWindowFlags(lbWindow) & SDL_WINDOW_FULLSCREEN_DESKTOP) != SDL_WINDOW_FULLSCREEN_DESKTOP)
+            SDL_SetClipRect(to_SDLSurf(lbScreenSurface), &clipRect);
+        blresult = blit_game_surface();
         SDL_SetClipRect(to_SDLSurf(lbScreenSurface), NULL);
         if (blresult < 0) {
             LOGERR("blit failed: %s", SDL_GetError());

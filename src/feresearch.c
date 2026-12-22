@@ -479,16 +479,18 @@ void draw_unkn20_subfunc_01(int x, int y, char *text, ubyte a4)
     while ( 1 )
     {
         short dx, dy;
-        ubyte ch;
+        ushort ch;
 
         while ( 1 )
         {
             short w;
 
-            ch = text[i++];
+            const char *next = text + i;
+            ch = LbFontNextChar(&next, NULL);
+            i = next - text;
             if (ch == '\0')
               return;
-            if (my_font_prefer_upper_case(lbFontPtr)) {
+            if (ch <= 255 && my_font_prefer_upper_case(lbFontPtr)) {
                 ch = fontchrtoupper(ch);
             }
             w = LbSprFontCharWidth(lbFontPtr, ch);
@@ -523,7 +525,7 @@ void draw_unkn20_subfunc_01(int x, int y, char *text, ubyte a4)
             dy = 0;
         }
         draw_sprite_purple_list(scr_x - dx, scr_y - dy, LbFontCharSprite(lbFontPtr, ch));
-        scr_y += a4 + my_char_height(ch);
+        scr_y += a4 + my_char_height(ch > 255 ? 'A' : ch);
     }
 }
 

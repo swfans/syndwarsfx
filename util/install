@@ -30,6 +30,7 @@ DEVICE=""
 SOURCE=""
 TARGET=""
 LANGS="eng fre ger ita pol spa swe"
+TEXT_LANGS="$LANGS kor"
 LANG="eng"
 
 LEVELS_VERSION="1.0.1.38"
@@ -325,7 +326,7 @@ copy_data()
   install_dir "intro" || return 1
 
   install_dir "language" || return 1
-  for dirn in $(echo ${LANGS}); do
+  for dirn in $TEXT_LANGS; do
     install_dir "language/${dirn}" || return 1
   done
 
@@ -371,7 +372,7 @@ extract_packages()
     | while read file; do
         mv -vn "$file" -t "${TARGET}/qdata/equip" || return 1
       done
-  for dirn in $(echo ${LANGS}); do
+  for dirn in $LANGS; do
     find "$TARGET/syndwarsfx/language/${dirn}" -mindepth 1 -maxdepth 1 -type f -iname '*.*' \
       | while read file; do
           mv -vn "$file" -t "${TARGET}/language/${dirn}" || return 1

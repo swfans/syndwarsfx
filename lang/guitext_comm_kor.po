@@ -1,0 +1,4660 @@
+# *****************************************************************************
+#  Syndicate Wars Fan Expansion, source port of the classic game from Bullfrog.
+# *****************************************************************************
+#   @file guitext_comm_kor.po
+#      GUI text for SyndWarsFX translation file
+#  @par Purpose:
+#      Contains translation of the national text in the game.
+#  @par Comment:
+#      Use this file to improve the translation for specific language.
+#  @author   Syndicate Wars Fans
+#  @date     01 Sep 2025 - 08 Sep 2025
+#  @par  Copying and copyrights:
+#      This program is free software; you can redistribute it and/or modify
+#      it under the terms of the GNU General Public License as published by
+#      the Free Software Foundation; either version 2 of the License, or
+#      (at your option) any later version.
+#
+# *****************************************************************************
+msgid ""
+msgstr ""
+"Project-Id-Version: GUI text for SyndWarsFX\n"
+"Report-Msgid-Bugs-To: https://github.com/swfans/syndwarsfx/issues\n"
+"POT-Creation-Date: 2025-12-13 19:42+0100\n"
+"PO-Revision-Date: 2026-12-21 00:00+0900\n"
+"Last-Translator: Syndicate Wars Fans\n"
+"Language-Team: Korean\n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0.1\n"
+"X-Poedit-SourceCharset: utf-8\n"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:1
+msgctxt "Weapon name - Eurocorp"
+msgid "Uzi"
+msgstr "우지"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:2
+msgctxt "Weapon name - Eurocorp"
+msgid "Minigun"
+msgstr "미니건"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:3
+msgctxt "Weapon name - Eurocorp"
+msgid "Pulse Laser"
+msgstr "펄스 레이저"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:4
+msgctxt "Weapon name - Eurocorp"
+msgid "Electron Mace"
+msgstr "전자 철퇴"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:5
+msgctxt "Weapon name - Eurocorp"
+msgid "Launcher"
+msgstr "발사기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:6
+msgctxt "Weapon name - Eurocorp"
+msgid "Nuclear Grenade"
+msgstr "핵 수류탄"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:7
+msgctxt "Weapon name - Eurocorp"
+msgid "Persuadertron"
+msgstr "세뇌기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:8
+msgctxt "Weapon name - Eurocorp"
+msgid "Flamer"
+msgstr "화염방사기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:9
+msgctxt "Weapon name - Eurocorp"
+msgid "Disrupter"
+msgstr "교란기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:10
+msgctxt "Weapon name - Eurocorp"
+msgid "Psycho Gas"
+msgstr "광기 가스"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:11
+msgctxt "Weapon name - Eurocorp"
+msgid "Knockout Gas"
+msgstr "수면 가스"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:12
+msgctxt "Weapon name - Eurocorp"
+msgid "Ion Mine"
+msgstr "이온 지뢰"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:13
+msgctxt "Weapon name - Eurocorp"
+msgid "High Explosive"
+msgstr "고성능 폭약"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:14
+msgctxt "Weapon name - Eurocorp"
+msgid "Napalm Mine"
+msgstr "네이팜 지뢰"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:15
+msgctxt "Weapon name - Eurocorp"
+msgid "Long Range Rifle"
+msgstr "장거리 소총"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:16
+msgctxt "Weapon name - Eurocorp"
+msgid "Satellite Rain"
+msgstr "위성 폭격"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:17
+msgctxt "Weapon name - Eurocorp"
+msgid "Plasma Lance"
+msgstr "플라스마 창"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:18
+msgctxt "Weapon name - Eurocorp"
+msgid "Razor Wire"
+msgstr "면도날 철선"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:19
+msgctxt "Weapon name - Eurocorp"
+msgid "Sonic Blast"
+msgstr "음파 충격기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:20
+msgctxt "Weapon name - Eurocorp"
+msgid "Graviton Gun"
+msgstr "중력자포"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:21
+msgctxt "Weapon name - Eurocorp"
+msgid "Persuadertron II"
+msgstr "세뇌기 II"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:22
+msgctxt "Weapon name - Eurocorp"
+msgid "Stasis Field"
+msgstr "정지장"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:23
+msgctxt "Weapon name - Eurocorp"
+msgid "Energy Shield"
+msgstr "에너지 방패"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:24
+msgctxt "Weapon name - Eurocorp"
+msgid "Chromotap"
+msgstr "크로모탭"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:25
+msgctxt "Weapon name - Eurocorp"
+msgid "Displacertron"
+msgstr "공간 이동기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:26
+msgctxt "Weapon name - Eurocorp"
+msgid "Cerberus IFF"
+msgstr "케르베로스 IFF"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:27
+msgctxt "Weapon name - Eurocorp"
+msgid "Medikit"
+msgstr "구급 키트"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:28
+msgctxt "Weapon name - Eurocorp"
+msgid "Automedikit"
+msgstr "자동 구급 키트"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:29
+msgctxt "Weapon name - Eurocorp"
+msgid "Trigger Wire"
+msgstr "인계철선"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:30
+msgctxt "Weapon name - Eurocorp"
+msgid "Clone Shield"
+msgstr "복제 위장막"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:31
+msgctxt "Weapon name - Church of N.E."
+msgid "Uzi"
+msgstr "우지"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:32
+msgctxt "Weapon name - Church of N.E."
+msgid "Minigun"
+msgstr "미니건"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:33
+msgctxt "Weapon name - Church of N.E."
+msgid "Pulse Laser"
+msgstr "펄스 레이저"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:34
+msgctxt "Weapon name - Church of N.E."
+msgid "Electron Mace"
+msgstr "전자 철퇴"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:35
+msgctxt "Weapon name - Church of N.E."
+msgid "Launcher"
+msgstr "발사기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:36
+msgctxt "Weapon name - Church of N.E."
+msgid "Nuclear Grenade"
+msgstr "핵 수류탄"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:37
+msgctxt "Weapon name - Church of N.E."
+msgid "Indoctrinator"
+msgstr "교화기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:38
+msgctxt "Weapon name - Church of N.E."
+msgid "Flamer"
+msgstr "화염방사기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:39
+msgctxt "Weapon name - Church of N.E."
+msgid "Disrupter"
+msgstr "교란기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:40
+msgctxt "Weapon name - Church of N.E."
+msgid "Psycho Gas"
+msgstr "광기 가스"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:41
+msgctxt "Weapon name - Church of N.E."
+msgid "Knockout Gas"
+msgstr "수면 가스"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:42
+msgctxt "Weapon name - Church of N.E."
+msgid "Ion Mine"
+msgstr "이온 지뢰"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:43
+msgctxt "Weapon name - Church of N.E."
+msgid "High Explosive"
+msgstr "고성능 폭약"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:44
+msgctxt "Weapon name - Church of N.E."
+msgid "Napalm Mine"
+msgstr "네이팜 지뢰"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:45
+msgctxt "Weapon name - Church of N.E."
+msgid "Long Range Rifle"
+msgstr "장거리 소총"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:46
+msgctxt "Weapon name - Church of N.E."
+msgid "Satellite Rain"
+msgstr "위성 폭격"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:47
+msgctxt "Weapon name - Church of N.E."
+msgid "Plasma Lance"
+msgstr "플라스마 창"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:48
+msgctxt "Weapon name - Church of N.E."
+msgid "Razor Wire"
+msgstr "면도날 철선"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:49
+msgctxt "Weapon name - Church of N.E."
+msgid "Sonic Blast"
+msgstr "음파 충격기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:50
+msgctxt "Weapon name - Church of N.E."
+msgid "Graviton Gun"
+msgstr "중력자포"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:51
+msgctxt "Weapon name - Church of N.E."
+msgid "Persuadertron II"
+msgstr "세뇌기 II"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:52
+msgctxt "Weapon name - Church of N.E."
+msgid "Stasis Field"
+msgstr "정지장"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:53
+msgctxt "Weapon name - Church of N.E."
+msgid "Energy Shield"
+msgstr "에너지 방패"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:54
+msgctxt "Weapon name - Church of N.E."
+msgid "Chromotap"
+msgstr "크로모탭"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:55
+msgctxt "Weapon name - Church of N.E."
+msgid "Displacertron"
+msgstr "공간 이동기"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:56
+msgctxt "Weapon name - Church of N.E."
+msgid "Cerberus IFF"
+msgstr "케르베로스 IFF"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:57
+msgctxt "Weapon name - Church of N.E."
+msgid "Medikit"
+msgstr "구급 키트"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:58
+msgctxt "Weapon name - Church of N.E."
+msgid "Automedikit"
+msgstr "자동 구급 키트"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:59
+msgctxt "Weapon name - Church of N.E."
+msgid "Trigger Wire"
+msgstr "인계철선"
+
+#. Weapon name visible in Equip and Research menus, Debriafings, and within
+#. Missions.
+#: guitext:60
+msgctxt "Weapon name - Church of N.E."
+msgid "Clone Shield"
+msgstr "복제 위장막"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:61
+msgctxt "Weapon category"
+msgid "Kinetic"
+msgstr "운동"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:62
+msgctxt "Weapon category"
+msgid "Chemical"
+msgstr "화학"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:63
+msgctxt "Weapon category"
+msgid "Nuclear"
+msgstr "핵"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:64
+msgctxt "Weapon category"
+msgid "Conventional"
+msgstr "재래식"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:65
+msgctxt "Weapon category"
+msgid "Biological"
+msgstr "생물"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:66
+msgctxt "Weapon category"
+msgid "Unknown"
+msgstr "미확인"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:67
+msgctxt "Weapon category"
+msgid "Electromagnetic"
+msgstr "전자기"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:68
+msgctxt "Weapon category"
+msgid "Temporal"
+msgstr "시간"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:69
+msgctxt "Weapon category"
+msgid "Psionic"
+msgstr "정신"
+
+#. Name of category of weapons visible in Equip menu.
+#: guitext:70
+msgctxt "Weapon category"
+msgid "Energy"
+msgstr "에너지"
+
+#. Cybernetic modification names in Cryo and Research menus, and Debriefings.
+#: guitext:71
+msgctxt "Cyborg mod part"
+msgid "Brain"
+msgstr "두뇌"
+
+#. Cybernetic modification names in Cryo and Research menus, and Debriefings.
+#: guitext:72
+msgctxt "Cyborg mod part"
+msgid "Arms"
+msgstr "팔"
+
+#. Cybernetic modification names in Cryo and Research menus, and Debriefings.
+#: guitext:73
+msgctxt "Cyborg mod part"
+msgid "Body"
+msgstr "몸통"
+
+#. Cybernetic modification names in Cryo and Research menus, and Debriefings.
+#: guitext:74
+msgctxt "Cyborg mod part"
+msgid "Epidermis"
+msgstr "피부"
+
+#. Cybernetic modification names in Cryo and Research menus, and Debriefings.
+#: guitext:75
+msgctxt "Cyborg mod part"
+msgid "Legs"
+msgstr "다리"
+
+#. Cybernetic modification grade word for mods which differ in effect, used in
+#. Cryo and Research menus, and Debriefings.
+#: guitext:76
+msgctxt "Cyborg mod grade"
+msgid "Version"
+msgstr "버전"
+
+#. Cybernetic modification grade word for mods which differ just in strength
+#. of bonuses, used in Cryo and Research menus, and Debriefings.
+#: guitext:77
+msgctxt "Cyborg mod grade"
+msgid "Level"
+msgstr "단계"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:78
+msgctxt "Agent names pool"
+msgid "Holister"
+msgstr "Holister"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:79
+msgctxt "Agent names pool"
+msgid "Burke"
+msgstr "Burke"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:80
+msgctxt "Agent names pool"
+msgid "Goettel"
+msgstr "Goettel"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:81
+msgctxt "Agent names pool"
+msgid "Coppola"
+msgstr "Coppola"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:82
+msgctxt "Agent names pool"
+msgid "Ogilvie"
+msgstr "Ogilvie"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:83
+msgctxt "Agent names pool"
+msgid "Hausman"
+msgstr "Hausman"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:84
+msgctxt "Agent names pool"
+msgid "Kane"
+msgstr "Kane"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:85
+msgctxt "Agent names pool"
+msgid "Jonsson"
+msgstr "Jonsson"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:86
+msgctxt "Agent names pool"
+msgid "Kyrne"
+msgstr "Kyrne"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:87
+msgctxt "Agent names pool"
+msgid "Miller"
+msgstr "Miller"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:88
+msgctxt "Agent names pool"
+msgid "Zaber"
+msgstr "Zaber"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:89
+msgctxt "Agent names pool"
+msgid "Schubermann"
+msgstr "Schubermann"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:90
+msgctxt "Agent names pool"
+msgid "Coburn"
+msgstr "Coburn"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:91
+msgctxt "Agent names pool"
+msgid "Akashi"
+msgstr "Akashi"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:92
+msgctxt "Agent names pool"
+msgid "Schroeder"
+msgstr "Schroeder"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:93
+msgctxt "Agent names pool"
+msgid "Wlodyka"
+msgstr "Wlodyka"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:94
+msgctxt "Agent names pool"
+msgid "Peters"
+msgstr "Peters"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:95
+msgctxt "Agent names pool"
+msgid "Allen"
+msgstr "Allen"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:96
+msgctxt "Agent names pool"
+msgid "Tucker"
+msgstr "Tucker"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:97
+msgctxt "Agent names pool"
+msgid "Watanabe"
+msgstr "Watanabe"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:98
+msgctxt "Agent names pool"
+msgid "Cho"
+msgstr "Cho"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:99
+msgctxt "Agent names pool"
+msgid "Tang"
+msgstr "Tang"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:100
+msgctxt "Agent names pool"
+msgid "Lamar"
+msgstr "Lamar"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:101
+msgctxt "Agent names pool"
+msgid "Lomax"
+msgstr "Lomax"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:102
+msgctxt "Agent names pool"
+msgid "O'Hara"
+msgstr "O'Hara"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:103
+msgctxt "Agent names pool"
+msgid "Niman"
+msgstr "Niman"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:104
+msgctxt "Agent names pool"
+msgid "Philips"
+msgstr "Philips"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:105
+msgctxt "Agent names pool"
+msgid "Yuen"
+msgstr "Yuen"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:106
+msgctxt "Agent names pool"
+msgid "Green"
+msgstr "Green"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:107
+msgctxt "Agent names pool"
+msgid "Furusawa"
+msgstr "Furusawa"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:108
+msgctxt "Agent names pool"
+msgid "Gosz"
+msgstr "Gosz"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:109
+msgctxt "Agent names pool"
+msgid "Devereux"
+msgstr "Devereux"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:110
+msgctxt "Agent names pool"
+msgid "Mahler"
+msgstr "Mahler"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:111
+msgctxt "Agent names pool"
+msgid "Jurgenson"
+msgstr "Jurgenson"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:112
+msgctxt "Agent names pool"
+msgid "Anson"
+msgstr "Anson"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:113
+msgctxt "Agent names pool"
+msgid "Tulley"
+msgstr "Tulley"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:114
+msgctxt "Agent names pool"
+msgid "Mercier"
+msgstr "Mercier"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:115
+msgctxt "Agent names pool"
+msgid "Benoit"
+msgstr "Benoit"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:116
+msgctxt "Agent names pool"
+msgid "Nakashima"
+msgstr "Nakashima"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:117
+msgctxt "Agent names pool"
+msgid "Stradinger"
+msgstr "Stradinger"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:118
+msgctxt "Agent names pool"
+msgid "Fernandez"
+msgstr "Fernandez"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:119
+msgctxt "Agent names pool"
+msgid "Winder"
+msgstr "Winder"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:120
+msgctxt "Agent names pool"
+msgid "Sakura"
+msgstr "Sakura"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:121
+msgctxt "Agent names pool"
+msgid "Fagin"
+msgstr "Fagin"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:122
+msgctxt "Agent names pool"
+msgid "Mcloud"
+msgstr "Mcloud"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:123
+msgctxt "Agent names pool"
+msgid "De Silva"
+msgstr "De Silva"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:124
+msgctxt "Agent names pool"
+msgid "Gerretsen"
+msgstr "Gerretsen"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:125
+msgctxt "Agent names pool"
+msgid "Budd"
+msgstr "Budd"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:126
+msgctxt "Agent names pool"
+msgid "Sumner"
+msgstr "Sumner"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:127
+msgctxt "Agent names pool"
+msgid "Noy"
+msgstr "Noy"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:128
+msgctxt "Agent names pool"
+msgid "Wolff"
+msgstr "Wolff"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:129
+msgctxt "Agent names pool"
+msgid "Moon"
+msgstr "Moon"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:130
+msgctxt "Agent names pool"
+msgid "Von Daler"
+msgstr "Von Daler"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:131
+msgctxt "Agent names pool"
+msgid "Shokat"
+msgstr "Shokat"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:132
+msgctxt "Agent names pool"
+msgid "Yamagata"
+msgstr "Yamagata"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:133
+msgctxt "Agent names pool"
+msgid "Leeb"
+msgstr "Leeb"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:134
+msgctxt "Agent names pool"
+msgid "Krauze"
+msgstr "Krauze"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:135
+msgctxt "Agent names pool"
+msgid "Hammer"
+msgstr "Hammer"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:136
+msgctxt "Agent names pool"
+msgid "Irioka"
+msgstr "Irioka"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:137
+msgctxt "Agent names pool"
+msgid "Makin"
+msgstr "Makin"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:138
+msgctxt "Agent names pool"
+msgid "Dicks"
+msgstr "Dicks"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:139
+msgctxt "Agent names pool"
+msgid "Kagato"
+msgstr "Kagato"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:140
+msgctxt "Agent names pool"
+msgid "Ferrao"
+msgstr "Ferrao"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:141
+msgctxt "Agent names pool"
+msgid "Giger"
+msgstr "Giger"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:142
+msgctxt "Agent names pool"
+msgid "Yasukawa"
+msgstr "Yasukawa"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:143
+msgctxt "Agent names pool"
+msgid "Bhal"
+msgstr "Bhal"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:144
+msgctxt "Agent names pool"
+msgid "Nivek"
+msgstr "Nivek"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:145
+msgctxt "Agent names pool"
+msgid "Thomas"
+msgstr "Thomas"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:146
+msgctxt "Agent names pool"
+msgid "Stribe"
+msgstr "Stribe"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:147
+msgctxt "Agent names pool"
+msgid "Hill"
+msgstr "Hill"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:148
+msgctxt "Agent names pool"
+msgid "Plank"
+msgstr "Plank"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:149
+msgctxt "Agent names pool"
+msgid "Lucas"
+msgstr "Lucas"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:150
+msgctxt "Agent names pool"
+msgid "Weiss"
+msgstr "Weiss"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:151
+msgctxt "Agent names pool"
+msgid "Clyne"
+msgstr "Clyne"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:152
+msgctxt "Agent names pool"
+msgid "Yeung"
+msgstr "Yeung"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:153
+msgctxt "Agent names pool"
+msgid "Nash"
+msgstr "Nash"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:154
+msgctxt "Agent names pool"
+msgid "Dechini"
+msgstr "Dechini"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:155
+msgctxt "Agent names pool"
+msgid "Lakin"
+msgstr "Lakin"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:156
+msgctxt "Agent names pool"
+msgid "Nelson"
+msgstr "Nelson"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:157
+msgctxt "Agent names pool"
+msgid "Madren"
+msgstr "Madren"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:158
+msgctxt "Agent names pool"
+msgid "Knight"
+msgstr "Knight"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:159
+msgctxt "Agent names pool"
+msgid "Bourne"
+msgstr "Bourne"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:160
+msgctxt "Agent names pool"
+msgid "Hock"
+msgstr "Hock"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:161
+msgctxt "Agent names pool"
+msgid "Bell"
+msgstr "Bell"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:162
+msgctxt "Agent names pool"
+msgid "O'Connell"
+msgstr "O'Connell"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:163
+msgctxt "Agent names pool"
+msgid "Wong"
+msgstr "Wong"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:164
+msgctxt "Agent names pool"
+msgid "Rene"
+msgstr "Rene"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:165
+msgctxt "Agent names pool"
+msgid "Ikemoto"
+msgstr "Ikemoto"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:166
+msgctxt "Agent names pool"
+msgid "Sagat"
+msgstr "Sagat"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:167
+msgctxt "Agent names pool"
+msgid "Wlazinski"
+msgstr "Wlazinski"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:168
+msgctxt "Agent names pool"
+msgid "Murayama"
+msgstr "Murayama"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:169
+msgctxt "Agent names pool"
+msgid "Sommer"
+msgstr "Sommer"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:170
+msgctxt "Agent names pool"
+msgid "Bluth"
+msgstr "Bluth"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:171
+msgctxt "Agent names pool"
+msgid "Takagi"
+msgstr "Takagi"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:172
+msgctxt "Agent names pool"
+msgid "Hopper"
+msgstr "Hopper"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:173
+msgctxt "Agent names pool"
+msgid "Zarek"
+msgstr "Zarek"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:174
+msgctxt "Agent names pool"
+msgid "Cleef"
+msgstr "Cleef"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:175
+msgctxt "Agent names pool"
+msgid "Sato"
+msgstr "Sato"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:176
+msgctxt "Agent names pool"
+msgid "Halliwell"
+msgstr "Halliwell"
+
+#. Eurocorp agents are called by their surnames.
+#: guitext:177
+msgctxt "Agent names pool"
+msgid "Srokos"
+msgstr "Srokos"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:178
+msgctxt "Zealot male names pool"
+msgid "Matthew"
+msgstr "Matthew"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:179
+msgctxt "Zealot male names pool"
+msgid "Richard"
+msgstr "Richard"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:180
+msgctxt "Zealot male names pool"
+msgid "Alexander"
+msgstr "Aleksander"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:181
+msgctxt "Zealot male names pool"
+msgid "Joseph"
+msgstr "Joseph"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:182
+msgctxt "Zealot male names pool"
+msgid "Christopher"
+msgstr "Christopher"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:183
+msgctxt "Zealot male names pool"
+msgid "Andrew"
+msgstr "Andrew"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:184
+msgctxt "Zealot male names pool"
+msgid "Jason"
+msgstr "Jason"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:185
+msgctxt "Zealot male names pool"
+msgid "Ben"
+msgstr "Ben"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:186
+msgctxt "Zealot male names pool"
+msgid "Paul"
+msgstr "Paul"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:187
+msgctxt "Zealot male names pool"
+msgid "Jonathan"
+msgstr "Jonathan"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:188
+msgctxt "Zealot male names pool"
+msgid "Mark"
+msgstr "Mark"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:189
+msgctxt "Zealot male names pool"
+msgid "Barry"
+msgstr "Barry"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:190
+msgctxt "Zealot male names pool"
+msgid "Leslie"
+msgstr "Leslie"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:191
+msgctxt "Zealot male names pool"
+msgid "Russell"
+msgstr "Russell"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:192
+msgctxt "Zealot male names pool"
+msgid "Tristan"
+msgstr "Tristan"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:193
+msgctxt "Zealot male names pool"
+msgid "Nathan"
+msgstr "Nathan"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:194
+msgctxt "Zealot male names pool"
+msgid "Gary"
+msgstr "Gary"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:195
+msgctxt "Zealot male names pool"
+msgid "Neil"
+msgstr "Neil"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:196
+msgctxt "Zealot male names pool"
+msgid "Alan"
+msgstr "Alan"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:197
+msgctxt "Zealot male names pool"
+msgid "Darran"
+msgstr "Darran"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:198
+msgctxt "Zealot male names pool"
+msgid "Kenneth"
+msgstr "Kenneth"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:199
+msgctxt "Zealot male names pool"
+msgid "Bjarne"
+msgstr "Bjarne"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:200
+msgctxt "Zealot male names pool"
+msgid "Adrian"
+msgstr "Adrian"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:201
+msgctxt "Zealot male names pool"
+msgid "Stephen"
+msgstr "Stephen"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:202
+msgctxt "Zealot male names pool"
+msgid "Guy"
+msgstr "Guy"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:203
+msgctxt "Zealot male names pool"
+msgid "Carsten"
+msgstr "Carsten"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:204
+msgctxt "Zealot male names pool"
+msgid "John"
+msgstr "John"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:205
+msgctxt "Zealot male names pool"
+msgid "William"
+msgstr "William"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:206
+msgctxt "Zealot male names pool"
+msgid "Michael"
+msgstr "Michael"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:207
+msgctxt "Zealot male names pool"
+msgid "Vincent"
+msgstr "Vincent"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:208
+msgctxt "Zealot male names pool"
+msgid "Anthony"
+msgstr "Anthony"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:209
+msgctxt "Zealot male names pool"
+msgid "Iain"
+msgstr "Iain"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:210
+msgctxt "Zealot male names pool"
+msgid "Rajan"
+msgstr "Rajan"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:211
+msgctxt "Zealot male names pool"
+msgid "James"
+msgstr "James"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:212
+msgctxt "Zealot male names pool"
+msgid "Stuart"
+msgstr "Stuart"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:213
+msgctxt "Zealot male names pool"
+msgid "David"
+msgstr "David"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:214
+msgctxt "Zealot male names pool"
+msgid "Findlay"
+msgstr "Findlay"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:215
+msgctxt "Zealot male names pool"
+msgid "Glenn"
+msgstr "Glenn"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:216
+msgctxt "Zealot male names pool"
+msgid "Dene"
+msgstr "Dene"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:217
+msgctxt "Zealot male names pool"
+msgid "Peter"
+msgstr "Piotr"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:218
+msgctxt "Zealot male names pool"
+msgid "Martin"
+msgstr "Martin"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:219
+msgctxt "Zealot male names pool"
+msgid "Wayne"
+msgstr "Wayne"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:220
+msgctxt "Zealot male names pool"
+msgid "Ivan"
+msgstr "Ivan"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:221
+msgctxt "Zealot male names pool"
+msgid "Simon"
+msgstr "Szymon"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:222
+msgctxt "Zealot male names pool"
+msgid "Daniel"
+msgstr "Daniel"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:223
+msgctxt "Zealot male names pool"
+msgid "Jan"
+msgstr "Jan"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:224
+msgctxt "Zealot male names pool"
+msgid "Steven"
+msgstr "Steven"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:225
+msgctxt "Zealot male names pool"
+msgid "Geoffrey"
+msgstr "Geoffrey"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:226
+msgctxt "Zealot male names pool"
+msgid "Kevin"
+msgstr "Kevin"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:227
+msgctxt "Zealot male names pool"
+msgid "Saurev"
+msgstr "Saurev"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:228
+msgctxt "Zealot female names pool"
+msgid "Mary"
+msgstr "Maria"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:229
+msgctxt "Zealot female names pool"
+msgid "Catherine"
+msgstr "Catherine"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:230
+msgctxt "Zealot female names pool"
+msgid "Emma"
+msgstr "Emma"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:231
+msgctxt "Zealot female names pool"
+msgid "Abigail"
+msgstr "Abigail"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:232
+msgctxt "Zealot female names pool"
+msgid "Ruth"
+msgstr "Ruth"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:233
+msgctxt "Zealot female names pool"
+msgid "Teresa"
+msgstr "Teresa"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:234
+msgctxt "Zealot female names pool"
+msgid "Sian"
+msgstr "Sian"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:235
+msgctxt "Zealot female names pool"
+msgid "Joanne"
+msgstr "Joanne"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:236
+msgctxt "Zealot female names pool"
+msgid "Grace"
+msgstr "Grace"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:237
+msgctxt "Zealot female names pool"
+msgid "Martha"
+msgstr "Martha"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:238
+msgctxt "Zealot female names pool"
+msgid "Natalie"
+msgstr "Natalie"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:239
+msgctxt "Zealot female names pool"
+msgid "Faith"
+msgstr "Faith"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:240
+msgctxt "Zealot female names pool"
+msgid "Lucia"
+msgstr "Lucia"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:241
+msgctxt "Zealot female names pool"
+msgid "Masaya"
+msgstr "Masaya"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:242
+msgctxt "Zealot female names pool"
+msgid "Carla"
+msgstr "Carla"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:243
+msgctxt "Zealot female names pool"
+msgid "Sarah"
+msgstr "Sarah"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:244
+msgctxt "Zealot female names pool"
+msgid "Angela"
+msgstr "Angela"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:245
+msgctxt "Zealot female names pool"
+msgid "Elspeth"
+msgstr "Elspeth"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:246
+msgctxt "Zealot female names pool"
+msgid "Naomi"
+msgstr "Naomi"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:247
+msgctxt "Zealot female names pool"
+msgid "Julia"
+msgstr "Julia"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:248
+msgctxt "Zealot female names pool"
+msgid "Meryl"
+msgstr "Meryl"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:249
+msgctxt "Zealot female names pool"
+msgid "Consuela"
+msgstr "Consuela"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:250
+msgctxt "Zealot female names pool"
+msgid "Caroline"
+msgstr "Caroline"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:251
+msgctxt "Zealot female names pool"
+msgid "Esther"
+msgstr "Esther"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:252
+msgctxt "Zealot female names pool"
+msgid "Julie"
+msgstr "Julie"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:253
+msgctxt "Zealot female names pool"
+msgid "Kirsten"
+msgstr "Kirsten"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:254
+msgctxt "Zealot female names pool"
+msgid "Hope"
+msgstr "Hope"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:255
+msgctxt "Zealot female names pool"
+msgid "Kai"
+msgstr "Kai"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:256
+msgctxt "Zealot female names pool"
+msgid "Cindy"
+msgstr "Cindy"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:257
+msgctxt "Zealot female names pool"
+msgid "Dominique"
+msgstr "Dominique"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:258
+msgctxt "Zealot female names pool"
+msgid "Margaret"
+msgstr "Margaret"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:259
+msgctxt "Zealot female names pool"
+msgid "Lesley"
+msgstr "Lesley"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:260
+msgctxt "Zealot female names pool"
+msgid "Elizabeth"
+msgstr "Elizabeth"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:261
+msgctxt "Zealot female names pool"
+msgid "Christine"
+msgstr "Christine"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:262
+msgctxt "Zealot female names pool"
+msgid "Sophia"
+msgstr "Sophia"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:263
+msgctxt "Zealot female names pool"
+msgid "Katrina"
+msgstr "Katrina"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:264
+msgctxt "Zealot female names pool"
+msgid "Toru"
+msgstr "Toru"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:265
+msgctxt "Zealot female names pool"
+msgid "Louise"
+msgstr "Louise"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:266
+msgctxt "Zealot female names pool"
+msgid "Charity"
+msgstr "Charity"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:267
+msgctxt "Zealot female names pool"
+msgid "Belinda"
+msgstr "Belinda"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:268
+msgctxt "Zealot female names pool"
+msgid "Serena"
+msgstr "Serena"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:269
+msgctxt "Zealot female names pool"
+msgid "Paulette"
+msgstr "Paulette"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:270
+msgctxt "Zealot female names pool"
+msgid "Chihiro"
+msgstr "Chihiro"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:271
+msgctxt "Zealot female names pool"
+msgid "Kyra"
+msgstr "Kyra"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:272
+msgctxt "Zealot female names pool"
+msgid "Joanna"
+msgstr "Joanna"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:273
+msgctxt "Zealot female names pool"
+msgid "Takeshi"
+msgstr "Takeshi"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:274
+msgctxt "Zealot female names pool"
+msgid "Stephanie"
+msgstr "Stephanie"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:275
+msgctxt "Zealot female names pool"
+msgid "Eve"
+msgstr "Eve"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:276
+msgctxt "Zealot female names pool"
+msgid "Nancy"
+msgstr "Nancy"
+
+#. Church of N.E. zealots are called by selected biblical names.
+#: guitext:277
+msgctxt "Zealot female names pool"
+msgid "Katherine"
+msgstr "Katherine"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Mark.
+#: guitext:278
+msgctxt "Outcast names pool"
+msgid "Adami"
+msgstr "Adami"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:279
+msgctxt "Outcast names pool"
+msgid "Adams"
+msgstr "Adams"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Jonty.
+#: guitext:280
+msgctxt "Outcast names pool"
+msgid "Barnes"
+msgstr "Barnes"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Andy.
+#: guitext:281
+msgctxt "Outcast names pool"
+msgid "Bass"
+msgstr "Bass"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:282
+msgctxt "Outcast names pool"
+msgid "Beale"
+msgstr "Beale"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:283
+msgctxt "Outcast names pool"
+msgid "Bell"
+msgstr "Bell"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:284
+msgctxt "Outcast names pool"
+msgid "Black"
+msgstr "Black"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:285
+msgctxt "Outcast names pool"
+msgid "Blow"
+msgstr "Blow"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:286
+msgctxt "Outcast names pool"
+msgid "Brown"
+msgstr "Brown"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:287
+msgctxt "Outcast names pool"
+msgid "Brutus"
+msgstr "Brutus"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:288
+msgctxt "Outcast names pool"
+msgid "Burnham"
+msgstr "Burnham"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:289
+msgctxt "Outcast names pool"
+msgid "Byrne"
+msgstr "Byrne"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Andy.
+#: guitext:290
+msgctxt "Outcast names pool"
+msgid "Cakebread"
+msgstr "Cakebread"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:291
+msgctxt "Outcast names pool"
+msgid "Campos"
+msgstr "Campos"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Gary.
+#: guitext:292
+msgctxt "Outcast names pool"
+msgid "Carr"
+msgstr "Carr"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:293
+msgctxt "Outcast names pool"
+msgid "Carroll"
+msgstr "Carroll"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:294
+msgctxt "Outcast names pool"
+msgid "Carter"
+msgstr "Carter"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Matthew.
+#: guitext:295
+msgctxt "Outcast names pool"
+msgid "Chilton"
+msgstr "Chilton"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Adam.
+#: guitext:296
+msgctxt "Outcast names pool"
+msgid "Coglan"
+msgstr "Coglan"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:297
+msgctxt "Outcast names pool"
+msgid "Cook"
+msgstr "Cook"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Glenn.
+#: guitext:298
+msgctxt "Outcast names pool"
+msgid "Corpes"
+msgstr "Corpes"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:299
+msgctxt "Outcast names pool"
+msgid "Cox"
+msgstr "Cox"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:300
+msgctxt "Outcast names pool"
+msgid "Cullum"
+msgstr "Cullum"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:301
+msgctxt "Outcast names pool"
+msgid "Dawson"
+msgstr "Dawson"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:302
+msgctxt "Outcast names pool"
+msgid "Deane"
+msgstr "Deane"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Mike.
+#: guitext:303
+msgctxt "Outcast names pool"
+msgid "Diskett"
+msgstr "Diskett"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:304
+msgctxt "Outcast names pool"
+msgid "Harrison"
+msgstr "Harrison"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Kevin.
+#: guitext:305
+msgctxt "Outcast names pool"
+msgid "Donkin"
+msgstr "Donkin"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog founder, Les.
+#: guitext:306
+msgctxt "Outcast names pool"
+msgid "Edgar"
+msgstr "Edgar"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:307
+msgctxt "Outcast names pool"
+msgid "Farmer"
+msgstr "Farmer"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:308
+msgctxt "Outcast names pool"
+msgid "Farquharson"
+msgstr "Farquharson"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:309
+msgctxt "Outcast names pool"
+msgid "Fitton"
+msgstr "Fitton"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:310
+msgctxt "Outcast names pool"
+msgid "Gibbs"
+msgstr "Gibbs"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:311
+msgctxt "Outcast names pool"
+msgid "Godsill"
+msgstr "Godsill"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:312
+msgctxt "Outcast names pool"
+msgid "Goodwin"
+msgstr "Goodwin"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:313
+msgctxt "Outcast names pool"
+msgid "Healey"
+msgstr "Healey"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:314
+msgctxt "Outcast names pool"
+msgid "Heywood"
+msgstr "Heywood"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Chris.
+#: guitext:315
+msgctxt "Outcast names pool"
+msgid "Hill"
+msgstr "Hill"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:316
+msgctxt "Outcast names pool"
+msgid "Huntley"
+msgstr "Huntley"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Wayne.
+#: guitext:317
+msgctxt "Outcast names pool"
+msgid "Imlach"
+msgstr "Imlach"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:318
+msgctxt "Outcast names pool"
+msgid "Jarrett"
+msgstr "Jarrett"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Andy.
+#: guitext:319
+msgctxt "Outcast names pool"
+msgid "Jones"
+msgstr "Jones"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:320
+msgctxt "Outcast names pool"
+msgid "Kaminski"
+msgstr "Kaminski"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Shin.
+#: guitext:321
+msgctxt "Outcast names pool"
+msgid "Kanaoya"
+msgstr "Kanaoya"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:322
+msgctxt "Outcast names pool"
+msgid "Kershaw"
+msgstr "Kershaw"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:323
+msgctxt "Outcast names pool"
+msgid "Lamport"
+msgstr "Lamport"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:324
+msgctxt "Outcast names pool"
+msgid "Lawrie"
+msgstr "Lawrie"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:325
+msgctxt "Outcast names pool"
+msgid "Leach"
+msgstr "Leach"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:326
+msgctxt "Outcast names pool"
+msgid "Lydon"
+msgstr "Lydon"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:327
+msgctxt "Outcast names pool"
+msgid "Malcolm"
+msgstr "Malcolm"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:328
+msgctxt "Outcast names pool"
+msgid "Man"
+msgstr "Man"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:329
+msgctxt "Outcast names pool"
+msgid "Masterson"
+msgstr "Masterson"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:330
+msgctxt "Outcast names pool"
+msgid "Mcentee"
+msgstr "Mcentee"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:331
+msgctxt "Outcast names pool"
+msgid "Mcgechie"
+msgstr "Mcgechie"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:332
+msgctxt "Outcast names pool"
+msgid "Mclaughlin"
+msgstr "Mclaughlin"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:333
+msgctxt "Outcast names pool"
+msgid "Meade"
+msgstr "Meade"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:334
+msgctxt "Outcast names pool"
+msgid "Metcalf"
+msgstr "Metcalf"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog founder, Peter.
+#: guitext:335
+msgctxt "Outcast names pool"
+msgid "Molyneux"
+msgstr "Molyneux"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:336
+msgctxt "Outcast names pool"
+msgid "Moore"
+msgstr "Moore"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:337
+msgctxt "Outcast names pool"
+msgid "Murphy"
+msgstr "Murphy"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:338
+msgctxt "Outcast names pool"
+msgid "Nuttall"
+msgstr "Nuttall"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:339
+msgctxt "Outcast names pool"
+msgid "Paramor"
+msgstr "Paramor"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:340
+msgctxt "Outcast names pool"
+msgid "Parker"
+msgstr "Parker"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:341
+msgctxt "Outcast names pool"
+msgid "Peters"
+msgstr "Peters"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:342
+msgctxt "Outcast names pool"
+msgid "Pitcher"
+msgstr "Pitcher"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:343
+msgctxt "Outcast names pool"
+msgid "Rance"
+msgstr "Rance"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:344
+msgctxt "Outcast names pool"
+msgid "Ratcliffe"
+msgstr "Ratcliffe"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:345
+msgctxt "Outcast names pool"
+msgid "Redshaw"
+msgstr "Redshaw"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:346
+msgctxt "Outcast names pool"
+msgid "Reed"
+msgstr "Reed"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:347
+msgctxt "Outcast names pool"
+msgid "Rene"
+msgstr "Rene"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Jon.
+#: guitext:348
+msgctxt "Outcast names pool"
+msgid "Rennie"
+msgstr "Rennie"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Jo.
+#: guitext:349
+msgctxt "Outcast names pool"
+msgid "Rider"
+msgstr "Rider"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:350
+msgctxt "Outcast names pool"
+msgid "Robson"
+msgstr "Robson"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Russell.
+#: guitext:351
+msgctxt "Outcast names pool"
+msgid "Shaw"
+msgstr "Shaw"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:352
+msgctxt "Outcast names pool"
+msgid "Simmons"
+msgstr "Simmons"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:353
+msgctxt "Outcast names pool"
+msgid "Smethurst"
+msgstr "Smethurst"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:354
+msgctxt "Outcast names pool"
+msgid "Stacey"
+msgstr "Stacey"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:355
+msgctxt "Outcast names pool"
+msgid "Dr Stead"
+msgstr "Dr Stead"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Matt.
+#: guitext:356
+msgctxt "Outcast names pool"
+msgid "Sullivan"
+msgstr "Sullivan"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:357
+msgctxt "Outcast names pool"
+msgid "Svarovsky"
+msgstr "Svarovsky"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Rajan.
+#: guitext:358
+msgctxt "Outcast names pool"
+msgid "Tande"
+msgstr "Tande"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:359
+msgctxt "Outcast names pool"
+msgid "Thomas"
+msgstr "Thomas"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Alex.
+#: guitext:360
+msgctxt "Outcast names pool"
+msgid "Trowers"
+msgstr "Trowers"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Mark.
+#: guitext:361
+msgctxt "Outcast names pool"
+msgid "Webley"
+msgstr "Webley"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:362
+msgctxt "Outcast names pool"
+msgid "Wee"
+msgstr "Wee"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. One based on Bullfrog employee, Natalie.
+#: guitext:363
+msgctxt "Outcast names pool"
+msgid "White"
+msgstr "White"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:364
+msgctxt "Outcast names pool"
+msgid "Whitton"
+msgstr "Whitton"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:365
+msgctxt "Outcast names pool"
+msgid "Willis"
+msgstr "Willis"
+
+#. Unguided outcasts are called by whatever they chose, names or pseudonyms.
+#. Often Bullfrog employees or their friends.
+#: guitext:366
+msgctxt "Outcast names pool"
+msgid "Wright"
+msgstr "Wright"
+
+#. Title above system menu.
+#: guitext:367
+msgctxt "Menu screen title"
+msgid "System"
+msgstr "시스템"
+
+#. Public Area Network screen title on top.
+#: guitext:368
+msgctxt "Menu screen title"
+msgid "P.A. Network"
+msgstr "공공망"
+
+#. Map screen title on top.
+#: guitext:369
+msgctxt "Menu screen title"
+msgid "Utopia"
+msgstr "유토피아"
+
+#. Cryogenic storage screen title on top.
+#: guitext:370
+msgctxt "Menu screen title"
+msgid "Cryovat"
+msgstr "냉동실"
+
+#. Cyborg equipment screen title on top.
+#: guitext:371
+msgctxt "Menu screen title"
+msgid "Equipment"
+msgstr "장비"
+
+#. Research screen title on top.
+#: guitext:372
+msgctxt "Menu screen title"
+msgid "Research"
+msgstr "연구"
+
+#. Mission brief title on top.
+#: guitext:373
+msgctxt "Menu screen title"
+msgid "Briefing"
+msgstr "작전 지시"
+
+#. Name for icon at bottom dock bar.
+#: guitext:374
+msgctxt "Dock bar icons"
+msgid "Mail"
+msgstr "메일"
+
+#. Mission debrief title on top.
+#: guitext:375
+msgctxt "Menu screen title"
+msgid "Debriefing"
+msgstr "결과 보고"
+
+#. Name for icon at bottom dock bar.
+#: guitext:376
+msgctxt "Dock bar icons"
+msgid "Brief"
+msgstr "요약"
+
+#. Centered text on loading screen.
+#: guitext:377
+msgctxt "Mission loading"
+msgid "Initiating Drone Connection..."
+msgstr "드론 연결 중..."
+
+#. Text on system menu button.
+#: guitext:378
+msgctxt "System menu"
+msgid "Ops Config"
+msgstr "작전 설정"
+
+#. Text on system menu button.
+#: guitext:379
+msgctxt "System menu"
+msgid "Multinet Access"
+msgstr "다중 접속"
+
+#. Text on system menu button.
+#: guitext:380
+msgctxt "System menu"
+msgid "File Storage"
+msgstr "파일 관리"
+
+#. Text on system menu button.
+#: guitext:381
+msgctxt "System menu"
+msgid "Interface"
+msgstr "인터페이스"
+
+#. Text on system menu button.
+#: guitext:382
+msgctxt "System menu"
+msgid "Audio"
+msgstr "음향"
+
+#. Text on system menu button.
+#: guitext:383
+msgctxt "System menu"
+msgid "Visual Depth"
+msgstr "화면 설정"
+
+#. Text on system menu button.
+#: guitext:384
+msgctxt "System menu"
+msgid "Logout"
+msgstr "로그아웃"
+
+#. Text used in various places for some unused slots.
+#: guitext:385
+msgctxt "Unused slot"
+msgid "Unused"
+msgstr "미사용"
+
+#. Text on button for initiating selected multiplayer protocol, needs to be
+#. short.
+#: guitext:386
+msgctxt "MP Screen button"
+msgid "Initiate"
+msgstr "시작"
+
+#. Text on button to log into a game in multiplayer screen.
+#: guitext:387
+msgctxt "MP Screen button"
+msgid "Log On"
+msgstr "접속"
+
+#. Text on button for starting multiplayer mission, needs to be short.
+#: guitext:388
+msgctxt "MP Screen button"
+msgid "Execute"
+msgstr "실행"
+
+#. Text on button for aborting multiplayer with previously initiated protocol,
+#. needs to be short.
+#: guitext:389
+msgctxt "MP Screen button"
+msgid "Abort"
+msgstr "중단"
+
+#. Title of an area within multiplayer screeen.
+#: guitext:390
+msgctxt "MP Screen area"
+msgid "Logged Users"
+msgstr "접속자"
+
+#. Title of an area within multiplayer screeen.
+#: guitext:391
+msgctxt "MP Screen area"
+msgid "Uplink Groups"
+msgstr "접속 그룹"
+
+#. Title of an area within multiplayer screeen.
+#: guitext:392
+msgctxt "MP Screen area"
+msgid "Team"
+msgstr "팀"
+
+#. Title of an area within multiplayer screeen.
+#: guitext:393
+msgctxt "MP Screen area"
+msgid "Group"
+msgstr "그룹"
+
+#. Title of an area within multiplayer screeen.
+#: guitext:394
+msgctxt "MP Screen area"
+msgid "Communications"
+msgstr "통신"
+
+#. How cyborgs/agents of specific faction are referred to. Used in various
+#. places, even in control keys list.
+#: guitext:395
+msgctxt "Noun for cyborgs, short"
+msgid "Agent"
+msgstr "요원"
+
+#. How cyborgs/agents of specific faction are referred to. Used in various
+#. places, even in control keys list.
+#: guitext:396
+msgctxt "Noun for cyborgs, short"
+msgid "Zealot"
+msgstr "광신도"
+
+#. How cyborgs/agents of specific faction are referred to. Used in various
+#. places, even in control keys list.
+#: guitext:397
+msgctxt "Noun for cyborgs, short"
+msgid "Outcast"
+msgstr "추방자"
+
+#. Grouping choices im multiplayer game screen.
+#: guitext:398
+msgctxt "MP Group"
+msgid "Omega"
+msgstr "오메가"
+
+#. Grouping choices im multiplayer game screen.
+#: guitext:399
+msgctxt "MP Group"
+msgid "Delta"
+msgstr "델타"
+
+#. Grouping choices im multiplayer game screen.
+#: guitext:400
+msgctxt "MP Group"
+msgid "Sigma"
+msgstr "시그마"
+
+#. Grouping choices im multiplayer game screen.
+#: guitext:401
+msgctxt "MP Group"
+msgid "Xi"
+msgstr "크시"
+
+#. Multiplayer screen setting bar name, needs to be very short.
+#: guitext:402
+msgctxt "MP settings"
+msgid "Tech"
+msgstr "기술"
+
+#. Multiplayer screen setting bar name, needs to be very short.
+#: guitext:403
+msgctxt "MP settings"
+msgid "Funds"
+msgstr "자금"
+
+#. Text on button for ejecting unwanted players from a game, needs to be
+#. short.
+#: guitext:404
+msgctxt "MP Screen button"
+msgid "Eject"
+msgstr "추방"
+
+#. City name used for representing a mission; replaced by campaign-specific
+#. alltext name when a campaign is loaded.
+#: guitext:405
+msgctxt "Mission location details"
+msgid "Dropsite"
+msgstr "투입 지점"
+
+#. Country in which the city with mission is. Deprecated.
+#: guitext:406
+msgctxt "Mission location details"
+msgid "Country"
+msgstr "국가"
+
+#. City status; was replaced by few specific metrics within a city.
+#. Deprecated.
+#: guitext:407
+msgctxt "Mission location details"
+msgid "Status"
+msgstr "상태"
+
+#. Button available when a weapon equipped by an agent is selected.
+#: guitext:408
+msgctxt "Equip screen button"
+msgid "Sell"
+msgstr "판매"
+
+#. Text above list of weapons equipped by a cyborg.
+#: guitext:409
+msgctxt "Equip screen area"
+msgid "Available Slots"
+msgstr "빈 슬롯"
+
+#. Research screen area header, not used in final game. Deprecated.
+#: guitext:410
+msgctxt "Research screen area"
+msgid "Research Options"
+msgstr "연구 설정"
+
+#. Text naming a field which shows and allows adjusting funding for research.
+#: guitext:411
+msgctxt "Research screen metric"
+msgid "Funding"
+msgstr "연구비"
+
+#. Text naming a field which shows amount of scientists ounder players
+#. jurisdiction.
+#: guitext:412
+msgctxt "Research screen metric"
+msgid "Scientists"
+msgstr "과학자"
+
+#. Amount research centre facilities under players control. Deprecated.
+#: guitext:413
+msgctxt "Research screen metric"
+msgid "Research Centres"
+msgstr "연구소"
+
+#. Currently researched weapon or mod.
+#: guitext:414
+msgctxt "Research status text"
+msgid "Current Research"
+msgstr "진행 중인 연구"
+
+#. Time until finalization of current research, at current funding.
+#: guitext:415
+msgctxt "Research screen metric"
+msgid "Hours To Finish"
+msgstr "남은 시간"
+
+#. Research screen text on empty slot.
+#: guitext:416
+msgctxt "Research status text"
+msgid "No Weapon Research"
+msgstr "무기 연구 없음"
+
+#. Research screen text on empty slot.
+#: guitext:417
+msgctxt "Research status text"
+msgid "No Mod Research"
+msgstr "개조 연구 없음"
+
+#. Text on button to start research of selected item.
+#: guitext:418
+msgctxt "Research screen button"
+msgid "Submit"
+msgstr "승인"
+
+#. Text on button to suspend research on currently researched item.
+#: guitext:419
+msgctxt "Research screen button"
+msgid "Suspend"
+msgstr "보류"
+
+#. Text above volume bar.
+#: guitext:420
+msgctxt "Audio settings area"
+msgid "Sound Volume"
+msgstr "효과음 음량"
+
+#. Text above volume bar.
+#: guitext:421
+msgctxt "Audio settings area"
+msgid "Tension Music Volume"
+msgstr "긴장 음악 음량"
+
+#. Limit written on a bar for selecting a numeric value, like volume.
+#: guitext:422
+msgctxt "Value bar limit"
+msgid "Min"
+msgstr "최소"
+
+#. Limit written on a bar for selecting a numeric value, like volume.
+#: guitext:423
+msgctxt "Value bar limit"
+msgid "Max"
+msgstr "최대"
+
+#. Unidentified text
+#: guitext:424
+msgctxt "Menu interface text"
+msgid "Effects"
+msgstr "효과음"
+
+#. Unidentified text
+#: guitext:425
+msgctxt "Menu interface text"
+msgid "Music"
+msgstr "음악"
+
+#. Unidentified text
+#: guitext:426
+msgctxt "Menu interface text"
+msgid "Armoury"
+msgstr "무기고"
+
+#. Properties shown in Equip screen when specific weapon is selected.
+#: guitext:427
+msgctxt "Weapon properties"
+msgid "Category"
+msgstr "분류"
+
+#. Properties shown in Equip screen when specific weapon is selected.
+#: guitext:428
+msgctxt "Weapon properties"
+msgid "Weapon Power"
+msgstr "위력"
+
+#. Properties shown in Equip screen when specific weapon is selected.
+#: guitext:429
+msgctxt "Weapon properties"
+msgid "Range"
+msgstr "사거리"
+
+#. Properties shown in Equip screen when specific weapon is selected.
+#: guitext:430
+msgctxt "Weapon properties"
+msgid "Energy Consumption"
+msgstr "에너지 소모"
+
+#. Text naming the area with list of all cyborgs within cryo.
+#: guitext:431
+msgctxt "Cryo screen area"
+msgid "Cryo"
+msgstr "냉동"
+
+#. Text naming the area with list of mods. Deprecated.
+#: guitext:432
+msgctxt "Cryo screen area"
+msgid "Modifications"
+msgstr "신체 개조"
+
+#. Properties shown in cryo screen when specific mod is selected.
+#: guitext:433
+msgctxt "Cryo mod properties"
+msgid "Power Output"
+msgstr "출력"
+
+#. Properties shown in cryo screen when specific mod is selected.
+#: guitext:434
+msgctxt "Cryo mod properties"
+msgid "Resilience"
+msgstr "내구력"
+
+#. Properties shown in cryo screen when specific mod is selected.
+#: guitext:435
+msgctxt "Cryo mod properties"
+msgid "Additional"
+msgstr "추가"
+
+#. Title of an area within debrief screen. Deprecated.
+#: guitext:436
+msgctxt "Debrief screen area"
+msgid "Mission Statistics"
+msgstr "임무 통계"
+
+#. Text used for buttons enabling user acceptance, like a mission or
+#. purchease.
+#: guitext:437
+msgctxt "Generic button"
+msgid "Accept"
+msgstr "수락"
+
+#. Text used for buttons enabling user acceptance, like a mission or
+#. purchease.
+#: guitext:438
+msgctxt "Generic button"
+msgid "Cancel"
+msgstr "취소"
+
+#. Button text used where loadinbg from disk is an option, like Storage
+#. screen.
+#: guitext:439
+msgctxt "Generic button"
+msgid "Load"
+msgstr "불러오기"
+
+#. Button text used where saving to disk is an option, like Storage or
+#. Controls screens.
+#: guitext:440
+msgctxt "Generic button"
+msgid "Save"
+msgstr "저장"
+
+#. Button text used where value chosen needs to be applied deliberately, like
+#. some options in MP screen.
+#: guitext:441
+msgctxt "Generic button"
+msgid "Set"
+msgstr "설정"
+
+#. Button allowing paying for extra surveillance before mission, for Eurocorp
+#. campaign.
+#: guitext:442
+msgctxt "Brief screen buttons"
+msgid "Netscan"
+msgstr "넷스캔"
+
+#. Generic text in places where player can pay for something, like
+#. Equip/Cryo/Brief screens.
+#: guitext:443
+msgctxt "Generic property"
+msgid "Cost:"
+msgstr "비용:"
+
+#. Button text on the first screen after launching the game.
+#: guitext:444
+msgctxt "First menu"
+msgid "Map Editor"
+msgstr "지도 편집기"
+
+#. Button text on the first screen after launching the game.
+#: guitext:445
+msgctxt "First menu"
+msgid "Login"
+msgstr "로그인"
+
+#. Button text on the first screen after launching the game.
+#: guitext:446
+msgctxt "First menu"
+msgid "Quit"
+msgstr "종료"
+
+#. Shows city where mission is selected when MP is initiated.
+#: guitext:447
+msgctxt "Top bar fields"
+msgid "Game"
+msgstr "게임"
+
+#. Shows chosen tech level when MP is initiated.
+#: guitext:448
+msgctxt "Top bar fields"
+msgid "Tech Level"
+msgstr "기술 수준"
+
+#. Title of an area with a list of research topics.
+#: guitext:449
+msgctxt "Research screen area"
+msgid "Topic"
+msgstr "주제"
+
+#. Title of an area with active research progress bar.
+#: guitext:450
+msgctxt "Research screen area"
+msgid "Progress"
+msgstr "진척도"
+
+#. Switch research options to weapons. Short word needed.
+#: guitext:451
+msgctxt "Research screen button"
+msgid "Weapons"
+msgstr "무기"
+
+#. Switch research options to mods. Short word needed.
+#: guitext:452
+msgctxt "Research screen button"
+msgid "Mods"
+msgstr "개조"
+
+#. Axis on research progress bar.
+#: guitext:453
+msgctxt "Research screen metric"
+msgid "Percentage Complete"
+msgstr "완료율"
+
+#. Axis on research progress bar.
+#: guitext:454
+msgctxt "Research screen metric"
+msgid "Time Taken"
+msgstr "소요 시간"
+
+#. Text before login name field.
+#: guitext:455
+msgctxt "Login screen field"
+msgid "Login Id:"
+msgstr "접속 ID:"
+
+#. Text used for buttons which allow progressing further with a process.
+#: guitext:456
+msgctxt "Generic button"
+msgid "Continue"
+msgstr "계속"
+
+#. Unidentified text
+#: guitext:457
+msgctxt "Menu interface text"
+msgid "FYI"
+msgstr "참고"
+
+#. Unidentified text
+#: guitext:458
+msgctxt "Menu interface text"
+msgid "Billings"
+msgstr "청구 내역"
+
+#. Text used for buttons which provide the only way of progressing, like
+#. error/info message boxes.
+#: guitext:459
+msgctxt "Generic button"
+msgid "Ok"
+msgstr "확인"
+
+#. Line in Controls screen area which allows selection of the amount of local
+#. players.
+#: guitext:460
+msgctxt "Players controls area"
+msgid "Players"
+msgstr "참가자"
+
+#. Line in Controls screen area which shows control method of each local
+#. player.
+#: guitext:461
+msgctxt "Players controls area"
+msgid "Player"
+msgstr "플레이어"
+
+#. Control method of a local player.
+#: guitext:462
+msgctxt "Control method"
+msgid "Keyboard"
+msgstr "키보드"
+
+#. Control method of a local player.
+#: guitext:463
+msgctxt "Control method"
+msgid "Mouse"
+msgstr "마우스"
+
+#. Control method of a local player.
+#: guitext:464
+msgctxt "Control method"
+msgid "Joystick"
+msgstr "조이스틱"
+
+#. Text for option which controls how fast interface screens are drawn on
+#. refresh.
+#: guitext:465
+msgctxt "Visual settings option"
+msgid "Projector Speed"
+msgstr "투사 속도"
+
+#. Slow projector speed enables complex animation of redrawing screen.
+#: guitext:466
+msgctxt "Projector Speed value"
+msgid "Slow"
+msgstr "느리게"
+
+#. Fast projector means minimal animation of redrawing screen.
+#: guitext:467
+msgctxt "Projector Speed value"
+msgid "Fast"
+msgstr "빠르게"
+
+#. Text used for buttons which allow finishing a process.
+#: guitext:468
+msgctxt "Generic button"
+msgid "Finish"
+msgstr "완료"
+
+#. Unidentified text
+#: guitext:469
+msgctxt "Menu interface text"
+msgid "Mail HQ"
+msgstr "본부 메일"
+
+#. Name for option which allows switching screen resolution during missions.
+#: guitext:470
+msgctxt "Visual settings option"
+msgid "Resolution"
+msgstr "해상도"
+
+#. Name for option which allows switching graphics detail within missison.
+#: guitext:471
+msgctxt "Visual settings option"
+msgid "Detail Level"
+msgstr "세부 묘사"
+
+#. Name for option which allows switching mission camera between isometric and
+#. perspective view.
+#: guitext:472
+msgctxt "Visual settings option"
+msgid "Camera Perspective"
+msgstr "카메라 시점"
+
+#. Name for option which allows changimg max zoom level.
+#: guitext:473
+msgctxt "Visual settings option"
+msgid "Maximum Zoom"
+msgstr "최대 확대"
+
+#. Resolutions depend on config options; these are just initial defaults.
+#: guitext:474
+msgctxt "Resolution value"
+msgid "320x200"
+msgstr "320x200"
+
+#. Resolutions depend on config options; these are just initial defaults.
+#: guitext:475
+msgctxt "Resolution value"
+msgid "640x480"
+msgstr "640x480"
+
+#. Low detail means smaller resolution of some sprites and fewer debrits on
+#. explosions.
+#: guitext:476
+msgctxt "Detail level value"
+msgid "Low"
+msgstr "낮음"
+
+#. Medium detail means moderate resolution of sprites and amount of debrits on
+#. explosions.
+#: guitext:477
+msgctxt "Detail level value"
+msgid "Medium"
+msgstr "중간"
+
+#. High detail means best matched resolution of sprites and full amount of
+#. debrits on explosions.
+#: guitext:478
+msgctxt "Detail level value"
+msgid "High"
+msgstr "높음"
+
+#. Used for all options which can toggle between enabled and disabled.
+#: guitext:479
+msgctxt "Switch option value"
+msgid "Off"
+msgstr "끔"
+
+#. Used for all options which can toggle between enabled and disabled.
+#: guitext:480
+msgctxt "Switch option value"
+msgid "On"
+msgstr "켬"
+
+#. Whether movies should be player on billboards during missions.
+#: guitext:481
+msgctxt "Visual settings option"
+msgid "Billboard Movies"
+msgstr "전광판 영상"
+
+#. Whether to use more complex and more dynamic lights and effects around
+#. lights.
+#: guitext:482
+msgctxt "Visual settings option"
+msgid "Lighting Effects"
+msgstr "조명 효과"
+
+#. Text on a button for starting mortal/hardcore game, with no manual saves
+#. and permanent death of agents.
+#: guitext:483
+msgctxt "Storage screen button"
+msgid "New Mortal Game"
+msgstr "새 영구 사망 게임"
+
+#. Title of brief screen area with selection of cities. The selection area
+#. only exists if more than one mission is bound to one email.
+#: guitext:484
+msgctxt "Brief screen area"
+msgid "Active Cities"
+msgstr "활성 도시"
+
+#. Reset controls to defaults.
+#: guitext:485
+msgctxt "Controls screen button"
+msgid "Defaults"
+msgstr "기본값"
+
+#. Joystick options in Controls.
+#: guitext:486
+msgctxt "Joystick area button"
+msgid "Calibrate"
+msgstr "보정"
+
+#. Column title with names of controls functions.
+#: guitext:487
+msgctxt "Controls screen column"
+msgid "Controls"
+msgstr "조작"
+
+#. Column title with keyboard controls assigned.
+#: guitext:488
+msgctxt "Controls screen column"
+msgid "Keys"
+msgstr "키"
+
+#. Column title with joystick controls assigned.
+#: guitext:489
+msgctxt "Controls screen column"
+msgid "Joystick"
+msgstr "조이스틱"
+
+#. Joystick options in Controls screen.
+#: guitext:490
+msgctxt "Joystick area field"
+msgid "Joystick Type"
+msgstr "조이스틱 종류"
+
+#. City statistic in Map screen.
+#: guitext:491
+msgctxt "City stat"
+msgid "Population"
+msgstr "인구"
+
+#. City statistic in Map screen.
+#: guitext:492
+msgctxt "City stat"
+msgid "Infrastructure"
+msgstr "기반 시설"
+
+#. City statistic in Map screen.
+#: guitext:493
+msgctxt "City stat"
+msgid "Dialect"
+msgstr "언어"
+
+#. City statistic in Map screen.
+#: guitext:494
+msgctxt "City stat"
+msgid "Commerce"
+msgstr "산업"
+
+#. City statistic in Map screen.
+#: guitext:495
+msgctxt "City stat"
+msgid "Toxicity"
+msgstr "오염원"
+
+#. Shows up in Brief screen when all Netscan options were depleted.
+#: guitext:496
+msgctxt "Brief screen field"
+msgid "No Further Info"
+msgstr "추가 정보 없음"
+
+#. Button text on the first screen after launching the game.
+#: guitext:497
+msgctxt "First menu"
+msgid "Restore Savegame"
+msgstr "저장 게임 복원"
+
+#. Name of network protocol selection field.
+#: guitext:498
+msgctxt "MP Screen area"
+msgid "Net Protocol"
+msgstr "통신 규약"
+
+#. One of network protocols.
+#: guitext:499
+msgctxt "MP protocol"
+msgid "IPX"
+msgstr "IPX"
+
+#. One of network protocols.
+#: guitext:500
+msgctxt "MP protocol"
+msgid "Serial COM1"
+msgstr "직렬 COM1"
+
+#. One of network protocols.
+#: guitext:501
+msgctxt "MP protocol"
+msgid "Serial COM2"
+msgstr "직렬 COM2"
+
+#. One of network protocols.
+#: guitext:502
+msgctxt "MP protocol"
+msgid "Serial COM3"
+msgstr "직렬 COM3"
+
+#. One of network protocols.
+#: guitext:503
+msgctxt "MP protocol"
+msgid "Serial COM4"
+msgstr "직렬 COM4"
+
+#. One of network protocols.
+#: guitext:504
+msgctxt "MP protocol"
+msgid "Modem"
+msgstr "모뎀"
+
+#. Transmission baud rate input for multiplayer protocols which require a
+#. constant rate.
+#: guitext:505
+msgctxt "MP screen protocol"
+msgid "Baud Rate"
+msgstr "전송 속도"
+
+#. Fix weapons in network game.
+#: guitext:506
+msgctxt "MP screen settings"
+msgid "Fix Weapons"
+msgstr "무기 고정"
+
+#. Agents respawn after death in network game.
+#: guitext:507
+msgctxt "MP screen settings"
+msgid "Reincarnation"
+msgstr "부활"
+
+#. Socket number input for multiplayer protocols which require a socket.
+#: guitext:508
+msgctxt "MP screen protocol"
+msgid "Socket No."
+msgstr "소켓 번호"
+
+#. Audio output channels setting.
+#: guitext:509
+msgctxt "Menu interface text"
+msgid "Output Mode"
+msgstr "출력 방식"
+
+#. Audio Channels setting value.
+#: guitext:510
+msgctxt "Channels value"
+msgid "Stereo"
+msgstr "스테레오"
+
+#. Audio Channels setting value.
+#: guitext:511
+msgctxt "Channels value"
+msgid "Mono"
+msgstr "모노"
+
+#. Music source setting. Deprecated.
+#: guitext:512
+msgctxt "Audio screen option"
+msgid "Music Source"
+msgstr "음악 소스"
+
+#. Music source setting. Deprecated.
+#: guitext:513
+msgctxt "Audio screen option"
+msgid "CD Mono"
+msgstr "CD 모노"
+
+#. Music source setting. Deprecated.
+#: guitext:514
+msgctxt "Audio screen option"
+msgid "MIDI Stereo"
+msgstr "MIDI 스테레오"
+
+#. Make building half-transparent if they are close to the camera and
+#. obscuring the view.
+#: guitext:515
+msgctxt "Visual settings option"
+msgid "Deep Radar"
+msgstr "심층 레이더"
+
+#. Random weapons apearing on the map within multiplayer missions.
+#: guitext:516
+msgctxt "MP screen settings"
+msgid "Random Weapons"
+msgstr "무작위 무기"
+
+#. Text above volume bar.
+#: guitext:517
+msgctxt "Audio settings area"
+msgid "CD Volume"
+msgstr "CD 음량"
+
+#. Unidentified text
+#: guitext:518
+msgctxt "Menu interface text"
+msgid "Withdraw From Mission"
+msgstr "임무 철수"
+
+#. Text on button for controlling the modem connected to the computer.
+#: guitext:519
+msgctxt "MP modem button"
+msgid "Dial"
+msgstr "전화 걸기"
+
+#. Text on button for controlling the modem connected to the computer.
+#: guitext:520
+msgctxt "MP modem button"
+msgid "Answer"
+msgstr "받기"
+
+#. Text on button for controlling the modem connected to the computer.
+#: guitext:521
+msgctxt "MP modem button"
+msgid "Hangup"
+msgstr "끊기"
+
+#. Text for option for the modem connected to the computer.
+#: guitext:522
+msgctxt "MP modem options"
+msgid "Number"
+msgstr "번호"
+
+#. Selection of colour and shape of HUD panels during missions.
+#: guitext:523
+msgctxt "Visual settings option"
+msgid "Panel Permutation"
+msgstr "패널 배치"
+
+#. Selection of colour for agents trenchcoats.
+#: guitext:524
+msgctxt "Visual settings option"
+msgid "Trenchcoat Preference"
+msgstr "코트 선택"
+
+#. Decrease or increase screen software palette brightness.
+#: guitext:525
+msgctxt "Visual settings option"
+msgid "Brighness Correction"
+msgstr "밝기 보정"
+
+#. Unassigned setting.
+#: guitext:526 guitext:527 guitext:528
+msgctxt "Unused"
+msgid "N528"
+msgstr "N528"
+
+#. Music track to be played during the next mission.
+#: guitext:529
+msgctxt "Audio settings option"
+msgid "CD Music"
+msgstr "CD 음악"
+
+#. Tension music track to be used when chased by enemy during a mission.
+#: guitext:530
+msgctxt "Audio settings option"
+msgid "Tension Music"
+msgstr "긴장 음악"
+
+#. Extra audio additions allowed by capabilities of specific sound cards.
+#: guitext:531
+msgctxt "Audio settings option"
+msgid "Sound Extensions"
+msgstr "확장 음향"
+
+#. Text on a button for selection of audio track, either CD or tension.
+#: guitext:532
+msgctxt "Audio Track button"
+msgid "Trk 1"
+msgstr "곡 1"
+
+#. Text on a button for selection of audio track, either CD or tension.
+#: guitext:533
+msgctxt "Audio Track button"
+msgid "Trk 2"
+msgstr "곡 2"
+
+#. Text on a button for selection of audio track, either CD or tension.
+#: guitext:534
+msgctxt "Audio Track button"
+msgid "Trk 3"
+msgstr "곡 3"
+
+#. Allows performin Equip/Cryo screen operation (putchease/sell) on all 4
+#. agents.
+#: guitext:535
+msgctxt "Equip/Cryo screens button"
+msgid "All Agents"
+msgstr "모든 요원"
+
+#. Automatic selection of next item to research after previous completes.
+#: guitext:536
+msgctxt "Research screen area"
+msgid "Auto-Research"
+msgstr "자동 연구"
+
+#. Generic text
+#: guitext:537
+msgctxt "Menu interface text"
+msgid "Information Not Available"
+msgstr "정보 없음"
+
+#. Metric showing amount of scientists who died during the last misison.
+#: guitext:538
+msgctxt "Debrief screen metric"
+msgid "Scientists Dead:"
+msgstr "과학자 사망:"
+
+#. Option in multiplayer screen which allows shuffling starting locations of
+#. players.
+#: guitext:539
+msgctxt "MP screen settings"
+msgid "Random Start"
+msgstr "무작위 시작"
+
+#. Joystick type selection in Controls screen.
+#: guitext:540
+msgctxt "Joystick type"
+msgid "None"
+msgstr "없음"
+
+#. Joystick type selection in Controls screen.
+#: guitext:541
+msgctxt "Joystick type"
+msgid "Analogue 2-Button"
+msgstr "아날로그 2버튼"
+
+#. Joystick type selection in Controls screen.
+#: guitext:542
+msgctxt "Joystick type"
+msgid "Analogue 4-Button"
+msgstr "아날로그 4버튼"
+
+#. Joystick type selection in Controls screen.
+#: guitext:543
+msgctxt "Joystick type"
+msgid "Analogue 2-Button + Hat"
+msgstr "아날로그 2버튼 + 햇"
+
+#. Joystick type selection in Controls screen.
+#: guitext:544
+msgctxt "Joystick type"
+msgid "Analogue 4-Button + Hat"
+msgstr "아날로그 4버튼 + 햇"
+
+#. Joystick type selection in Controls screen.
+#: guitext:545
+msgctxt "Joystick type"
+msgid "Gravis Pad"
+msgstr "Gravis Pad"
+
+#. Joystick type selection in Controls screen.
+#: guitext:546
+msgctxt "Joystick type"
+msgid "Creative Pad"
+msgstr "Creative Pad"
+
+#. Joystick type selection in Controls screen.
+#: guitext:547
+msgctxt "Joystick type"
+msgid "Wingman Extreme"
+msgstr "Wingman Extreme"
+
+#. Joystick type selection in Controls screen.
+#: guitext:548
+msgctxt "Joystick type"
+msgid "Wingman New"
+msgstr "Wingman New"
+
+#. Joystick type selection in Controls screen.
+#: guitext:549
+msgctxt "Joystick type"
+msgid "Phantom 2i"
+msgstr "Phantom 2i"
+
+#. Joystick type selection in Controls screen.
+#: guitext:550
+msgctxt "Joystick type"
+msgid "Virtual IO"
+msgstr "Virtual IO"
+
+#. Joystick type selection in Controls screen.
+#: guitext:551
+msgctxt "Joystick type"
+msgid "VFX1"
+msgstr "VFX1"
+
+#. Joystick type selection in Controls screen.
+#: guitext:552
+msgctxt "Joystick type"
+msgid "Digital 2-Button"
+msgstr "디지털 2버튼"
+
+#. Joystick type selection in Controls screen.
+#: guitext:553
+msgctxt "Joystick type"
+msgid "Digital 4-Button"
+msgstr "디지털 4버튼"
+
+#. Joystick type selection in Controls screen.
+#: guitext:554
+msgctxt "Joystick type"
+msgid "Digital 2-Button + Hat"
+msgstr "디지털 2버튼 + 햇"
+
+#. Joystick type selection in Controls screen.
+#: guitext:555
+msgctxt "Joystick type"
+msgid "Digital 4-Button + Hat"
+msgstr "디지털 4버튼 + 햇"
+
+#. Generic text
+#: guitext:556
+msgctxt "Menu interface text"
+msgid "Auto Detect"
+msgstr "자동 감지"
+
+#. Generic text
+#: guitext:557
+msgctxt "Menu interface text"
+msgid "External Driver"
+msgstr "외부 드라이버"
+
+#. Joystick type selection in Controls screen.
+#: guitext:558
+msgctxt "Joystick type"
+msgid "Gravis Grip"
+msgstr "Gravis Grip"
+
+#. Joystick type selection in Controls screen.
+#: guitext:559
+msgctxt "Joystick type"
+msgid "Spaceball Avenger"
+msgstr "Spaceball Avenger"
+
+#. Joystick type selection in Controls screen.
+#: guitext:560
+msgctxt "Joystick type"
+msgid "Gravis Thunderbird"
+msgstr "Gravis Thunderbird"
+
+#. Joystick type selection in Controls screen.
+#: guitext:561
+msgctxt "Joystick type"
+msgid "Microsoft Sidewinder"
+msgstr "Microsoft Sidewinder"
+
+#. Joystick type selection in Controls screen.
+#: guitext:562
+msgctxt "Joystick type"
+msgid "VFX1 Puck"
+msgstr "VFX1 Puck"
+
+#. Joystick type selection in Controls screen.
+#: guitext:563
+msgctxt "Joystick type"
+msgid "Analogue 2 Joysticks"
+msgstr "아날로그 조이스틱 2개"
+
+#. Joystick type selection in Controls screen.
+#: guitext:564
+msgctxt "Joystick type"
+msgid "Digital 2 Joysticks"
+msgstr "디지털 조이스틱 2개"
+
+#. Game save or load error message.
+#: guitext:565
+msgctxt "Storage screen message"
+msgid ""
+"ERROR\n"
+"\n"
+"No game slot selected."
+msgstr ""
+"오류\n"
+"\n"
+"저장 슬롯을 선택하세요."
+
+#. Game load error message.
+#: guitext:566
+msgctxt "Storage screen message"
+msgid ""
+"ERROR\n"
+"\n"
+"Couldn't load game."
+msgstr ""
+"오류\n"
+"\n"
+"게임을 불러올 수 없습니다."
+
+#. Game save error message.
+#: guitext:567
+msgctxt "Storage screen message"
+msgid ""
+"ERROR\n"
+"\n"
+"Couldn't save game."
+msgstr ""
+"오류\n"
+"\n"
+"게임을 저장할 수 없습니다."
+
+#. Game load error message.
+#: guitext:568
+msgctxt "Storage screen message"
+msgid ""
+"ERROR\n"
+"\n"
+"Corrupt save game file."
+msgstr ""
+"오류\n"
+"\n"
+"저장 파일이 손상되었습니다."
+
+#. Network interaction error message.
+#: guitext:569
+msgctxt "MP screen message"
+msgid ""
+"ERROR\n"
+"\n"
+"Couldn't connect to the network."
+msgstr ""
+"오류\n"
+"\n"
+"네트워크에 연결할 수 없습니다."
+
+#. Inactive city selected in World Map error message.
+#: guitext:570
+msgctxt "Game World map screen message"
+msgid ""
+"No reported activity.\n"
+"City drop unnecessary."
+msgstr ""
+"보고된 활동이 없습니다.\n"
+"도시 투입이 필요 없습니다."
+
+#. Too many active missions error message.
+#: guitext:571
+msgctxt "World map screen message"
+msgid "Complete current active mission before undertaking further missions."
+msgstr "다른 임무를 맡으려면 현재 임무를 먼저 완료하세요."
+
+#. Game save success message.
+#: guitext:572
+msgctxt "Storage screen message"
+msgid "Game saved successfully."
+msgstr "게임을 저장했습니다."
+
+#. Game load success message.
+#: guitext:573
+msgctxt "Storage screen message"
+msgid "Game loaded successfully."
+msgstr "게임을 불러왔습니다."
+
+#. Equip screen limited availability message.
+#: guitext:574
+msgctxt "Equip screen message"
+msgid ""
+"Weapons of this type are in limited supply.\n"
+"Research must be completed for availability to improve."
+msgstr ""
+"이 무기는 공급량이 제한되어 있습니다.\n"
+"연구를 완료하면 더 많이 확보할 수 있습니다."
+
+#. First step of joystick calibration.
+#: guitext:575
+msgctxt "Joystick calibration"
+msgid "Move the joystick to the top left corner and press any button."
+msgstr "조이스틱을 왼쪽 위로 밀고 아무 버튼이나 누르세요."
+
+#. Second step of joystick calibration.
+#: guitext:576
+msgctxt "Joystick calibration"
+msgid "Move the joystick to the bottom right corner and press any button."
+msgstr "조이스틱을 오른쪽 아래로 밀고 아무 버튼이나 누르세요."
+
+#. Third step of joystick calibration.
+#: guitext:577
+msgctxt "Joystick calibration"
+msgid "Leave the joystick in the centre and press any button."
+msgstr "조이스틱을 중앙에 놓고 아무 버튼이나 누르세요."
+
+#. Message after clicking save button in Controls screen.
+#: guitext:578
+msgctxt "Controls screen message"
+msgid "Controls saved successfully."
+msgstr "조작 설정을 저장했습니다."
+
+#. Message after clicking save button in Controls screen.
+#: guitext:579
+msgctxt "Controls screen message"
+msgid ""
+"ERROR\n"
+"\n"
+"Couldn't save controls."
+msgstr ""
+"오류\n"
+"\n"
+"조작 설정을 저장할 수 없습니다."
+
+#. Message after logging to network session.
+#: guitext:580
+msgctxt "MP screen message"
+msgid ""
+"ERROR\n"
+"\n"
+"Couldn't connect to the session."
+msgstr ""
+"오류\n"
+"\n"
+"세션에 연결할 수 없습니다."
+
+#. Colour and style of HUD panels within mission.
+#: guitext:581
+msgctxt "Panel flavor"
+msgid "Oceanic Translucency"
+msgstr "투명한 바다"
+
+#. Colour and style of HUD panels within mission.
+#: guitext:582
+msgctxt "Panel flavor"
+msgid "Metal Lightning"
+msgstr "금속의 섬광"
+
+#. Colour and style of HUD panels within mission.
+#: guitext:583
+msgctxt "Panel flavor"
+msgid "Veiled Darkness"
+msgstr "가려진 어둠"
+
+#. Colour of agents trenchcoats within mission.
+#: guitext:584
+msgctxt "Trenchcoat flavor"
+msgid "Standard Issue"
+msgstr "표준형"
+
+#. Colour of agents trenchcoats within mission.
+#: guitext:585
+msgctxt "Trenchcoat flavor"
+msgid "Sunburn"
+msgstr "일광 화상"
+
+#. Colour of agents trenchcoats within mission.
+#: guitext:586
+msgctxt "Trenchcoat flavor"
+msgid "Rage"
+msgstr "분노"
+
+#. Colour of agents trenchcoats within mission.
+#: guitext:587
+msgctxt "Trenchcoat flavor"
+msgid "Military Might"
+msgstr "군사력"
+
+#. Colour of agents trenchcoats within mission.
+#: guitext:588
+msgctxt "Trenchcoat flavor"
+msgid "Industrial"
+msgstr "산업풍"
+
+#. Colour of agents trenchcoats within mission.
+#: guitext:589
+msgctxt "Trenchcoat flavor"
+msgid "Gothic"
+msgstr "고딕풍"
+
+#. One of network protocols.
+#: guitext:620
+msgctxt "MP protocol"
+msgid "Modem COM1"
+msgstr "모뎀 COM1"
+
+#. One of network protocols.
+#: guitext:621
+msgctxt "MP protocol"
+msgid "Modem COM2"
+msgstr "모뎀 COM2"
+
+#. One of network protocols.
+#: guitext:622
+msgctxt "MP protocol"
+msgid "Modem COM3"
+msgstr "모뎀 COM3"
+
+#. One of network protocols.
+#: guitext:623
+msgctxt "MP protocol"
+msgid "Modem COM4"
+msgstr "모뎀 COM4"
+
+#. Merging text when formatting dates and time periods.
+#: guitext:626
+msgctxt "Date formatting"
+msgid "Day"
+msgstr "일"
+
+#. Merging text when formatting dates and time periods.
+#: guitext:627
+msgctxt "Date formatting"
+msgid "Days"
+msgstr "일"
+
+#. Merging text when formatting dates and time periods.
+#: guitext:628
+msgctxt "Date formatting"
+msgid "Hour"
+msgstr "시간"
+
+#. Merging text when formatting dates and time periods.
+#: guitext:629
+msgctxt "Date formatting"
+msgid "Hours"
+msgstr "시간"
+
+#. Short name for mission duration, put before the time period string.
+#: guitext:633
+msgctxt "Mission metrics"
+msgid "Time"
+msgstr "시간"
+
+#. Title on pause secreen.
+#: guitext:634
+msgctxt "In-mission menu title"
+msgid "Uplink paused"
+msgstr "접속 일시 정지"
+
+#. Status when the mission was failed before withdrawing, or whwn the
+#. withdrawal counts as fail (which are most missions).
+#: guitext:635
+msgctxt "Mission status"
+msgid "Failed"
+msgstr "실패"
+
+#. Status when the mission objectives were met, but visiting another city is
+#. now required.
+#: guitext:636
+msgctxt "Mission status"
+msgid "Active"
+msgstr "진행 중"
+
+#. Status when the mission is completed and removed from pending list,
+#. progressing the campaign.
+#: guitext:637
+msgctxt "Mission status"
+msgid "Complete"
+msgstr "완료"
+
+#. Status when the player has exited from mission without failing but also
+#. without completing all objectives, allowing to repeat that mission.
+#: guitext:638
+msgctxt "Mission status"
+msgid "Withdrawn"
+msgstr "철수"
+
+#. Text before mission status, used as part of a message at mission
+#. conclusion.
+#: guitext:639
+msgctxt "In-mission status sentence"
+msgid "Mission"
+msgstr "임무"
+
+#. Text after mission complete, used as part of a message at mission
+#. conclusion.
+#: guitext:640
+msgctxt "In-mission status sentence"
+msgid "- press Space or Return"
+msgstr "- 스페이스 또는 엔터"
+
+#. Text denying the start of a mission which needs more cyborgs in players
+#. squad.
+#: guitext:641
+msgctxt "Mission deny message"
+msgid "You Have Too Few Agents To Complete The Mission"
+msgstr "임무를 수행할 요원이 부족합니다"
+
+#. Text denying the start of a mission which needs more cyborgs in players
+#. squad.
+#: guitext:642
+msgctxt "Mission deny message"
+msgid "You Have Too Few Acolytes To Complete The Mission"
+msgstr "임무를 수행할 사도가 부족합니다"
+
+#. Standard skin, with no artificial epidermis applied.
+#: guitext:646
+msgctxt "Epidermis version"
+msgid "None"
+msgstr "없음"
+
+#. Name of an epidermis mod with specific effect.
+#: guitext:647
+msgctxt "Epidermis version"
+msgid "Toughened"
+msgstr "강화"
+
+#. Name of an epidermis mod with specific effect.
+#: guitext:648
+msgctxt "Epidermis version"
+msgid "Flame Resistant"
+msgstr "내화"
+
+#. Name of an epidermis mod with specific effect.
+#: guitext:649
+msgctxt "Epidermis version"
+msgid "E-M Resistant"
+msgstr "전자기 내성"
+
+#. Name of an epidermis mod with specific effect.
+#: guitext:650
+msgctxt "Epidermis version"
+msgid "Low E-M Profile"
+msgstr "전자기 은폐"
+
+#. Button allowing paying for extra surveillance before mission, for Church
+#. campaign.
+#: guitext:651
+msgctxt "Brief screen buttons"
+msgid "Inquisitor"
+msgstr "심문관"
+
+#. Weapon fire trigger key.
+#: guitext:800
+msgctxt "Controls"
+msgid "Fire"
+msgstr "발사"
+
+#. Key for changing mood or active weapon.
+#: guitext:801
+msgctxt "Controls"
+msgid "Change Mood/Weapon"
+msgstr "기분/무기 변경"
+
+#. Key for rotating the view left.
+#: guitext:802
+msgctxt "Controls"
+msgid "Spin View Left"
+msgstr "시점 왼쪽 회전"
+
+#. Key for rotating the view right.
+#: guitext:803
+msgctxt "Controls"
+msgid "Spin View Right"
+msgstr "시점 오른쪽 회전"
+
+#. Key for switching cyborgs.
+#: guitext:804
+msgctxt "Controls"
+msgid "Change Agent"
+msgstr "요원 전환"
+
+#. Key for ordering the cyborgs to move.
+#: guitext:805
+msgctxt "Controls"
+msgid "Go To Point"
+msgstr "지점 이동"
+
+#. Key for grouping the cyborgs together.
+#: guitext:806
+msgctxt "Controls"
+msgid "Group Agents"
+msgstr "요원 집결"
+
+#. Key for moving the view or moving the cyborg directly (if in key control
+#. mode).
+#: guitext:807
+msgctxt "Controls"
+msgid "Up"
+msgstr "위"
+
+#. Key for moving the view or moving the cyborg directly (if in key control
+#. mode).
+#: guitext:808
+msgctxt "Controls"
+msgid "Down"
+msgstr "아래"
+
+#. Key for moving the view or moving the cyborg directly (if in key control
+#. mode).
+#: guitext:809
+msgctxt "Controls"
+msgid "Left"
+msgstr "왼쪽"
+
+#. Key for moving the view or moving the cyborg directly (if in key control
+#. mode).
+#: guitext:810
+msgctxt "Controls"
+msgid "Right"
+msgstr "오른쪽"
+
+#. Key for zooming the camera in, magnifying the view.
+#: guitext:811
+msgctxt "Controls"
+msgid "Zoom In"
+msgstr "확대"
+
+#. Key for zooming the camera out, showing wider view.
+#: guitext:812
+msgctxt "Controls"
+msgid "Zoom Out"
+msgstr "축소"
+
+#. Key for self-destructing a cyborg with chest mod.
+#: guitext:813
+msgctxt "Controls"
+msgid "Self-Destruct"
+msgstr "자폭"
+
+#. Key for leaving a weapon unarmed on the ground.
+#: guitext:814
+msgctxt "Controls"
+msgid "Drop Weapon"
+msgstr "무기 버리기"
+
+#. Key for rotating the camera up (in very limited bounds).
+#: guitext:815
+msgctxt "Controls"
+msgid "Tilt View Up"
+msgstr "시점 올리기"
+
+#. Key for rotating the camera down (in very limited bounds).
+#: guitext:816
+msgctxt "Controls"
+msgid "Tilt View Down"
+msgstr "시점 내리기"
+
+#. Key for pausing the mission.
+#: guitext:817
+msgctxt "Controls"
+msgid "Pause"
+msgstr "일시 정지"
+
+#. Key for entering cyborgs direct control.
+#: guitext:818
+msgctxt "Controls"
+msgid "Key Control"
+msgstr "키 설정"
+
+#. Keys for cyborg # selection; filler slot - text unused, as the game
+#. generates it from other translations.
+#: guitext:819 guitext:820 guitext:821 guitext:822
+msgctxt "Controls"
+msgid "Cyborg N"
+msgstr "사이보그 N"
+
+#. Key for switching mode of camera lens.
+#: guitext:823
+msgctxt "Controls"
+msgid "Camera Perspective"
+msgstr "카메라 시점"
+
+#. Key for disabling or enabling scanner pulses.
+#: guitext:824
+msgctxt "Controls"
+msgid "Scanner Pulse toggle"
+msgstr "스캐너 펄스 전환"
+
+#. Key for changing colour of half-transparent buildings under deep radar.
+#: guitext:825
+msgctxt "Controls"
+msgid "Deep Radar sur. colour"
+msgstr "심층 레이더 면 색상"
+
+#. Key for changing colour of half-transparent buildings under deep radar.
+#: guitext:826
+msgctxt "Controls"
+msgid "Deep Radar line colour"
+msgstr "심층 레이더 선 색상"
+
+#. Key for making all buildings either transparent or completely invisible.
+#: guitext:827
+msgctxt "Controls"
+msgid "Deep Radar expand"
+msgstr "심층 레이더 확장"
+
+#. Key for increasing brightness of the scanner area, or whole panel if set to
+#. transfluent.
+#: guitext:828
+msgctxt "Controls"
+msgid "Scanner brighter"
+msgstr "스캐너 밝게"
+
+#. Key for decreasing brightness of the scanner area, or whole panel if set to
+#. transfluent.
+#: guitext:829
+msgctxt "Controls"
+msgid "Scanner darker"
+msgstr "스캐너 어둡게"
+
+#. Key for switching between tracks used for danger / tension sound.
+#: guitext:830
+msgctxt "Controls"
+msgid "Change tension track"
+msgstr "긴장 음악 변경"
+
+#. Key for switching between music tracks.
+#: guitext:831
+msgctxt "Controls"
+msgid "Change music track"
+msgstr "음악 변경"
+
+#. Key for increasing volume of sound effects / digital sound samples.
+#: guitext:832
+msgctxt "Controls"
+msgid "Sounds volume up"
+msgstr "효과음 키우기"
+
+#. Key for decreasing volume of sound effects / digital sound samples.
+#: guitext:833
+msgctxt "Controls"
+msgid "Sounds volume down"
+msgstr "효과음 줄이기"
+
+#. Key for increasing volume of danger / tension sound.
+#: guitext:834
+msgctxt "Controls"
+msgid "Tension volume up"
+msgstr "긴장 음악 키우기"
+
+#. Key for decreasing volume of danger / tension sound.
+#: guitext:835
+msgctxt "Controls"
+msgid "Tension volume down"
+msgstr "긴장 음악 줄이기"
+
+#. Key for increasing volume of background music.
+#: guitext:836
+msgctxt "Controls"
+msgid "Music volume up"
+msgstr "음악 키우기"
+
+#. Key for decreasing volume of background music.
+#: guitext:837
+msgctxt "Controls"
+msgid "Music volume down"
+msgstr "음악 줄이기"
+
+#. Key for immediately restarting the current mission.
+#: guitext:838
+msgctxt "Controls"
+msgid "Restart mission"
+msgstr "임무 재시작"
+
+#. Key for increasing speed at which the game world progresses.
+#: guitext:839
+msgctxt "Controls"
+msgid "Speed up action"
+msgstr "속도 높이기"
+
+#. Key for decreasing speed at which the game world progresses.
+#: guitext:840
+msgctxt "Controls"
+msgid "Slow down action"
+msgstr "속도 낮추기"
+
+#. Key for capturing the momentary screen content and saving on disk as image
+#. file.
+#: guitext:841
+msgctxt "Controls"
+msgid "Save screenshot"
+msgstr "화면 저장"
+
+#. Key for changing wielded weapon into the one is slot 1. Allows to also hide
+#. the waepon, or select weapon for the whole group.
+#: guitext:842
+msgctxt "Controls"
+msgid "Select weapon 1"
+msgstr "무기 1 선택"
+
+#. Key for changing wielded weapon into the one is slot 2.
+#: guitext:843
+msgctxt "Controls"
+msgid "Select weapon 2"
+msgstr "무기 2 선택"
+
+#. Key for changing wielded weapon into the one is slot 3.
+#: guitext:844
+msgctxt "Controls"
+msgid "Select weapon 3"
+msgstr "무기 3 선택"
+
+#. Key for changing wielded weapon into the one is slot 4.
+#: guitext:845
+msgctxt "Controls"
+msgid "Select weapon 4"
+msgstr "무기 4 선택"
+
+#. Key for changing wielded weapon into the one is slot 5.
+#: guitext:846
+msgctxt "Controls"
+msgid "Select weapon 5"
+msgstr "무기 5 선택"
+
+#. Key for changing wielded weapon into the one is slot 6.
+#: guitext:847
+msgctxt "Controls"
+msgid "Select weapon 6"
+msgstr "무기 6 선택"
+
+#. Key for immediately using medikit of any kind which the cyborg has in his
+#. slots.
+#: guitext:848
+msgctxt "Controls"
+msgid "Use Medikit"
+msgstr "구급 키트 사용"
+
+#. Key for switching supershield (shield using weapon power) on and off.
+#: guitext:849
+msgctxt "Controls"
+msgid "Toggle Supershield"
+msgstr "슈퍼 실드 전환"
+
+#. Key for switching thermal view (allowing to see people inside buildings) on
+#. and off.
+#: guitext:850
+msgctxt "Controls"
+msgid "Toggle Thermal View"
+msgstr "열 감지 전환"
+
+#. Key for future use; does nothing currently.
+#: guitext:851 guitext:852 guitext:853 guitext:854 guitext:855
+msgctxt "Controls"
+msgid "Future key"
+msgstr "예비 키"
+
+#. Name of a field storing mission identifier.
+#: guitext:902
+msgctxt "Debrief screen metric"
+msgid "Mission Reference"
+msgstr "임무 번호"
+
+#. Name of a field storing mission end status.
+#: guitext:903
+msgctxt "Debrief screen metric"
+msgid "Mission Status"
+msgstr "임무 상태"
+
+#. Name of a field storing completed objectives.
+#: guitext:904
+msgctxt "Debrief screen metric"
+msgid "Objectives Completed"
+msgstr "완료한 목표"
+
+#. Name of a field storing time spent within the mission (as counted within
+#. the game world).
+#: guitext:905
+msgctxt "Debrief screen metric"
+msgid "City Drop Time"
+msgstr "도시 투입 시각"
+
+#. Name of a field storing time elapsed since mission start (as counted within
+#. the game world).
+#: guitext:906
+msgctxt "Debrief screen metric"
+msgid "Mission Time Elapsed"
+msgstr "임무 경과 시간"
+
+#. Name of a field storing credits received during the mission and at its
+#. completion.
+#: guitext:907
+msgctxt "Debrief screen metric"
+msgid "Net Fiscal Gain"
+msgstr "순이익"
+
+#. Name of a field storing computed mission efficiency.
+#: guitext:908
+msgctxt "Debrief screen metric"
+msgid "Efficiency"
+msgstr "효율"
+
+#. Name of a field storing persuaded survivors count.
+#: guitext:909
+msgctxt "Debrief screen metric"
+msgid "Civilians Persuaded"
+msgstr "세뇌한 시민"
+
+#. Name of a field storing persuaded survivors count.
+#: guitext:910
+msgctxt "Debrief screen metric"
+msgid "Militia Persuaded"
+msgstr "세뇌한 민병대"
+
+#. Name of a field storing persuaded survivors count.
+#: guitext:911
+msgctxt "Debrief screen metric"
+msgid "Adversaries Persuaded"
+msgstr "세뇌한 적"
+
+#. Name of a field storing kill count.
+#: guitext:912
+msgctxt "Debrief screen metric"
+msgid "Civilians killed"
+msgstr "시민 사망"
+
+#. Name of a field storing kill count.
+#: guitext:913
+msgctxt "Debrief screen metric"
+msgid "Militia killed"
+msgstr "민병대 사망"
+
+#. Name of a field storing kill count.
+#: guitext:914
+msgctxt "Debrief screen metric"
+msgid "Adversaries killed"
+msgstr "적 사망"
+
+#. Name of a field storing number of owned cyborgs killed.
+#: guitext:915
+msgctxt "Debrief screen metric"
+msgid "Agents lost"
+msgstr "잃은 요원"
+
+#. Name of a field storing last visited city during a multi-city missison.
+#: guitext:920
+msgctxt "Debrief screen metric"
+msgid "Last City Visited"
+msgstr "마지막 방문 도시"
+
+#. Name of a field storing amount of persuaded agents which were stored in
+#. Cryovats.
+#: guitext:921
+msgctxt "Debrief screen metric"
+msgid "Agents Gained"
+msgstr "영입한 요원"
+
+#. Name of a field storing a comma separated list of items researched during
+#. mission time.
+#: guitext:922
+msgctxt "Debrief screen metric"
+msgid "Research Completed:"
+msgstr "연구 완료:"
+
+#. Name of a field storing amount of credits spent during mission time.
+#: guitext:923
+msgctxt "Debrief screen metric"
+msgid "Expenditure"
+msgstr "지출"
+
+#. Name of a field storing amount of credits received during the mission and
+#. at its completion.
+#: guitext:924
+msgctxt "Debrief screen metric"
+msgid "Income"
+msgstr "수입"
+
+#. Generic text
+#: guitext:961
+msgctxt "MP game status"
+msgid "Has Left The Game"
+msgstr "퇴장했습니다"
+
+#. Generic text
+#: guitext:962
+msgctxt "MP game status"
+msgid "Host Has Quit"
+msgstr "호스트가 종료했습니다"
+
+#. Name of a campaign selectable at start of new game.
+#: guitext:1000
+msgctxt "Campaign name"
+msgid "Eurocorp Syndicate"
+msgstr "유로코프 신디케이트"
+
+#. How cyborgs from a specific faction are named.
+#: guitext:1001
+msgctxt "Noun for cyborgs, full"
+msgid "Agent"
+msgstr "요원"
+
+#. Name of a campaign selectable at start of new game.
+#: guitext:1100
+msgctxt "Campaign name"
+msgid "Church Of The New Epoch"
+msgstr "신시대 교단"
+
+#. How cyborgs from a specific faction are named.
+#: guitext:1101
+msgctxt "Noun for cyborgs, full"
+msgid "Zealot"
+msgstr "광신도"
+
+#. Name of a campaign selectable at start of new game.
+#: guitext:1200
+msgctxt "Campaign name"
+msgid "The Unguided"
+msgstr "비통제자"
+
+#. How cyborgs from a specific faction are named.
+#: guitext:1201
+msgctxt "Noun for cyborgs, full"
+msgid "Outcast"
+msgstr "추방자"
+
+#. Pool of unused entries, for future texts
+#: guitext:590 guitext:591 guitext:592 guitext:593 guitext:594 guitext:595
+#: guitext:596 guitext:597 guitext:598 guitext:599 guitext:600 guitext:601
+#: guitext:602 guitext:603 guitext:604 guitext:605 guitext:606 guitext:607
+#: guitext:608 guitext:609 guitext:610 guitext:611 guitext:612 guitext:613
+#: guitext:614 guitext:615 guitext:616 guitext:617 guitext:618 guitext:619
+#: guitext:624 guitext:625 guitext:630 guitext:631 guitext:632 guitext:643
+#: guitext:644 guitext:645 guitext:652 guitext:653 guitext:654 guitext:655
+#: guitext:656 guitext:657 guitext:658 guitext:659 guitext:660 guitext:661
+#: guitext:662 guitext:663 guitext:664 guitext:665 guitext:666 guitext:667
+#: guitext:668 guitext:669 guitext:670 guitext:671 guitext:672 guitext:673
+#: guitext:674 guitext:675 guitext:676 guitext:677 guitext:678 guitext:679
+#: guitext:680 guitext:681 guitext:682 guitext:683 guitext:684 guitext:685
+#: guitext:686 guitext:687 guitext:688 guitext:689 guitext:690 guitext:691
+#: guitext:692 guitext:693 guitext:694 guitext:695 guitext:696 guitext:697
+#: guitext:698 guitext:699 guitext:700 guitext:701 guitext:702 guitext:703
+#: guitext:704 guitext:705 guitext:706 guitext:707 guitext:708 guitext:709
+#: guitext:710 guitext:711 guitext:712 guitext:713 guitext:714 guitext:715
+#: guitext:716 guitext:717 guitext:718 guitext:719 guitext:720 guitext:721
+#: guitext:722 guitext:723 guitext:724 guitext:725 guitext:726 guitext:727
+#: guitext:728 guitext:729 guitext:730 guitext:731 guitext:732 guitext:733
+#: guitext:734 guitext:735 guitext:736 guitext:737 guitext:738 guitext:739
+#: guitext:740 guitext:741 guitext:742 guitext:743 guitext:744 guitext:745
+#: guitext:746 guitext:747 guitext:748 guitext:749 guitext:750 guitext:751
+#: guitext:752 guitext:753 guitext:754 guitext:755 guitext:756 guitext:757
+#: guitext:758 guitext:759 guitext:760 guitext:761 guitext:762 guitext:763
+#: guitext:764 guitext:765 guitext:766 guitext:767 guitext:768 guitext:769
+#: guitext:770 guitext:771 guitext:772 guitext:773 guitext:774 guitext:775
+#: guitext:776 guitext:777 guitext:778 guitext:779 guitext:780 guitext:781
+#: guitext:782 guitext:783 guitext:784 guitext:785 guitext:786 guitext:787
+#: guitext:788 guitext:789 guitext:790 guitext:791 guitext:792 guitext:793
+#: guitext:794 guitext:795 guitext:796 guitext:797 guitext:798 guitext:799
+#: guitext:856 guitext:857 guitext:858 guitext:859 guitext:860 guitext:861
+#: guitext:862 guitext:863 guitext:864 guitext:865 guitext:866 guitext:867
+#: guitext:868 guitext:869 guitext:870 guitext:871 guitext:872 guitext:873
+#: guitext:874 guitext:875 guitext:876 guitext:877 guitext:878 guitext:879
+#: guitext:880 guitext:881 guitext:882 guitext:883 guitext:884 guitext:885
+#: guitext:886 guitext:887 guitext:888 guitext:889 guitext:890 guitext:891
+#: guitext:892 guitext:893 guitext:894 guitext:895 guitext:896 guitext:897
+#: guitext:898 guitext:899 guitext:900 guitext:901 guitext:916 guitext:917
+#: guitext:918 guitext:919 guitext:925 guitext:926 guitext:927 guitext:928
+#: guitext:929 guitext:930 guitext:931 guitext:932 guitext:933 guitext:934
+#: guitext:935 guitext:936 guitext:937 guitext:938 guitext:939 guitext:940
+#: guitext:941 guitext:942 guitext:943 guitext:944 guitext:945 guitext:946
+#: guitext:947 guitext:948 guitext:949 guitext:950 guitext:951 guitext:952
+#: guitext:953 guitext:954 guitext:955 guitext:956 guitext:957 guitext:958
+#: guitext:959 guitext:960 guitext:963 guitext:964 guitext:965 guitext:966
+#: guitext:967 guitext:968 guitext:969 guitext:970 guitext:971 guitext:972
+#: guitext:973 guitext:974 guitext:975 guitext:976 guitext:977 guitext:978
+#: guitext:979 guitext:980 guitext:981 guitext:982 guitext:983 guitext:984
+#: guitext:985 guitext:986 guitext:987 guitext:988 guitext:989 guitext:990
+#: guitext:991 guitext:992 guitext:993 guitext:994 guitext:995 guitext:996
+#: guitext:997 guitext:998 guitext:999 guitext:1002 guitext:1003 guitext:1004
+#: guitext:1005 guitext:1006 guitext:1007 guitext:1008 guitext:1009
+#: guitext:1010 guitext:1011 guitext:1012 guitext:1013 guitext:1014
+#: guitext:1015 guitext:1016 guitext:1017 guitext:1018 guitext:1019
+#: guitext:1020 guitext:1021 guitext:1022 guitext:1023 guitext:1024
+#: guitext:1025 guitext:1026 guitext:1027 guitext:1028 guitext:1029
+#: guitext:1030 guitext:1031 guitext:1032 guitext:1033 guitext:1034
+#: guitext:1035 guitext:1036 guitext:1037 guitext:1038 guitext:1039
+#: guitext:1040 guitext:1041 guitext:1042 guitext:1043 guitext:1044
+#: guitext:1045 guitext:1046 guitext:1047 guitext:1048 guitext:1049
+#: guitext:1050 guitext:1051 guitext:1052 guitext:1053 guitext:1054
+#: guitext:1055 guitext:1056 guitext:1057 guitext:1058 guitext:1059
+#: guitext:1060 guitext:1061 guitext:1062 guitext:1063 guitext:1064
+#: guitext:1065 guitext:1066 guitext:1067 guitext:1068 guitext:1069
+#: guitext:1070 guitext:1071 guitext:1072 guitext:1073 guitext:1074
+#: guitext:1075 guitext:1076 guitext:1077 guitext:1078 guitext:1079
+#: guitext:1080 guitext:1081 guitext:1082 guitext:1083 guitext:1084
+#: guitext:1085 guitext:1086 guitext:1087 guitext:1088 guitext:1089
+#: guitext:1090 guitext:1091 guitext:1092 guitext:1093 guitext:1094
+#: guitext:1095 guitext:1096 guitext:1097 guitext:1098 guitext:1099
+#: guitext:1102 guitext:1103 guitext:1104 guitext:1105 guitext:1106
+#: guitext:1107 guitext:1108 guitext:1109 guitext:1110 guitext:1111
+#: guitext:1112 guitext:1113 guitext:1114 guitext:1115 guitext:1116
+#: guitext:1117 guitext:1118 guitext:1119 guitext:1120 guitext:1121
+#: guitext:1122 guitext:1123 guitext:1124 guitext:1125 guitext:1126
+#: guitext:1127 guitext:1128 guitext:1129 guitext:1130 guitext:1131
+#: guitext:1132 guitext:1133 guitext:1134 guitext:1135 guitext:1136
+#: guitext:1137 guitext:1138 guitext:1139 guitext:1140 guitext:1141
+#: guitext:1142 guitext:1143 guitext:1144 guitext:1145 guitext:1146
+#: guitext:1147 guitext:1148 guitext:1149 guitext:1150 guitext:1151
+#: guitext:1152 guitext:1153 guitext:1154 guitext:1155 guitext:1156
+#: guitext:1157 guitext:1158 guitext:1159 guitext:1160 guitext:1161
+#: guitext:1162 guitext:1163 guitext:1164 guitext:1165 guitext:1166
+#: guitext:1167 guitext:1168 guitext:1169 guitext:1170 guitext:1171
+#: guitext:1172 guitext:1173 guitext:1174 guitext:1175 guitext:1176
+#: guitext:1177 guitext:1178 guitext:1179 guitext:1180 guitext:1181
+#: guitext:1182 guitext:1183 guitext:1184 guitext:1185 guitext:1186
+#: guitext:1187 guitext:1188 guitext:1189 guitext:1190 guitext:1191
+#: guitext:1192 guitext:1193 guitext:1194 guitext:1195 guitext:1196
+#: guitext:1197 guitext:1198 guitext:1199 guitext:1202 guitext:1203
+#: guitext:1204 guitext:1205 guitext:1206 guitext:1207 guitext:1208
+#: guitext:1209 guitext:1210 guitext:1211 guitext:1212 guitext:1213
+#: guitext:1214 guitext:1215 guitext:1216 guitext:1217 guitext:1218
+#: guitext:1219 guitext:1220 guitext:1221 guitext:1222 guitext:1223
+#: guitext:1224 guitext:1225 guitext:1226 guitext:1227 guitext:1228
+#: guitext:1229 guitext:1230 guitext:1231 guitext:1232 guitext:1233
+#: guitext:1234 guitext:1235 guitext:1236 guitext:1237 guitext:1238
+#: guitext:1239 guitext:1240 guitext:1241 guitext:1242 guitext:1243
+#: guitext:1244 guitext:1245 guitext:1246 guitext:1247 guitext:1248
+#: guitext:1249 guitext:1250 guitext:1251 guitext:1252 guitext:1253
+#: guitext:1254 guitext:1255 guitext:1256 guitext:1257 guitext:1258
+#: guitext:1259 guitext:1260 guitext:1261 guitext:1262 guitext:1263
+#: guitext:1264 guitext:1265 guitext:1266 guitext:1267 guitext:1268
+#: guitext:1269 guitext:1270 guitext:1271 guitext:1272 guitext:1273
+#: guitext:1274 guitext:1275 guitext:1276 guitext:1277 guitext:1278
+#: guitext:1279 guitext:1280 guitext:1281 guitext:1282 guitext:1283
+#: guitext:1284 guitext:1285 guitext:1286 guitext:1287 guitext:1288
+#: guitext:1289 guitext:1290 guitext:1291 guitext:1292 guitext:1293
+#: guitext:1294 guitext:1295 guitext:1296 guitext:1297 guitext:1298
+#: guitext:1299 guitext:1300 guitext:1301 guitext:1302 guitext:1303
+#: guitext:1304 guitext:1305 guitext:1306 guitext:1307 guitext:1308
+#: guitext:1309 guitext:1310 guitext:1311 guitext:1312 guitext:1313
+#: guitext:1314 guitext:1315 guitext:1316 guitext:1317 guitext:1318
+#: guitext:1319 guitext:1320 guitext:1321 guitext:1322 guitext:1323
+#: guitext:1324 guitext:1325 guitext:1326 guitext:1327 guitext:1328
+#: guitext:1329 guitext:1330 guitext:1331 guitext:1332 guitext:1333
+#: guitext:1334 guitext:1335 guitext:1336 guitext:1337 guitext:1338
+#: guitext:1339 guitext:1340 guitext:1341 guitext:1342 guitext:1343
+#: guitext:1344 guitext:1345 guitext:1346 guitext:1347 guitext:1348
+#: guitext:1349 guitext:1350 guitext:1351 guitext:1352 guitext:1353
+#: guitext:1354 guitext:1355 guitext:1356 guitext:1357 guitext:1358
+#: guitext:1359 guitext:1360 guitext:1361 guitext:1362 guitext:1363
+#: guitext:1364 guitext:1365 guitext:1366 guitext:1367 guitext:1368
+#: guitext:1369 guitext:1370 guitext:1371 guitext:1372 guitext:1373
+#: guitext:1374 guitext:1375 guitext:1376 guitext:1377 guitext:1378
+#: guitext:1379 guitext:1380 guitext:1381 guitext:1382 guitext:1383
+#: guitext:1384 guitext:1385 guitext:1386 guitext:1387 guitext:1388
+#: guitext:1389 guitext:1390 guitext:1391 guitext:1392 guitext:1393
+#: guitext:1394 guitext:1395 guitext:1396 guitext:1397 guitext:1398
+#: guitext:1399 guitext:1400 guitext:1401 guitext:1402 guitext:1403
+#: guitext:1404 guitext:1405 guitext:1406 guitext:1407 guitext:1408
+#: guitext:1409 guitext:1410 guitext:1411 guitext:1412 guitext:1413
+#: guitext:1414 guitext:1415 guitext:1416 guitext:1417 guitext:1418
+#: guitext:1419 guitext:1420 guitext:1421 guitext:1422 guitext:1423
+#: guitext:1424 guitext:1425 guitext:1426 guitext:1427 guitext:1428
+#: guitext:1429 guitext:1430 guitext:1431 guitext:1432 guitext:1433
+#: guitext:1434 guitext:1435 guitext:1436 guitext:1437 guitext:1438
+#: guitext:1439 guitext:1440 guitext:1441 guitext:1442 guitext:1443
+#: guitext:1444 guitext:1445 guitext:1446 guitext:1447 guitext:1448
+#: guitext:1449 guitext:1450 guitext:1451 guitext:1452 guitext:1453
+#: guitext:1454 guitext:1455 guitext:1456 guitext:1457 guitext:1458
+#: guitext:1459 guitext:1460 guitext:1461 guitext:1462 guitext:1463
+#: guitext:1464 guitext:1465 guitext:1466 guitext:1467 guitext:1468
+#: guitext:1469 guitext:1470 guitext:1471 guitext:1472 guitext:1473
+#: guitext:1474 guitext:1475 guitext:1476 guitext:1477 guitext:1478
+#: guitext:1479 guitext:1480 guitext:1481 guitext:1482 guitext:1483
+#: guitext:1484 guitext:1485 guitext:1486 guitext:1487 guitext:1488
+#: guitext:1489 guitext:1490 guitext:1491 guitext:1492 guitext:1493
+#: guitext:1494 guitext:1495 guitext:1496 guitext:1497 guitext:1498
+#: guitext:1499 guitext:1500 guitext:1501 guitext:1502 guitext:1503
+#: guitext:1504 guitext:1505 guitext:1506 guitext:1507 guitext:1508
+#: guitext:1509 guitext:1510 guitext:1511 guitext:1512 guitext:1513
+#: guitext:1514 guitext:1515 guitext:1516 guitext:1517 guitext:1518
+#: guitext:1519 guitext:1520 guitext:1521 guitext:1522 guitext:1523
+#: guitext:1524 guitext:1525 guitext:1526 guitext:1527 guitext:1528
+#: guitext:1529 guitext:1530 guitext:1531 guitext:1532 guitext:1533
+#: guitext:1534 guitext:1535 guitext:1536 guitext:1537 guitext:1538
+#: guitext:1539 guitext:1540 guitext:1541 guitext:1542 guitext:1543
+#: guitext:1544 guitext:1545 guitext:1546 guitext:1547 guitext:1548
+#: guitext:1549 guitext:1550 guitext:1551 guitext:1552 guitext:1553
+#: guitext:1554 guitext:1555 guitext:1556 guitext:1557 guitext:1558
+#: guitext:1559 guitext:1560 guitext:1561 guitext:1562 guitext:1563
+#: guitext:1564 guitext:1565 guitext:1566 guitext:1567 guitext:1568
+#: guitext:1569 guitext:1570 guitext:1571 guitext:1572 guitext:1573
+#: guitext:1574 guitext:1575 guitext:1576 guitext:1577 guitext:1578
+#: guitext:1579 guitext:1580 guitext:1581 guitext:1582 guitext:1583
+#: guitext:1584 guitext:1585 guitext:1586 guitext:1587 guitext:1588
+#: guitext:1589 guitext:1590 guitext:1591 guitext:1592 guitext:1593
+#: guitext:1594 guitext:1595 guitext:1596 guitext:1597 guitext:1598
+#: guitext:1599 guitext:1600 guitext:1601 guitext:1602 guitext:1603
+#: guitext:1604 guitext:1605 guitext:1606 guitext:1607 guitext:1608
+#: guitext:1609 guitext:1610 guitext:1611 guitext:1612 guitext:1613
+#: guitext:1614 guitext:1615 guitext:1616 guitext:1617 guitext:1618
+#: guitext:1619 guitext:1620 guitext:1621 guitext:1622 guitext:1623
+#: guitext:1624 guitext:1625 guitext:1626 guitext:1627 guitext:1628
+#: guitext:1629 guitext:1630 guitext:1631 guitext:1632 guitext:1633
+#: guitext:1634 guitext:1635 guitext:1636 guitext:1637 guitext:1638
+#: guitext:1639 guitext:1640 guitext:1641 guitext:1642 guitext:1643
+#: guitext:1644 guitext:1645 guitext:1646 guitext:1647 guitext:1648
+#: guitext:1649 guitext:1650 guitext:1651 guitext:1652 guitext:1653
+#: guitext:1654 guitext:1655 guitext:1656 guitext:1657 guitext:1658
+#: guitext:1659 guitext:1660 guitext:1661 guitext:1662 guitext:1663
+#: guitext:1664 guitext:1665 guitext:1666 guitext:1667 guitext:1668
+#: guitext:1669 guitext:1670 guitext:1671 guitext:1672 guitext:1673
+#: guitext:1674 guitext:1675 guitext:1676 guitext:1677 guitext:1678
+#: guitext:1679 guitext:1680 guitext:1681 guitext:1682 guitext:1683
+#: guitext:1684 guitext:1685 guitext:1686 guitext:1687 guitext:1688
+#: guitext:1689 guitext:1690 guitext:1691 guitext:1692 guitext:1693
+#: guitext:1694 guitext:1695 guitext:1696 guitext:1697 guitext:1698
+#: guitext:1699 guitext:1700 guitext:1701 guitext:1702 guitext:1703
+#: guitext:1704 guitext:1705 guitext:1706 guitext:1707 guitext:1708
+#: guitext:1709 guitext:1710 guitext:1711 guitext:1712 guitext:1713
+#: guitext:1714 guitext:1715 guitext:1716 guitext:1717 guitext:1718
+#: guitext:1719 guitext:1720 guitext:1721 guitext:1722 guitext:1723
+#: guitext:1724 guitext:1725 guitext:1726 guitext:1727 guitext:1728
+#: guitext:1729 guitext:1730 guitext:1731 guitext:1732 guitext:1733
+#: guitext:1734 guitext:1735 guitext:1736 guitext:1737 guitext:1738
+#: guitext:1739 guitext:1740 guitext:1741 guitext:1742 guitext:1743
+#: guitext:1744 guitext:1745 guitext:1746 guitext:1747 guitext:1748
+#: guitext:1749 guitext:1750 guitext:1751 guitext:1752 guitext:1753
+#: guitext:1754 guitext:1755 guitext:1756 guitext:1757 guitext:1758
+#: guitext:1759 guitext:1760 guitext:1761 guitext:1762 guitext:1763
+#: guitext:1764 guitext:1765 guitext:1766 guitext:1767 guitext:1768
+#: guitext:1769 guitext:1770 guitext:1771 guitext:1772 guitext:1773
+#: guitext:1774 guitext:1775 guitext:1776 guitext:1777 guitext:1778
+#: guitext:1779 guitext:1780 guitext:1781 guitext:1782 guitext:1783
+#: guitext:1784 guitext:1785 guitext:1786 guitext:1787 guitext:1788
+#: guitext:1789 guitext:1790 guitext:1791 guitext:1792 guitext:1793
+#: guitext:1794 guitext:1795 guitext:1796 guitext:1797 guitext:1798
+#: guitext:1799 guitext:1800 guitext:1801 guitext:1802 guitext:1803
+#: guitext:1804 guitext:1805 guitext:1806 guitext:1807 guitext:1808
+#: guitext:1809 guitext:1810 guitext:1811 guitext:1812 guitext:1813
+#: guitext:1814 guitext:1815 guitext:1816 guitext:1817 guitext:1818
+#: guitext:1819 guitext:1820 guitext:1821 guitext:1822 guitext:1823
+#: guitext:1824 guitext:1825 guitext:1826 guitext:1827 guitext:1828
+#: guitext:1829 guitext:1830 guitext:1831 guitext:1832 guitext:1833
+#: guitext:1834 guitext:1835 guitext:1836 guitext:1837 guitext:1838
+#: guitext:1839 guitext:1840 guitext:1841 guitext:1842 guitext:1843
+#: guitext:1844 guitext:1845 guitext:1846 guitext:1847 guitext:1848
+#: guitext:1849 guitext:1850 guitext:1851 guitext:1852 guitext:1853
+#: guitext:1854 guitext:1855 guitext:1856 guitext:1857 guitext:1858
+#: guitext:1859 guitext:1860 guitext:1861 guitext:1862 guitext:1863
+#: guitext:1864 guitext:1865 guitext:1866 guitext:1867 guitext:1868
+#: guitext:1869 guitext:1870 guitext:1871 guitext:1872 guitext:1873
+#: guitext:1874 guitext:1875 guitext:1876 guitext:1877 guitext:1878
+#: guitext:1879 guitext:1880 guitext:1881 guitext:1882 guitext:1883
+#: guitext:1884 guitext:1885 guitext:1886 guitext:1887 guitext:1888
+#: guitext:1889 guitext:1890 guitext:1891 guitext:1892 guitext:1893
+#: guitext:1894 guitext:1895 guitext:1896 guitext:1897 guitext:1898
+#: guitext:1899 guitext:1900 guitext:1901 guitext:1902 guitext:1903
+#: guitext:1904 guitext:1905 guitext:1906 guitext:1907 guitext:1908
+#: guitext:1909 guitext:1910 guitext:1911 guitext:1912 guitext:1913
+#: guitext:1914 guitext:1915 guitext:1916 guitext:1917 guitext:1918
+#: guitext:1919 guitext:1920 guitext:1921 guitext:1922 guitext:1923
+#: guitext:1924 guitext:1925 guitext:1926 guitext:1927 guitext:1928
+#: guitext:1929 guitext:1930 guitext:1931 guitext:1932 guitext:1933
+#: guitext:1934 guitext:1935 guitext:1936 guitext:1937 guitext:1938
+#: guitext:1939 guitext:1940 guitext:1941 guitext:1942 guitext:1943
+#: guitext:1944 guitext:1945 guitext:1946 guitext:1947 guitext:1948
+#: guitext:1949 guitext:1950 guitext:1951 guitext:1952 guitext:1953
+#: guitext:1954 guitext:1955 guitext:1956 guitext:1957 guitext:1958
+#: guitext:1959 guitext:1960 guitext:1961 guitext:1962
+msgctxt "Unused"
+msgid "N"
+msgstr "N"

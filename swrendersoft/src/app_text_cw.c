@@ -45,7 +45,6 @@
 TbBool LbIApplyControlCharToDrawSettings(const char **c);
 TbBool LbIApplyControlCharToAlignSettings(const char **c);
 TbBool LbIAlignMethodSet(ushort fdflags);
-TbBool is_wide_charcode(ulong chr);
 
 /** @internal
  * Puts colour wave text sprites on screen.
@@ -61,7 +60,7 @@ void put_down_colwavetext_sprites(const char *sbuf, const char *ebuf,
 {
   const char *c;
   const struct TbSprite *p_spr;
-  ubyte chr;
+  ushort chr;
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
@@ -76,7 +75,8 @@ void put_down_colwavetext_sprites(const char *sbuf, const char *ebuf,
     colour = lbDisplay.DrawColour;
     colour = pixmap.fade_table[fade_lv * PALETTE_8b_COLORS + colour];
     shadcol = SHADOW_COLOUR;
-    chr = (ubyte)(*c);
+    chr = LbFontNextChar(&c, ebuf);
+    c--;
     if (chr > 32)
     {
       p_spr = LbFontCharSprite(lbFontPtr, chr);
@@ -141,7 +141,7 @@ void put_down_colwavetext_sprites_resized(const char *sbuf, const char *ebuf,
 {
   const char *c;
   const struct TbSprite *p_spr;
-  ubyte chr;
+  ushort chr;
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
@@ -156,7 +156,8 @@ void put_down_colwavetext_sprites_resized(const char *sbuf, const char *ebuf,
     colour = lbDisplay.DrawColour;
     colour = pixmap.fade_table[fade_lv * PALETTE_8b_COLORS + colour];
     shadcol = SHADOW_COLOUR;
-    chr = (ubyte)(*c);
+    chr = LbFontNextChar(&c, ebuf);
+    c--;
     if (chr > 32)
     {
       p_spr = LbFontCharSprite(lbFontPtr,chr);
@@ -357,19 +358,14 @@ TbBool AppTextDrawColourWaveResized(int posx, int posy, int units_per_px, const 
     sbuf = text;
     for (ebuf=text; *ebuf != '\0'; ebuf++)
     {
-        prev_ebuf=ebuf-1;
-        chr = (ubyte)*ebuf;
-        if (is_wide_charcode(chr))
-        {
-            ebuf++;
-            if (*ebuf == '\0') break;
-            chr = (chr<<8) + (ubyte)*ebuf;
-        }
+        prev_ebuf = ebuf;
+        chr = LbFontNextChar(&ebuf, NULL);
+        ebuf--;
 
         if (chr > 32)
         {
             w = LbTextCharWidth(chr) * units_per_px / 16;
-            if ((posx+w-justifyx <= (int)lbTextJustifyWindow.width) || (count > 0) ||
+            if (posx == startx || (posx+w-justifyx <= (int)lbTextJustifyWindow.width) || (count > 0) ||
               !LbIAlignMethodSet(lbDisplay.DrawFlags))
             {
                 posx += w;
@@ -382,8 +378,8 @@ TbBool AppTextDrawColourWaveResized(int posx, int posy, int units_per_px, const 
             x = LbGetJustifiedCharPosX(startx, posx, w, 1, lbDisplay.DrawFlags);
             y = LbGetJustifiedCharPosY(starty, h, h, lbDisplay.DrawFlags);
             len = LbGetJustifiedCharWidth(posx, w, count, units_per_px, lbDisplay.DrawFlags);
-            ebuf = prev_ebuf;
-            put_down_cw_sprites(sbuf, ebuf, x, y, len, units_per_px);
+            ebuf = prev_ebuf - 1;
+            put_down_cw_sprites(sbuf, ebuf + 1, x, y, len, units_per_px);
             // We already know that alignment is set - don't re-check
             {
                 posx = startx;

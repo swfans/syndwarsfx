@@ -361,6 +361,8 @@ def find_occurence_in_polist(polist, occur):
 
 
 def read_enctable(po, fname):
+    if fname == "euc_kr":
+        return fname, fname
     chartable_decode = [''] * 256
     chartable_encode = {}
     # Fill initial data
@@ -391,6 +393,8 @@ def read_enctable(po, fname):
 
 
 def enctable_bytes_to_string(ctd, b):
+    if ctd == "euc_kr":
+        return b.decode(ctd)
     s = ""
     for c in b:
         s = s + ctd[c]
@@ -398,6 +402,9 @@ def enctable_bytes_to_string(ctd, b):
 
 
 def enctable_string_to_bytes(cte, s):
+    if cte == "euc_kr":
+        import hangul
+        return hangul.encode(s)
     b = b""
     for i,c in enumerate(s):
         assert c in cte, f"Encode table lacks '{c}'at {i} from '{s}'"

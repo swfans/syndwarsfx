@@ -28,6 +28,21 @@ extern "C" {
 
 struct TbSprite;
 
+extern TbBool lbKoreanFont;
+TbBool is_wide_charcode(ulong chr);
+
+/** Return the next code and advance by its byte length. Never cross end. */
+static inline ushort LbFontNextChar(const char **cursor, const char *end)
+{
+    ushort code = (ubyte)*(*cursor)++;
+    if (is_wide_charcode(code)) {
+        if ((!end || *cursor < end) && (ubyte)**cursor >= 0xa1 && (ubyte)**cursor <= 0xfe)
+            return (code << 8) | (ubyte)*(*cursor)++;
+        return '?';
+    }
+    return code;
+}
+
 /** Computes standard height of a line of text, in currently set font.
  */
 long LbTextLineHeight(void);

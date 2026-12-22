@@ -26,6 +26,50 @@
 
 #define DOUBLE_UNDERLINE_BOUND 16
 
+TbBool lbKoreanFont = false;
+
+TbBool is_wide_charcode(ulong chr)
+{
+    return lbKoreanFont && chr >= 0xb0 && chr <= 0xc8;
+}
+
+/* Sprites may be queued for drawing, so each glyph needs stable storage.
+ * Each row takes at most nine run headers, nine pixels and a terminator. */
+static const struct TbSprite *hangul_sprite(unsigned index)
+{
+    static const ushort rows[2350][9] = {
+#include "galmuri.inc"
+    };
+    static struct TbSprite sprites[2350];
+    static ubyte pixels[2350][9 * 19];
+    struct TbSprite *spr = &sprites[index];
+    ubyte *out = pixels[index];
+    int y;
+
+    if (spr->Data != NULL)
+        return spr;
+    spr->Data = out;
+    spr->SWidth = 10;
+    spr->SHeight = 9;
+    for (y = 0; y < 9; y++) {
+        unsigned mask = 256;
+        while (mask) {
+            int filled = !!(rows[index][y] & mask);
+            ubyte *run = out++;
+            int count = 0;
+            do {
+                if (filled)
+                    *out++ = 255;
+                count++;
+                mask >>= 1;
+            } while (mask && !!(rows[index][y] & mask) == filled);
+            *run = filled ? count : -count;
+        }
+        *out++ = 0;
+    }
+    return spr;
+}
+
 long LbGetJustifiedCharPosX(long startx, long all_chars_width,
   long spr_width, long mul_width, ushort fdflags)
 {
@@ -124,12 +168,12 @@ long LbTextHeight(const char *text)
 
 long LbTextCharWidth(const ulong chr)
 {
-    return LbSprFontCharWidth(lbFontPtr,(ubyte)chr);
+    return LbSprFontCharWidth(lbFontPtr,chr);
 }
 
 long LbTextCharHeight(const ulong chr)
 {
-    return LbSprFontCharHeight(lbFontPtr,(ubyte)chr);
+    return LbSprFontCharHeight(lbFontPtr,chr);
 }
 
 long LbSprFontCharWidth(const struct TbSprite *font, const ulong chr)
@@ -156,6 +200,8 @@ const struct TbSprite *LbFontCharSprite(const struct TbSprite *font,
 {
     if (font == NULL)
         return NULL;
+    if (is_wide_charcode(chr >> 8) && (chr & 255) >= 0xa1 && (chr & 255) <= 0xfe)
+        return hangul_sprite(((chr >> 8) - 0xb0) * 94 + (chr & 255) - 0xa1);
     if ((chr >= 31) && (chr < 256))
         return &font[(chr-31)];
     return NULL;

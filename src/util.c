@@ -32,6 +32,7 @@
 #include "util.h"
 
 #include "bffile.h"
+#include "bffont.h"
 #include "bfutility.h"
 
 /******************************************************************************/
@@ -67,6 +68,8 @@ ubyte fontCharToUpper[] = {
 
 ubyte fontchrtoupper(ubyte ch)
 {
+    if (lbKoreanFont && ch >= 128)
+        return ch;
     return fontCharToUpper[ch];
 }
 

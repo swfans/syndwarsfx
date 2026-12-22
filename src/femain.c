@@ -19,6 +19,7 @@
 #include "femain.h"
 
 #include "bfgentab.h"
+#include "bffont.h"
 #include "bftext.h"
 #include "bfkeybd.h"
 #include "bfsprite.h"
@@ -1097,7 +1098,9 @@ TbResult load_all_sprites_purple_mode(void)
 
     pinfo = &game_dirs[DirPlace_LangData];
 
-    ret = load_sprites_fe_icons(&p_buf, pinfo->directory, 0, max_detail + 1);
+    // The graphics pack has no Korean menu sprites.
+    ret = load_sprites_fe_icons(&p_buf, lbKoreanFont ? "language/eng" : pinfo->directory,
+      0, max_detail + 1);
     if (tret == Lb_OK)
         tret = ret;
 

@@ -77,6 +77,8 @@ libbullfrog_a_SOURCES = \
   src/general/gflicrec.c \
   src/general/gfnuniq.c \
   src/general/gfont.c \
+  src/general/galmuri.inc \
+  Galmuri-OFL.md \
   src/general/ggenf.c \
   src/general/ggengh.c \
   src/general/giff.c \
@@ -132,6 +134,7 @@ libbullfrog_a_SOURCES += \
   src/x86-win-sdl2/slog.c \
   src/x86-win-sdl2/smemory.c \
   src/x86-win-sdl2/smouse.cpp \
+  src/x86-win-sdl2/viewport.h \
   src/x86-win-sdl2/spalette.c \
   src/x86-win-sdl2/sscreen.c \
   src/x86-win-sdl2/sscrsurf.c \
@@ -168,6 +171,7 @@ libbullfrogheaders_HEADERS = \
   $(libbullfrog_a_headers_bld:%=$(builddir)/%)
 
 check_PROGRAMS = \
+  bflib_test_hangul \
   bflib_test_math \
   bflib_test_memory \
   bflib_test_pogpol \
@@ -175,6 +179,19 @@ check_PROGRAMS = \
   bflib_test_potrig \
   bflib_test_sprdrw \
   bflib_test_tringl
+
+if USE_SDL2
+check_PROGRAMS += bflib_test_viewport
+bflib_test_viewport_SOURCES = tests/bflib_test_viewport.c
+bflib_test_viewport_CPPFLAGS = -I$(top_srcdir)/include -I$(builddir)/include
+nodist_EXTRA_bflib_test_viewport_SOURCES = dummy.cxx
+bflib_test_viewport_LDADD = -L$(builddir) -lbullfrog
+endif
+
+bflib_test_hangul_SOURCES = tests/bflib_test_hangul.c
+bflib_test_hangul_CPPFLAGS = -I$(top_srcdir)/include -I$(builddir)/include
+nodist_EXTRA_bflib_test_hangul_SOURCES = dummy.cxx
+bflib_test_hangul_LDADD = -L$(builddir) -lbullfrog
 
 bflib_test_math_SOURCES = \
   tests/bflib_test_math.c

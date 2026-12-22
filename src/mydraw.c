@@ -17,6 +17,7 @@
  */
 /******************************************************************************/
 #include "mydraw.h"
+#include <string.h>
 
 #include "bffont.h"
 #include "bfsprite.h"
@@ -57,18 +58,15 @@ void my_str_to_upper(char *t)
 
 int font_word_length(const char *text)
 {
-    const ubyte *p;
+    const char *p;
     int len;
 
     len = 0;
-    for (p = (const ubyte *)text; *p != '\0'; p++)
+    for (p = text; *p != '\0'; )
     {
-        const struct TbSprite *spr;
-
         if (*p == 32)
             break;
-        spr = LbFontCharSprite(small_font, *p);
-        len += spr->SWidth;
+        len += LbSprFontCharWidth(small_font, LbFontNextChar(&p, NULL));
     }
     return len;
 }
@@ -160,9 +158,10 @@ ubyte my_char_padding_bottom(uchar c)
 
 ubyte my_char_height(uchar c)
 {
-    return LbSprFontCharHeight(lbFontPtr, c)
+    int h = LbSprFontCharHeight(lbFontPtr, c)
       - my_char_padding_top(c)
       - my_char_padding_bottom(c);
+    return lbKoreanFont && h < 9 ? 9 : h;
 }
 
 ubyte my_char_width(uchar c)
@@ -178,7 +177,7 @@ u32 my_string_width(const char *text)
 {
     const char *p_chr;
     u32 str_w;
-    ubyte c;
+    ushort c;
 
     if (my_font_prefer_upper_case(lbFontPtr))
         my_font_flags |= MyFF_UPPERCASE;
@@ -186,10 +185,12 @@ u32 my_string_width(const char *text)
         my_font_flags &= ~MyFF_UPPERCASE;
 
     str_w = 0;
-    for (p_chr = text; *p_chr != '\0'; p_chr++)
+    for (p_chr = text; *p_chr != '\0'; )
     {
-        c = *p_chr;
-        if (c > 31)
+        c = LbFontNextChar(&p_chr, NULL);
+        if (c > 255)
+            str_w += LbTextCharWidth(c);
+        else if (c > 31)
         {
             str_w += my_char_width(c);
         }
@@ -202,7 +203,7 @@ ushort my_count_lines(const char *text)
     int pos, line_beg_pos, last_brkpoint_pos;
     int txline_len, last_brkpoint_lnlen;
     ushort nlines;
-    ubyte chr;
+    ushort chr;
 
     pos = 0;
     nlines = 0;
@@ -215,10 +216,17 @@ ushort my_count_lines(const char *text)
     line_beg_pos = 0;
     while ( 1 )
     {
-        chr = text[pos++];
+        const char *next = text + pos;
+        int begin = pos;
+        chr = LbFontNextChar(&next, NULL);
+        pos = next - text;
         if (chr == '\0')
             return nlines + 1;
-        if (lbFontPtr != small_med_font || language_3str[0] != 'e')
+        if (chr > 255) {
+            last_brkpoint_pos = begin;
+            last_brkpoint_lnlen = txline_len;
+        }
+        else if (lbFontPtr != small_med_font || language_3str[0] != 'e')
         {
             chr = fontchrtoupper(chr);
         }
@@ -246,7 +254,15 @@ ushort my_count_lines(const char *text)
 
       if (txline_len > (text_window_x2 - text_window_x1))
       {
-        if (last_brkpoint_pos == line_beg_pos)
+        if (lbKoreanFont && last_brkpoint_pos == line_beg_pos)
+        {
+            if (begin == line_beg_pos)
+                continue;
+            line_beg_pos = last_brkpoint_pos = begin;
+            txline_len = LbTextCharWidth(chr);
+            nlines++;
+        }
+        else if (last_brkpoint_pos == line_beg_pos)
         {
             // No to finish a word place, but also no position for proper
             // word break. Back any control chars, and just break where we are.
@@ -325,16 +341,14 @@ static ubyte my_draw_apply_control_char(const char *ctext)
     return 0;
 }
 
-static short my_draw_one_char(short x, short y, char c)
+static short my_draw_one_char(short x, short y, ushort uc)
 {
-    ubyte uc;
     short dy;
 
-    uc = (ubyte)c;
-    if ((my_font_flags & MyFF_UPPERCASE) != 0) {
-        uc = fontchrtoupper(c);
+    if (uc <= 255 && (my_font_flags & MyFF_UPPERCASE) != 0) {
+        uc = fontchrtoupper(uc);
     }
-    dy = my_font_to_yshift(lbFontPtr, uc);
+    dy = uc > 255 ? 0 : my_font_to_yshift(lbFontPtr, uc);
 
     if ((lbDisplay.DrawFlags & Lb_TEXT_ONE_COLOR) != 0) {
         LbSpriteDrawOneColour(x, y - dy,
@@ -377,7 +391,9 @@ static short my_draw_chunk(short x, short y, short tot_width,
         }
         else
         {
-            cx += my_draw_one_char(cx, y, c);
+            const char *next = text + k;
+            cx += my_draw_one_char(cx, y, LbFontNextChar(&next, text + k_end));
+            k = next - text - 1;
         }
     }
 
@@ -411,7 +427,7 @@ static void my_skip_chunk(short x, short y, short tot_width,
 ushort my_draw_text(short x, short y, const char *text, ushort startline)
 {
     int beg_x, scr_x;
-    ubyte uch;
+    ushort uch;
     int ck_end;
     int ck_width, cur_ck_width;
     ushort fin_ck_width;
@@ -440,10 +456,17 @@ ushort my_draw_text(short x, short y, const char *text, ushort startline)
 
     while ( 1 )
     {
-        uch = text[ck_end++];
+        const char *next = text + ck_end;
+        int begin = ck_end;
+        uch = LbFontNextChar(&next, NULL);
+        ck_end = next - text;
         if (uch == '\0')
             break;
-        if ((my_font_flags & MyFF_UPPERCASE) != 0) {
+        if (uch > 255) {
+            pv_ck_end = begin;
+            ck_width = cur_ck_width;
+        }
+        else if ((my_font_flags & MyFF_UPPERCASE) != 0) {
             uch = fontchrtoupper(uch);
         }
 
@@ -491,6 +514,12 @@ ushort my_draw_text(short x, short y, const char *text, ushort startline)
 
         if ((ushort)cur_ck_width > wndw_width)
         {
+          if (lbKoreanFont && pv_ck_end == ck_beg) {
+              if (begin == ck_beg)
+                  continue;
+              pv_ck_end = begin;
+              ck_width = cur_ck_width - LbTextCharWidth(uch);
+          }
           if (pv_ck_end == ck_beg)
           {
             uch = text[ck_end];
