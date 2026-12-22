@@ -45,7 +45,6 @@
 
 TbBool LbIApplyControlCharToDrawSettings(const char **c);
 TbBool LbIAlignMethodSet(ushort fdflags);
-TbBool is_wide_charcode(ulong chr);
 
 /** @internal
  * Puts brightness adjusted text sprites on screen.
@@ -60,7 +59,7 @@ void put_down_brigadjtext_sprites(const char *sbuf, const char *ebuf,
 {
   const char *c;
   const struct TbSprite *p_spr;
-  ubyte chr;
+  u32 chr;
   long w,h;
 
   if (brig > PALETTE_FADE_LEVELS-1)
@@ -136,7 +135,7 @@ void put_down_brigadjtext_sprites_resized(const char *sbuf, const char *ebuf,
 {
   const char *c;
   const struct TbSprite *p_spr;
-  ubyte chr;
+  u32 chr;
   long w,h;
 
   if (brig > PALETTE_FADE_LEVELS-1)

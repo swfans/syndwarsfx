@@ -45,7 +45,6 @@
 TbBool LbIApplyControlCharToDrawSettings(const char **c);
 TbBool LbIApplyControlCharToAlignSettings(const char **c);
 TbBool LbIAlignMethodSet(ushort fdflags);
-TbBool is_wide_charcode(ulong chr);
 
 void AppSpriteDrawDoubleOneColour(const struct TbSprite *p_spr, int x, int y, ubyte col);
 
@@ -63,7 +62,7 @@ void put_down_shdcflshtext_sprites(const char *sbuf, const char *ebuf,
 {
   const char *c;
   const struct TbSprite *spr;
-  ubyte chr;
+  u32 chr;
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
@@ -145,7 +144,7 @@ void put_down_shdcflshtext_sprites_resized(const char *sbuf, const char *ebuf,
 {
   const char *c;
   const struct TbSprite *spr;
-  ubyte chr;
+  u32 chr;
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
@@ -237,7 +236,7 @@ TbBool AppTextDrawShadClFlashResized(int posx, int posy, int units_per_px, ushor
     const char *sbuf;
     const char *ebuf;
     const char *prev_ebuf;
-    s32 chr;
+    u32 chr;
     s32 x, y, len;
     s32 w, h;
 
@@ -257,13 +256,8 @@ TbBool AppTextDrawShadClFlashResized(int posx, int posy, int units_per_px, ushor
     for (ebuf=text; *ebuf != '\0'; ebuf++)
     {
         prev_ebuf=ebuf-1;
-        chr = (ubyte)*ebuf;
-        if (is_wide_charcode(chr))
-        {
-            ebuf++;
-            if (*ebuf == '\0') break;
-            chr = (chr<<8) + (ubyte)*ebuf;
-        }
+        chr = LbFontNextChar(&ebuf, NULL);
+        ebuf--;
 
         if (chr > 32)
         {

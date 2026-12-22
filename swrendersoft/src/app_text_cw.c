@@ -45,7 +45,6 @@
 TbBool LbIApplyControlCharToDrawSettings(const char **c);
 TbBool LbIApplyControlCharToAlignSettings(const char **c);
 TbBool LbIAlignMethodSet(ushort fdflags);
-TbBool is_wide_charcode(ulong chr);
 
 /** @internal
  * Puts colour wave text sprites on screen.
@@ -61,7 +60,7 @@ void put_down_colwavetext_sprites(const char *sbuf, const char *ebuf,
 {
   const char *c;
   const struct TbSprite *p_spr;
-  ubyte chr;
+  u32 chr;
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
@@ -141,7 +140,7 @@ void put_down_colwavetext_sprites_resized(const char *sbuf, const char *ebuf,
 {
   const char *c;
   const struct TbSprite *p_spr;
-  ubyte chr;
+  u32 chr;
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
@@ -338,7 +337,7 @@ TbBool AppTextDrawColourWaveResized(int posx, int posy, int units_per_px, const 
     const char *sbuf;
     const char *ebuf;
     const char *prev_ebuf;
-    s32 chr;
+    u32 chr;
     s32 x, y, len;
     s32 w, h;
 
@@ -358,13 +357,8 @@ TbBool AppTextDrawColourWaveResized(int posx, int posy, int units_per_px, const 
     for (ebuf=text; *ebuf != '\0'; ebuf++)
     {
         prev_ebuf=ebuf-1;
-        chr = (ubyte)*ebuf;
-        if (is_wide_charcode(chr))
-        {
-            ebuf++;
-            if (*ebuf == '\0') break;
-            chr = (chr<<8) + (ubyte)*ebuf;
-        }
+        chr = LbFontNextChar(&ebuf, NULL);
+        ebuf--;
 
         if (chr > 32)
         {
