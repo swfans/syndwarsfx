@@ -66,6 +66,7 @@
 #include "purpldrwlst.h"
 #include "research.h"
 #include "sound.h"
+#include "util.h"
 #include "wrcities.h"
 #include "swlog.h"
 /******************************************************************************/
@@ -271,6 +272,8 @@ ubyte main_do_map_editor(ubyte click)
 
 ubyte main_do_login_1(ubyte click)
 {
+    // Login name is inputed in upper case, later converted to capitals
+    strtoupper(login_name);
     screentype = SCRT_LOGIN;
     edit_flag = 1;
     reload_background_flag = 1;

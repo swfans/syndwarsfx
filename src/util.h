@@ -50,7 +50,23 @@ ubyte fontchrtoupper(ubyte ch);
  */
 void fontstrtoupper(char *s);
 
-void strtolower (char *string);
+/** Converts standard ASCII string to upper case.
+ *
+ * Character codes beyond standard ASCII are not affected.
+ */
+void strtoupper(char *s);
+
+/** Converts standard ASCII string to lower case.
+ *
+ * Character codes beyond standard ASCII are not affected.
+ */
+void strtolower (char *s);
+
+/** Converts standard ASCII string to capital case.
+ *
+ * Makes each word start with upper case letter.
+ * Character codes beyond standard ASCII are not affected.
+ */
 void strtocapwords(char *s);
 
 const char *extract_path_segment (const char *path,

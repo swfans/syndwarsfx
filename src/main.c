@@ -364,6 +364,8 @@ static TbBool process_options(int *argc, char ***argv)
         case 'u':
             sprintf(user_name, "%s", optarg);
             strcpy(login_name, user_name);
+            strtoupper(user_name);
+            strtocapwords(login_name);
             LOGDBG("user name '%s'", user_name);
             break;
 
