@@ -511,7 +511,7 @@ void panel_objective_info_mp_update(void)
         if (net_player_names[plyr][0] == '\0') {
             continue;
         }
-        *text = '\14';
+        *text = '\x0E';
         text++;
         *text = net_player_colours[plyr];
         text++;
@@ -540,7 +540,7 @@ void panel_objective_info_mp_update(void)
             }
         }
 
-        *text = '\14';
+        *text = '\x0E';
         text++;
         *text = SCANNER_colour[0];
         text++;

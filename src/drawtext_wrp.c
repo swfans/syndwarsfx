@@ -102,7 +102,7 @@ void draw_message_box(const char *text)
     short ln_height;
 
     ln_height = simple_text_char_height('A');
-    ln_count = count_chars_in_text(text, '\10') + 1;
+    ln_count = count_chars_in_text(text, '\x0A') + 1;
     w = simple_text_width(text) + 2 * ln_height;
     if (w > lbDisplay.GraphicsWindowWidth - 2)
         w = lbDisplay.GraphicsWindowWidth - 2;

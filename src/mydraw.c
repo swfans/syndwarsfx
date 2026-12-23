@@ -59,7 +59,7 @@ void my_str_to_upper(char *t)
         } else if ((ubyte)*t < 32) {
             // control char - leave unaffected
             // some control chars have params
-           if (*t == '\14')
+           if (*t == '\x0E')
                num_cp++;
         } else {
            *t = fontchrtoupper(*t);
