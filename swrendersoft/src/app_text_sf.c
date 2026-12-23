@@ -263,7 +263,7 @@ TbBool AppTextDrawShadClFlashResized(int posx, int posy, int units_per_px, ushor
         if (chr > 32)
         {
             w = LbTextCharWidth(chr) * units_per_px / 16;
-            if ((posx+w-justifyx <= (int)lbTextJustifyWindow.width) || (count > 0) ||
+            if ((posx+w-justifyx <= (s32)lbTextJustifyWindow.width) || (count > 0) ||
               !LbIAlignMethodSet(lbDisplay.DrawFlags))
             {
                 posx += w;
@@ -291,7 +291,7 @@ TbBool AppTextDrawShadClFlashResized(int posx, int posy, int units_per_px, ushor
         {
             w = LbTextCharWidth(' ') * units_per_px / 16;
             len = LbSprFontWordWidth(lbFontPtr,ebuf+1) * units_per_px / 16;
-            if (posx+w+len-justifyx <= (int)lbTextJustifyWindow.width)
+            if (posx+w+len-justifyx <= (s32)lbTextJustifyWindow.width)
             {
                 count++;
                 posx += w;
@@ -332,7 +332,7 @@ TbBool AppTextDrawShadClFlashResized(int posx, int posy, int units_per_px, ushor
             w = LbTextCharWidth(' ') * units_per_px / 16;
             posx += lbSpacesPerTab*w;
             len = LbSprFontWordWidth(lbFontPtr,ebuf+1) * units_per_px / 16;
-            if (posx+len-justifyx <= (int)lbTextJustifyWindow.width)
+            if (posx+len-justifyx <= (s32)lbTextJustifyWindow.width)
             {
               count += lbSpacesPerTab;
               continue;
@@ -354,7 +354,7 @@ TbBool AppTextDrawShadClFlashResized(int posx, int posy, int units_per_px, ushor
 
         if ((chr == 6) || (chr == 7) || (chr == 8) || (chr == 9))
         {
-            if (posx-justifyx > (int)lbTextJustifyWindow.width)
+            if (posx-justifyx > (s32)lbTextJustifyWindow.width)
             {
               x = startx;
               y = starty;

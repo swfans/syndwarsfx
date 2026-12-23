@@ -25,12 +25,13 @@
 #include "app_text_ba.h"
 
 #include "bfconfig.h"
+#include "bffont.h"
 #include "bfgentab.h"
+#include "bfmemory.h"
 #include "bfsprite.h"
 #include "bfscreen.h"
-#include "bffont.h"
+#include "bfstrut.h"
 #include "bfmath.h"
-#include "bfmemory.h"
 #include "bfanywnd.h"
 
 #include "engincolour.h"
