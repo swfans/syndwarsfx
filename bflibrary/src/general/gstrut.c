@@ -7,8 +7,8 @@
  * @par Purpose:
  *     Utilities for string handling.
  * @par Comment:
- *     Wraps standard c string routines with additional checks. Implements
- *     a few new ones as well.
+ *     Wraps standard c string routines with additional checks and multibyte
+ *     support. Implements a few new ones as well.
  * @author   Tomasz Lis
  * @date     10 Feb 2008 - 26 Apr 2022
  * @par  Copying and copyrights:
@@ -25,7 +25,7 @@
 char lbEmptyString[] = "";
 /******************************************************************************/
 
-void * LbStringConcat(char *dst, const char *src, const ulong dst_buflen)
+void *LbStringConcat(char *dst, const char *src, const ulong dst_buflen)
 {
     int max_num = dst_buflen - strlen(dst);
     if (max_num <= 0) return dst;
@@ -34,58 +34,85 @@ void * LbStringConcat(char *dst, const char *src, const ulong dst_buflen)
     return dst;
 }
 
-void * LbStringCopy(char *dst, const char *src, const ulong dst_buflen)
+void *LbStringCopy(char *dst, const char *src, const ulong dst_buflen)
 {
     if (dst_buflen < 1)
         return dst;
+    // Multi-byte encoding rules ensur there are no zeroed bytes
+    // inside the string, making it possible to reuse stdlib
     strncpy(dst, src, dst_buflen);
     dst[dst_buflen-1] = '\0';
     return dst;
 }
 
-void * LbStringToLowerCopy(char *dst, const char *src, const ulong dst_buflen)
+void *LbStringToLowerCopy(char *dst, const char *src, const ulong dst_buflen)
 {
-    ulong i;
-    char chr;
-    if (dst_buflen < 1)
-        return dst;
-    for (i=0; i < dst_buflen; i++)
-    {
-        chr = tolower(src[i]);
-        dst[i] = chr;
-        if (chr == '\0')
-            break;
-    }
+    const char *ssrc;
+    char *sdst;
+    u32 chr;
+
+    ssrc = src;
+    sdst = dst;
+    do {
+        chr = LbStringNextChar(&ssrc, NULL);
+        if (chr <= 255)
+            chr = tolower(chr);
+        LbStringStoreChar(&sdst, dst + dst_buflen, chr);
+    } while (chr != '\0');
+
     dst[dst_buflen-1] = '\0';
     return dst;
 }
 
-void * LbStringToLower(char *str)
+void *LbStringToLower(char *str)
 {
-    ulong i;
-    char chr;
-    for (i=0; true; i++)
-    {
-        chr = tolower(str[i]);
-        str[i] = chr;
-        if (chr == '\0')
-            break;
-    }
+    const char *ssrc;
+    char *sdst;
+    u32 chr;
+
+    ssrc = str;
+    sdst = str;
+    do {
+        chr = LbStringNextChar(&ssrc, NULL);
+        if (chr <= 255)
+            chr = tolower(chr);
+        LbStringStoreChar(&sdst, NULL, chr);
+    } while (chr != '\0');
+
     return str;
 }
 
-void * LbStringToUpper(char *str)
+void *LbStringToUpper(char *str)
 {
-    ulong i;
-    char chr;
-    for (i=0; true; i++)
-    {
-        chr = toupper(str[i]);
-        str[i] = chr;
-        if (chr == '\0')
-            break;
-    }
+    const char *ssrc;
+    char *sdst;
+    u32 chr;
+
+    ssrc = str;
+    sdst = str;
+    do {
+        chr = LbStringNextChar(&ssrc, NULL);
+        if (chr <= 255)
+            chr = toupper(chr);
+        LbStringStoreChar(&sdst, NULL, chr);
+    } while (chr != '\0');
+
     return str;
+}
+
+ulong LbStringCharCount(const char *str)
+{
+    const char *ssrc;
+    u32 chr;
+
+    if (str == NULL) return 0;
+
+    ssrc = str;
+    do {
+        chr = LbStringNextChar(&ssrc, NULL);
+    } while (chr != '\0');
+
+    return (ulong)(ssrc - str - 1);
 }
 
 ulong LbStringLength(const char *str)

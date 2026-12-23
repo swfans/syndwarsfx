@@ -28,36 +28,6 @@ extern "C" {
 
 struct TbSprite;
 
-/**
- * Return byte size of a wide charcode which the given byte starts.
- *
- * @param chr the 8-bit char to check
- * @return Length of the full character, in bytes.
- */
-static inline ubyte LbTextCharcodeLen(ubyte chr)
-{
-    return 1;
-}
-
-/**
- * Return the next code and advance by its byte length. Never cross end.
- */
-static inline u32 LbFontNextChar(const char **cursor, const char *end)
-{
-    ushort code = (ubyte)*(*cursor)++;
-
-    switch (LbTextCharcodeLen(code))
-    {
-    case 2:
-        if ((!end || *cursor < end) && (ubyte)**cursor >= 0xa1 && (ubyte)**cursor <= 0xfe)
-            return (code << 8) | (ubyte)*(*cursor)++;
-        return '?';
-    case 1:
-    default:
-        return code;
-    }
-}
-
 /** Computes standard height of a line of text, in currently set font.
  */
 int LbTextLineHeight(void);

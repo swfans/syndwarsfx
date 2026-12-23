@@ -29,6 +29,7 @@
 #include "bfscreen.h"
 #include "bffont.h"
 #include "bfmemory.h"
+#include "bfstrut.h"
 #include "bfanywnd.h"
 #include "privbflog.h"
 
@@ -120,8 +121,9 @@ void put_down_simpletext_sprites(const char *sbuf, const char *ebuf, long x, lon
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
-    chr = LbFontNextChar(&c, ebuf);
+    chr = LbStringNextChar(&c, ebuf);
     c--;
+
     if (chr > 32)
     {
       spr = LbFontCharSprite(lbFontPtr,chr);
@@ -183,8 +185,9 @@ void put_down_simpletext_sprites_resized(const char *sbuf, const char *ebuf,
   long w,h;
   for (c=sbuf; c < ebuf; c++)
   {
-    chr = LbFontNextChar(&c, ebuf);
+    chr = LbStringNextChar(&c, ebuf);
     c--;
+
     if (chr > 32)
     {
       spr = LbFontCharSprite(lbFontPtr,chr);
@@ -270,8 +273,9 @@ int LbTextStringPartWidth(const char *text, int part)
     {
         if (part <= 0) break;
         part--;
-        chr = LbFontNextChar(&ebuf, NULL);
+        chr = LbStringNextChar(&ebuf, NULL);
         ebuf--;
+
         if (chr > 31)
         {
             len += LbTextCharWidth(chr);
@@ -313,8 +317,9 @@ int LbTextStringPartWidthResized(const char *text, int units_per_px, int part)
     {
         if (part <= 0) break;
         part--;
-        chr = LbFontNextChar(&ebuf, NULL);
+        chr = LbStringNextChar(&ebuf, NULL);
         ebuf--;
+
         if (chr > 31)
         {
             len += LbTextCharWidth(chr) * units_per_px / 16;
@@ -361,7 +366,8 @@ int LbSprFontWordWidth(const struct TbSprite *font, const char *text)
     len = 0;
     while ((*c != ' ') && (*c != '\t') && (*c != '\0') && (*c != '\r') && (*c != '\n'))
     {
-      u32 chr = LbFontNextChar(&c, NULL);
+      u32 chr;
+      chr = LbStringNextChar(&c, NULL);
       if (chr > 32)
         len += LbSprFontCharWidth(font, chr);
     }
@@ -416,7 +422,7 @@ int LbTextWrapStringHeightResized(int posx, int posy, int units_per_px, const ch
     for (ebuf=text; *ebuf != '\0'; ebuf++)
     {
         prev_ebuf = ebuf;
-        chr = LbFontNextChar(&ebuf, NULL);
+        chr = LbStringNextChar(&ebuf, NULL);
         ebuf--;
 
         if (chr > 32)
@@ -544,7 +550,7 @@ TbBool LbTextDrawResized(int posx, int posy, int units_per_px, const char *text)
     for (ebuf=text; *ebuf != '\0'; ebuf++)
     {
         prev_ebuf = ebuf;
-        chr = LbFontNextChar(&ebuf, NULL);
+        chr = LbStringNextChar(&ebuf, NULL);
         ebuf--;
 
         if (chr > 32)
