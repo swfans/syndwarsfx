@@ -428,7 +428,7 @@ int LbTextWrapStringHeightResized(int posx, int posy, int units_per_px, const ch
         if (chr > 32)
         {
             w = LbTextCharWidth(chr) * units_per_px / 16;
-            if ((posx+w-justifyx <= lbTextJustifyWindow.width) || (count > 0) ||
+            if ((posx+w-justifyx <= (s32)lbTextJustifyWindow.width) || (count > 0) ||
               !LbIAlignMethodSet(lbDisplay.DrawFlags))
             {
                 posx += w;
@@ -451,7 +451,7 @@ int LbTextWrapStringHeightResized(int posx, int posy, int units_per_px, const ch
         {
             w = LbTextCharWidth(' ') * units_per_px / 16;
             len = LbSprFontWordWidth(lbFontPtr,ebuf+1) * units_per_px / 16;
-            if (posx+w+len-justifyx <= lbTextJustifyWindow.width)
+            if (posx+w+len-justifyx <= (s32)lbTextJustifyWindow.width)
             {
                 count++;
                 posx += w;
@@ -481,7 +481,7 @@ int LbTextWrapStringHeightResized(int posx, int posy, int units_per_px, const ch
             w = LbTextCharWidth(' ') * units_per_px / 16;
             posx += lbSpacesPerTab*w;
             len = LbSprFontWordWidth(lbFontPtr,ebuf+1) * units_per_px / 16;
-            if (posx+len-justifyx <= lbTextJustifyWindow.width)
+            if (posx+len-justifyx <= (s32)lbTextJustifyWindow.width)
             {
               count += lbSpacesPerTab;
               continue;
@@ -498,7 +498,7 @@ int LbTextWrapStringHeightResized(int posx, int posy, int units_per_px, const ch
 
         if ((chr == 6) || (chr == 7) || (chr == 8) || (chr == 9))
         {
-            if (posx-justifyx > lbTextJustifyWindow.width)
+            if (posx-justifyx > (s32)lbTextJustifyWindow.width)
             {
               posx = startx;
               count = 0;
@@ -556,7 +556,7 @@ TbBool LbTextDrawResized(int posx, int posy, int units_per_px, const char *text)
         if (chr > 32)
         {
             w = LbTextCharWidth(chr) * units_per_px / 16;
-            if ((posx+w-justifyx <= lbTextJustifyWindow.width) || (count > 0) ||
+            if ((posx+w-justifyx <= (s32)lbTextJustifyWindow.width) || (count > 0) ||
               !LbIAlignMethodSet(lbDisplay.DrawFlags))
             {
                 posx += w;
@@ -584,7 +584,7 @@ TbBool LbTextDrawResized(int posx, int posy, int units_per_px, const char *text)
         {
             w = LbTextCharWidth(' ') * units_per_px / 16;
             len = LbSprFontWordWidth(lbFontPtr,ebuf+1) * units_per_px / 16;
-            if (posx+w+len-justifyx <= lbTextJustifyWindow.width)
+            if (posx+w+len-justifyx <= (s32)lbTextJustifyWindow.width)
             {
                 count++;
                 posx += w;
@@ -625,7 +625,7 @@ TbBool LbTextDrawResized(int posx, int posy, int units_per_px, const char *text)
             w = LbTextCharWidth(' ') * units_per_px / 16;
             posx += lbSpacesPerTab*w;
             len = LbSprFontWordWidth(lbFontPtr,ebuf+1) * units_per_px / 16;
-            if (posx+len-justifyx <= lbTextJustifyWindow.width)
+            if (posx+len-justifyx <= (s32)lbTextJustifyWindow.width)
             {
               count += lbSpacesPerTab;
               continue;
@@ -647,7 +647,7 @@ TbBool LbTextDrawResized(int posx, int posy, int units_per_px, const char *text)
 
         if ((chr == 6) || (chr == 7) || (chr == 8) || (chr == 9))
         {
-            if (posx-justifyx > lbTextJustifyWindow.width)
+            if (posx-justifyx > (s32)lbTextJustifyWindow.width)
             {
               x = startx;
               y = starty;

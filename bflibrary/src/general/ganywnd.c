@@ -50,7 +50,7 @@ TbResult LbScreenLoadGraphicsWindow(struct TbAnyWindow *wnd)
   return Lb_SUCCESS;
 }
 
-TbResult LbTextSetJustifyWindow(long x, long y, ulong width)
+TbResult LbTextSetJustifyWindow(s32 x, s32 y, u32 width)
 {
     lbTextJustifyWindow.x = x;
     lbTextJustifyWindow.y = y;
@@ -59,7 +59,7 @@ TbResult LbTextSetJustifyWindow(long x, long y, ulong width)
     return Lb_SUCCESS;
 }
 
-TbResult LbTextSetClipWindow(long x, long y, ulong width, ulong height)
+TbResult LbTextSetClipWindow(s32 x, s32 y, u32 width, u32 height)
 {
     long start_x,start_y;
     long end_x,end_y;
@@ -104,7 +104,7 @@ TbResult LbTextSetClipWindow(long x, long y, ulong width, ulong height)
     return Lb_SUCCESS;
 }
 
-TbResult LbTextSetWindow(long x, long y, ulong width, ulong height)
+TbResult LbTextSetWindow(s32 x, s32 y, u32 width, u32 height)
 {
     LbTextSetJustifyWindow(x, y, width);
     LbTextSetClipWindow(x, y, width, height);
