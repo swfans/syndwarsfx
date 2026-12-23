@@ -25,6 +25,9 @@
 extern "C" {
 #endif
 /******************************************************************************/
+/** Extra DrawFlags bit for marking input hotspot on draw items.
+ */
+#define App_DRWITM_HAS_HOTSPOT      0x8000
 
 #pragma pack(1)
 

@@ -238,6 +238,95 @@ void screen_hotspot_add(int x, int y)
     hotspot_buffer[hs].Y = y;
 }
 
+static void holo_hotspot_at_box(struct DIHoloBox *p_diBox)
+{
+    short x, y;
+    short shift_w, shift_h;
+
+    x = p_diBox->X;
+    y = p_diBox->Y;
+    shift_w = (p_diBox->Width >> 1);
+    shift_h = (p_diBox->Height >> 1);
+    screen_hotspot_add(x + shift_w, y + shift_h);
+}
+
+static void holo_hotspot_at_text(struct DIHoloText *p_diText)
+{
+    short x, y;
+    short text_w;
+    short shift_w, shift_h;
+
+    lbFontPtr = p_diText->Font;
+    my_set_text_window(p_diText->WindowX, p_diText->WindowY,
+      p_diText->Width, p_diText->Height);
+
+    text_w = my_string_width(p_diText->Text);
+    if ((text_w >= p_diText->Width)
+      || ((lbDisplay.DrawFlags & Lb_TEXT_HALIGN_CENTER)) != 0)
+    {
+        x = p_diText->WindowX;
+        shift_w = p_diText->Width >> 1;
+    }
+    else
+    {
+        x = p_diText->X + p_diText->WindowX;
+        shift_w = text_w >> 1;
+    }
+    shift_h = my_char_height('A') >> 1;
+    y = p_diText->WindowY + p_diText->Y;
+    screen_hotspot_add(x + shift_w, y + shift_h);
+}
+
+static void holo_hotspot_at_sprite(struct DIHoloSprite *p_diSprite)
+{
+    const struct TbSprite *p_spr;
+    short x, y;
+    short shift_w, shift_h;
+
+    x = p_diSprite->X;
+    y = p_diSprite->Y;
+    p_spr = p_diSprite->Sprite;
+    shift_w = (p_spr->SWidth >> 1);
+    shift_h = (p_spr->SHeight >> 1);
+    screen_hotspot_add(x + shift_w, y + shift_h);
+}
+
+void holo_hotspots_add_at_drawitems(void)
+{
+    ushort ditm;
+
+    for (ditm = 0; ditm < holo_draw_index; ditm++)
+    {
+        struct DrawItemHolo *p_ditem;
+
+        p_ditem = &holo_draw_list[ditm];
+
+        lbDisplay.DrawFlags = p_ditem->Flags;
+
+        switch (p_ditem->Type)
+        {
+        case DIHoloT_BOX:
+            if ((lbDisplay.DrawFlags & App_DRWITM_HAS_HOTSPOT) != 0)
+                holo_hotspot_at_box(&p_ditem->U.Box);
+            break;
+        case DIHoloT_TEXT:
+            if ((lbDisplay.DrawFlags & App_DRWITM_HAS_HOTSPOT) != 0)
+                holo_hotspot_at_text(&p_ditem->U.Text);
+            break;
+        case DIHoloT_SPRITE:
+            if ((lbDisplay.DrawFlags & App_DRWITM_HAS_HOTSPOT) != 0)
+                holo_hotspot_at_sprite(&p_ditem->U.Sprite);
+            break;
+        case DIHoloT_HOTSPOT:
+            screen_hotspot_add(p_ditem->U.Hotspot.X, p_ditem->U.Hotspot.Y);
+            break;
+        default:
+            // not all draw item types can have hotspots
+            break;
+        }
+    }
+}
+
 static void holo_draw_box(struct DIHoloBox *p_diBox)
 {
     short x, y;
@@ -249,49 +338,17 @@ static void holo_draw_box(struct DIHoloBox *p_diBox)
     h = p_diBox->Height;
 
     LbDrawBox(x, y, w, h, p_diBox->Colour);
-
-    if ((lbDisplay.DrawFlags & 0x8000) != 0)
-    {
-        short shift_w, shift_h;
-
-        shift_w = (w >> 1);
-        shift_h = (h >> 1);
-        screen_hotspot_add(x + shift_w, y + shift_h);
-    }
 }
 
 static void holo_draw_text(struct DIHoloText *p_diText)
 {
-    short x, y;
-
     lbDisplay.DrawColour = p_diText->Colour;
     lbFontPtr = p_diText->Font;
     my_set_text_window(p_diText->WindowX, p_diText->WindowY,
       p_diText->Width, p_diText->Height);
+
     my_draw_text(p_diText->X, p_diText->Y,
       p_diText->Text, p_diText->Line);
-
-    if ((lbDisplay.DrawFlags & 0x8000) != 0)
-    {
-        short text_w;
-        short shift_w, shift_h;
-
-        text_w = my_string_width(p_diText->Text);
-        if ((text_w >= p_diText->Width)
-          || ((lbDisplay.DrawFlags & Lb_TEXT_HALIGN_CENTER)) != 0)
-        {
-            x = p_diText->WindowX;
-            shift_w = p_diText->Width >> 1;
-        }
-        else
-        {
-            x = p_diText->X + p_diText->WindowX;
-            shift_w = text_w >> 1;
-        }
-        shift_h = my_char_height('A') >> 1;
-        y = p_diText->WindowY + p_diText->Y;
-        screen_hotspot_add(x + shift_w, y + shift_h);
-    }
 }
 
 static void holo_draw_copy_box(struct DIHoloBox *p_diBox)
@@ -308,6 +365,19 @@ static void holo_draw_copy_box(struct DIHoloBox *p_diBox)
         x, y, x, y, w, h);
 }
 
+static void holo_draw_noise_box(struct DIHoloBox *p_diBox)
+{
+    short x, y;
+    short w, h;
+
+    x = p_diBox->X;
+    y = p_diBox->Y;
+    w = p_diBox->Width;
+    h = p_diBox->Height;
+
+    AppDrawNoiseBox(x, y, w, h);
+}
+
 static void holo_draw_sprite(struct DIHoloSprite *p_diSprite)
 {
     const struct TbSprite *p_spr;
@@ -321,18 +391,6 @@ static void holo_draw_sprite(struct DIHoloSprite *p_diSprite)
         LbSpriteDrawOneColour(x, y, p_spr, lbDisplay.DrawColour);
     else
         LbSpriteDraw(x, y, p_spr);
-
-    if ((lbDisplay.DrawFlags & 0x8000) != 0)
-    {
-        short w, h;
-        short shift_w, shift_h;
-
-        w = p_spr->SWidth;
-        h = p_spr->SHeight;
-        shift_w = (w >> 1);
-        shift_h = (h >> 1);
-        screen_hotspot_add(x + shift_w, y + shift_h);
-    }
 }
 
 static void holo_draw_trig(struct PolyPoint *p_ptA,
@@ -419,8 +477,7 @@ void holo_draw_drawitems(void)
             holo_draw_flic(&p_ditem->U.Flic);
             break;
         case DIHoloT_NOISEBOX:
-            AppDrawNoiseBox(p_ditem->U.Box.X, p_ditem->U.Box.Y,
-              p_ditem->U.Box.Width, p_ditem->U.Box.Height);
+            holo_draw_noise_box(&p_ditem->U.Box);
             break;
         case DIHoloT_LINE:
             holo_draw_line(&p_ditem->U.Line);
@@ -432,7 +489,7 @@ void holo_draw_drawitems(void)
             holo_draw_triangle(&p_ditem->U.Triangle);
             break;
         case DIHoloT_HOTSPOT:
-            screen_hotspot_add(p_ditem->U.Hotspot.X, p_ditem->U.Hotspot.Y);
+            // no draw action
             break;
         }
     }
@@ -445,6 +502,7 @@ void draw_purple_screen(void)
     my_set_text_window(0, 0, lbDisplay.GraphicsScreenWidth,
         lbDisplay.GraphicsScreenHeight);
     screen_hotspots_clear();
+    holo_hotspots_add_at_drawitems();
     vec_mode = RendVec_mode17;
     holo_draw_drawitems();
     holo_draw_index = 0;
