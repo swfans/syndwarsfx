@@ -30,6 +30,7 @@
 #include "bffont.h"
 #include "bfmath.h"
 #include "bfmemory.h"
+#include "bfstrut.h"
 #include "bfanywnd.h"
 
 #include "enginprops.h"
@@ -357,7 +358,7 @@ TbBool AppTextDrawColourWaveResized(int posx, int posy, int units_per_px, const 
     for (ebuf=text; *ebuf != '\0'; ebuf++)
     {
         prev_ebuf=ebuf-1;
-        chr = LbFontNextChar(&ebuf, NULL);
+        chr = LbStringNextChar(&ebuf, NULL);
         ebuf--;
 
         if (chr > 32)

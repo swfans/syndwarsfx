@@ -153,7 +153,7 @@ void put_down_brigadjtext_sprites_resized(const char *sbuf, const char *ebuf,
     chr = (ubyte)(*c);
     if (chr > 32)
     {
-      p_spr = LbFontCharSprite(lbFontPtr,chr);
+      p_spr = LbFontCharSprite(lbFontPtr, chr);
       if (p_spr != NULL)
       {
         // Draw shadow
