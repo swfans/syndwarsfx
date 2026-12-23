@@ -49,8 +49,21 @@ u32 my_str_len(const char *t)
 
 void my_str_to_upper(char *t)
 {
+    int num_cp;
+
+    num_cp = 0;
     while (*t != '\0') {
-        *t = fontchrtoupper(*t);
+        if (num_cp > 0) {
+            // plain copy - leave unaffected
+            num_cp--;
+        } else if ((ubyte)*t < 32) {
+            // control char - leave unaffected
+            // some control chars have params
+           if (*t == '\14')
+               num_cp++;
+        } else {
+           *t = fontchrtoupper(*t);
+        }
         t++;
     }
 }
