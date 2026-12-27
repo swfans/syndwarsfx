@@ -4,16 +4,16 @@
 !define PRODUCT_VERSION "@VERSION@"
 
 ; Version number and file name for levels package
-!define LEVELS_VERSION "1.0.1.38"
-!define LEVELS_PACKAGE "syndwarsfx-levels-1_0_1_38"
-!define LEVELS_PKG_MD5 "d6448c212093e1ddb653d09d55bcdf64"
+!define LEVELS_VERSION "1.0.2.65"
+!define LEVELS_PACKAGE "syndwarsfx-levels-1_0_2_65"
+!define LEVELS_PKG_MD5 "e052c06a0bb4dbbc30558fbdb543a9a5"
 
 ; Version number and file name for gfx package
-!define GFX_VERSION "1.0.4.312"
-!define GFX_PACKAGE "syndwarsfx-gfx-1_0_4_312"
-!define GFX_PKG_MD5 "c4ff17e5ecd577b0148627765d8aa63e"
+!define GFX_VERSION "1.0.5.339"
+!define GFX_PACKAGE "syndwarsfx-gfx-1_0_5_339"
+!define GFX_PKG_MD5 "780a98c9904b101ba935b6358605faa3"
 
 ; Version number and file name for sfx package
-!define SFX_VERSION "1.0.1.30"
-!define SFX_PACKAGE "syndwarsfx-sfx-1_0_1_30"
-!define SFX_PKG_MD5 "802295bb0bea825a3772d1d120229d93"
+!define SFX_VERSION "1.0.2.33"
+!define SFX_PACKAGE "syndwarsfx-sfx-1_0_2_33"
+!define SFX_PKG_MD5 "eeb942932a5b38a0f8a8096020cffdfe"
