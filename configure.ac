@@ -116,7 +116,9 @@ AC_COMPILE_IFELSE([AC_LANG_SOURCE([
 have_posix=yes
 have_windows=no
 have_darwin=no
-stack_alignment=4
+# Assembly code does not keep the stack aligned, but the platform ABI, and so
+# also libraries like SDL, require that. Align it when calling back to C.
+stack_alignment=16
 
 case "$host" in
   *-*-mingw*)
@@ -125,7 +127,6 @@ case "$host" in
     ;;
   *-*-darwin*)
     have_darwin=yes
-    stack_alignment=16
     ;;
 esac
 
