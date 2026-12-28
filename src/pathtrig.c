@@ -138,9 +138,10 @@ static sbyte path_compare_multiplications(long mul1a, long mul1b, long mul2a, lo
     return 0;
 }
 
-TbBool triangle_contains8(int tri, int x, int y)
+/* Returns full int, as callers within assembly code check all bits of the value. */
+int triangle_contains8(int tri, int x, int y)
 {
-    TbBool ret;
+    int ret;
     asm volatile ("call ASM_triangle_contains8\n"
         : "=a" (ret), "+d" (x), "+b" (y)
         : "a" (tri)
@@ -387,7 +388,8 @@ TbBool two4_line_intersection(int x1, int y1, int x2, int y2, int x3, int y3, in
  * @param r_cor Output corner/tip index within the triangle.
  * @return Gives true if a point was found and output pointers set.
  */
-TbBool point_find(TrCoord pt_x, TrCoord pt_y, int *r_tri, int *r_cor)
+/* Returns full int, as callers within assembly code check all bits of the value. */
+int point_find(TrCoord pt_x, TrCoord pt_y, int *r_tri, int *r_cor)
 // TODO change types to TrTriangId *r_tri, TrTipId *r_cor
 {
 #if 0

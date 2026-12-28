@@ -4628,10 +4628,11 @@ ubyte vector_in_way(struct Thing *p_thing, int dx, int dz)
 #endif
 }
 
-ushort check_col_collision(int x, int y, int z)
+/* Returns full int, as callers within assembly code check all bits of the value. */
+int check_col_collision(int x, int y, int z)
 {
 #if 1
-    ushort ret;
+    int ret;
     asm volatile (
       "call ASM_check_col_collision\n"
         : "=a" (ret), "+d" (y), "+b" (z)

@@ -784,9 +784,10 @@ TbBool item_is_carried_by_player(ThingIdx thing, WeaponType wtype, ushort plyr)
     return false;
 }
 
-ubyte group_not_seen(ushort group)
+/* Returns full int, as callers within assembly code check all bits of the value. */
+int group_not_seen(ushort group)
 {
-    ubyte ret;
+    int ret;
     asm volatile (
       "call ASM_group_not_seen\n"
         : "=a" (ret)

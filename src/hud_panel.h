@@ -187,7 +187,7 @@ TbBool mouse_move_over_panel(short panel);
 
 TbBool mouse_over_infrared_slant_box(short panel);
 
-TbBool process_panel_state(void);
+int process_panel_state(void);
 TbBool check_panel_button(void);
 
 /******************************************************************************/
