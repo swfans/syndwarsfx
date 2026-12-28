@@ -67,7 +67,9 @@ void triangulation_initialize(void)
 void triangulation_select(int trglno)
 {
     asm volatile ("call ASM_triangulation_select\n"
-        : : "a" (trglno));
+        : "+a" (trglno)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void triangulation_clear_enter_into_solid(void)

@@ -435,7 +435,9 @@ ubyte all_group_arrived(ushort group, short x, short y, short z, int radius)
     asm volatile (
       "push %5\n"
       "call ASM_all_group_arrived\n"
-        : "=r" (ret) : "a" (group), "d" (x), "b" (y), "c" (z), "g" (radius));
+        : "=a" (ret), "+d" (x), "+b" (y), "+c" (z)
+        : "a" (group), "g" (radius)
+        : "cc", "memory");
     return ret;
 }
 

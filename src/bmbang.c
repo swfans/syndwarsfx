@@ -71,7 +71,9 @@ void bang_init(void)
 void fillin_phwoar_type_info(struct Phwoar *p_phwoar)
 {
     asm volatile ("call ASM_fillin_phwoar_type_info\n"
-        : : "a" (p_phwoar) : "cc", "memory");
+        : "+a" (p_phwoar)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void new_bang(int x, int y, int z, int type, int owner, int c)
@@ -388,7 +390,9 @@ ubyte unused_func_026(ubyte a1)
     ubyte ret;
     asm volatile (
       "call ASM_unused_func_026\n"
-        : "=r" (ret) : "a" (a1));
+        : "=a" (ret)
+        : "a" (a1)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -396,7 +400,9 @@ void unused_func_025(short a1, short a2, short a3)
 {
     asm volatile (
       "call ASM_unused_func_025\n"
-        : : "a" (a1), "d" (a2), "b" (a3));
+        : "+a" (a1), "+d" (a2), "+b" (a3)
+        :
+        : "ecx", "cc", "memory");
 }
 
 void do_shockwave_building(int dist, int intensity, struct Thing *p_thing, struct Thing *p_owner)

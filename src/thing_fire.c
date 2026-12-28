@@ -310,7 +310,9 @@ void set_static_on_fire(struct SimpleThing *p_static)
 {
     asm volatile (
       "call ASM_set_static_on_fire\n"
-        :  : "a" (p_static));
+        : "+a" (p_static)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 /******************************************************************************/

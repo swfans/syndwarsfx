@@ -261,7 +261,9 @@ int alt_at_point(short x, short z)
 #if 1
     int ret;
     asm volatile ("call ASM_alt_at_point\n"
-        : "=r" (ret) : "a" (x), "d" (z));
+        : "=a" (ret), "+d" (z)
+        : "a" (x)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 #else
     struct MyMapElement *p_mapel;
@@ -403,7 +405,9 @@ int is_this_a_nice_place_for_a_picnic(s32 prc_x, s32 prc_z)
     int ret;
     asm volatile (
       "call ASM_is_this_a_nice_place_for_a_picnic\n"
-        : "=r" (ret) : "a" (prc_x), "d" (prc_z));
+        : "=a" (ret), "+d" (prc_z)
+        : "a" (prc_x)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -550,7 +554,9 @@ uint sea_texture(int tex)
     uint ret;
     asm volatile (
       "call ASM_sea_texture\n"
-        : "=r" (ret) : "a" (tex));
+        : "=a" (ret)
+        : "a" (tex)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 

@@ -142,7 +142,9 @@ TbBool triangle_contains8(int tri, int x, int y)
 {
     TbBool ret;
     asm volatile ("call ASM_triangle_contains8\n"
-        : "=r" (ret) : "a" (tri), "d" (x), "b" (y));
+        : "=a" (ret), "+d" (x), "+b" (y)
+        : "a" (tri)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -151,7 +153,9 @@ int pointed_at8(TrFineCoord pt_x, TrFineCoord pt_y, int *r_tri, int *r_cor)
 #if 1
     int ret;
     asm volatile ("call ASM_pointed_at8\n"
-        : "=r" (ret) : "a" (pt_x), "d" (pt_y), "b" (r_tri), "c" (r_cor));
+        : "=a" (ret), "+d" (pt_y), "+b" (r_tri), "+c" (r_cor)
+        : "a" (pt_x)
+        : "cc", "memory");
     return ret;
 #else
     //TODO this does not work exactly like original
@@ -316,7 +320,9 @@ int triangle_findSE8(int x, int y)
 {
     int ret;
     asm volatile ("call ASM_triangle_findSE8\n"
-        : "=r" (ret) : "a" (x), "d" (y));
+        : "=a" (ret), "+d" (y)
+        : "a" (x)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -324,7 +330,9 @@ void make_edge(int x1, int y1, int x2, int y2)
 {
     asm volatile (
       "call ASM_make_edge\n"
-        : : "a" (x1), "d" (y1), "b" (x2), "c" (y2));
+        : "+a" (x1), "+d" (y1), "+b" (x2), "+c" (y2)
+        :
+        : "cc", "memory");
 }
 
 int edge_find(int x1, int y1, int x2, int y2, int *ntri1, int *ncor1)
@@ -341,8 +349,8 @@ int edge_find(int x1, int y1, int x2, int y2, int *ntri1, int *ncor1)
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_edge_find\n"
-        : "=r" (ret)
-        : "a" (x1), "d" (y1), "b" (x2), "c" (y2), "S" (stkargs)
+        : "=a" (ret), "+d" (y1), "+b" (x2), "+c" (y2)
+        : "a" (x1), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -365,8 +373,8 @@ TbBool two4_line_intersection(int x1, int y1, int x2, int y2, int x3, int y3, in
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_two4_line_intersection\n"
-        : "=r" (ret)
-        : "a" (x1), "d" (y1), "b" (x2), "c" (y2), "S" (stkargs)
+        : "=a" (ret), "+d" (y1), "+b" (x2), "+c" (y2)
+        : "a" (x1), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -415,14 +423,18 @@ void make_clip_list(int x1, int y1, int x2, int y2)
 {
     asm volatile (
       "call ASM_make_clip_list\n"
-        : : "a" (x1), "d" (y1), "b" (x2), "c" (y2));
+        : "+a" (x1), "+d" (y1), "+b" (x2), "+c" (y2)
+        :
+        : "cc", "memory");
 }
 
 void make_clipped_edges(int en1, int en2)
 {
     asm volatile (
       "call ASM_make_clipped_edges\n"
-        : : "a" (en1), "d" (en2));
+        : "+a" (en1), "+d" (en2)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void thin_wall(int x1, int y1, int x2, int y2, ubyte en1, ubyte en2)
@@ -459,7 +471,9 @@ s32 ma_triangle_route_4(int triA, int triB, s32 *p_treert)
 {
     s32 ret;
     asm volatile ("call ASM_ma_triangle_route_4\n"
-        : "=r" (ret) : "a" (triA), "d" (triB), "b" (p_treert));
+        : "=a" (ret), "+d" (triB), "+b" (p_treert)
+        : "a" (triA)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -483,7 +497,8 @@ s32 route_to_path(int ax8, int ay8, int bx8, int by8, s32 *p_treert,
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_route_to_path\n"
-        : "=r" (ret) : "a" (ax8), "d" (ay8), "b" (bx8), "c" (by8), "S" (stkargs)
+        : "=a" (ret), "+d" (ay8), "+b" (bx8), "+c" (by8)
+        : "a" (ax8), "S" (stkargs)
         : "cc", "memory");
 
     return ret;
@@ -558,7 +573,9 @@ int unused_func_115(int X1, int Z1, int X2, int Z2)
 {
     int ret;
     asm volatile ("call ASM_unused_func_115\n"
-        : "=r" (ret) : "a" (X1), "d" (Z1), "b" (X2), "c" (Z2));
+        : "=a" (ret), "+d" (Z1), "+b" (X2), "+c" (Z2)
+        : "a" (X1)
+        : "cc", "memory");
     return ret;
 }
 
@@ -566,7 +583,9 @@ short collide_coords(short *p_X, short *p_Y, short *p_Z)
 {
     short ret;
     asm volatile ("call ASM_collide_coords\n"
-        : "=r" (ret) : "a" (p_X), "d" (p_Y), "b" (p_Z));
+        : "=a" (ret), "+d" (p_Y), "+b" (p_Z)
+        : "a" (p_X)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -1014,7 +1033,9 @@ void triangulation_allocate(int tgnNo, int maxTrigs)
 {
     asm volatile (
       "call ASM_triangulation_allocate\n"
-        : : "a" (tgnNo), "d" (maxTrigs));
+        : "+a" (tgnNo), "+d" (maxTrigs)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void triangulate_area(ubyte *p_map, int x1, int y1, int x2, int y2)
@@ -2190,7 +2211,9 @@ void triangulation_unkn_func_002(int x1, int z1, int x2, int z2)
 {
     asm volatile (
       "call ASM_triangulation_unkn_func_002\n"
-        : : "a" (x1), "d" (z1), "b" (x2), "c" (z2));
+        : "+a" (x1), "+d" (z1), "+b" (x2), "+c" (z2)
+        :
+        : "cc", "memory");
 }
 
 int fringe_at_tile(short tile_x, short tile_z)

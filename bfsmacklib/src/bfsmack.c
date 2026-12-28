@@ -77,7 +77,9 @@ int32_t blockread(struct Smack *p_smk, uint8_t *buf, int32_t sz)
     int32_t ret;
     asm volatile (
       "call ASM_blockread\n"
-        : "=r" (ret) : "a" (p_smk), "d" (buf), "b" (sz));
+        : "=a" (ret), "+d" (buf), "+b" (sz)
+        : "a" (p_smk)
+        : "ecx", "cc", "memory");
     return ret;
 #endif
 }
@@ -96,7 +98,9 @@ int backgroundload(struct Smack *p_smk)
     int ret;
     asm volatile (
       "call ASM_backgroundload\n"
-        : "=r" (ret) : "a" (p_smk));
+        : "=a" (ret)
+        : "a" (p_smk)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 #endif
 }
@@ -112,7 +116,9 @@ uint8_t GetFirstTrack(u32 *p_a1)
     uint8_t ret;
     asm volatile (
       "call ASM_GetFirstTrack\n"
-        : "=r" (ret) : "a" (p_a1));
+        : "=a" (ret)
+        : "a" (p_a1)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 #endif
 }
@@ -186,7 +192,9 @@ uint8_t soundopen(struct Smack *p_smk, uint8_t track)
     uint8_t ret;
     asm volatile (
       "call ASM_soundopen\n"
-        : "=r" (ret) : "a" (p_smk), "d" (track));
+        : "=a" (ret), "+d" (track)
+        : "a" (p_smk)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 #endif
 }
@@ -197,7 +205,9 @@ int32_t gotoframe(struct Smack *p_smk)
     int32_t ret;
     asm volatile (
       "call ASM_gotoframe\n"
-        : "=r" (ret) : "a" (p_smk));
+        : "=a" (ret)
+        : "a" (p_smk)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 #endif
 }
@@ -207,7 +217,9 @@ void setuptheframe(struct Smack *p_smk)
 #if 1
     asm volatile (
       "call ASM_setuptheframe\n"
-        :  : "a" (p_smk));
+        : "+a" (p_smk)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 #endif
 }
 
@@ -216,15 +228,30 @@ uint32_t SmackDoTables(uint8_t *p_inp, uint8_t *p_buf39c, int32_t codesz,
 {
 #if 1
     uint32_t ret;
+    // Pushed through a register holding them: a "g" operand may be placed
+    // relative to the stack pointer, which each push moves.
+    int stkargs[6];
+
+    stkargs[0] = (int)(intptr_t)p_inp;
+    stkargs[1] = (int)(intptr_t)p_buf39c;
+    stkargs[2] = (int)(intptr_t)codesz;
+    stkargs[3] = (int)(intptr_t)absz;
+    stkargs[4] = (int)(intptr_t)detailsz;
+    stkargs[5] = (int)(intptr_t)typesz;
+
     asm volatile (
-      "push %6\n"
-      "push %5\n"
-      "push %4\n"
-      "push %3\n"
-      "push %2\n"
-      "push %1\n"
+      "push 20(%1)\n"
+      "push 16(%1)\n"
+      "push 12(%1)\n"
+      "push 8(%1)\n"
+      "push 4(%1)\n"
+      "push 0(%1)\n"
       "call ASM_SmackDoTables\n"
-        : "=r" (ret) : "g" (p_inp), "g" (p_buf39c), "g" (codesz), "g" (absz), "g" (detailsz), "g" (typesz));
+      // Unlike most, this function leaves removing its parameters to the caller
+      "add $24,%%esp\n"
+        : "=a" (ret)
+        : "S" (stkargs)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 #endif
 }
@@ -624,7 +651,9 @@ uint32_t RADAPI SMACKDOFRAME(struct Smack *p_smk)
     asm volatile (
       "push %1\n"
       "call ASM_SMACKDOFRAME\n"
-        : "=r" (ret) : "g" (p_smk));
+        : "=a" (ret)
+        : "g" (p_smk)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -633,7 +662,9 @@ void RADAPI SMACKNEXTFRAME(struct Smack *p_smk)
     asm volatile (
       "push %0\n"
       "call ASM_SMACKNEXTFRAME\n"
-        : : "g" (p_smk));
+        :
+        : "g" (p_smk)
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 uint32_t RADAPI SMACKWAIT(struct Smack *p_smk)
@@ -699,22 +730,38 @@ void RADAPI SMACKCLOSE(struct Smack *p_smk)
     asm volatile (
       "push %0\n"
       "call ASM_SMACKCLOSE\n"
-        : : "g" (p_smk));
+        :
+        : "g" (p_smk)
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void RADAPI SMACKTOBUFFER(uint32_t Flags, const void *buf,
  uint32_t destheight, uint32_t Pitch, uint32_t top, uint32_t left, struct Smack *p_smk)
 {
+    // Pushed through a register holding them: a "g" operand may be placed
+    // relative to the stack pointer, which each push moves.
+    int stkargs[7];
+
+    stkargs[0] = (int)(intptr_t)Flags;
+    stkargs[1] = (int)(intptr_t)buf;
+    stkargs[2] = (int)(intptr_t)destheight;
+    stkargs[3] = (int)(intptr_t)Pitch;
+    stkargs[4] = (int)(intptr_t)top;
+    stkargs[5] = (int)(intptr_t)left;
+    stkargs[6] = (int)(intptr_t)p_smk;
+
     asm volatile (
-      "push %6\n"
-      "push %5\n"
-      "push %4\n"
-      "push %3\n"
-      "push %2\n"
-      "push %1\n"
-      "push %0\n"
+      "push 24(%0)\n"
+      "push 20(%0)\n"
+      "push 16(%0)\n"
+      "push 12(%0)\n"
+      "push 8(%0)\n"
+      "push 4(%0)\n"
+      "push 0(%0)\n"
       "call ASM_SMACKTOBUFFER\n"
-        : : "g" (Flags), "g" (buf), "g" (destheight), "g" (Pitch), "g" (top), "g" (left), "g" (p_smk));
+        :
+        : "S" (stkargs)
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 /** Play SMK video file by decoding it directly to work screen buffer.
@@ -832,7 +879,9 @@ void copy_to_screen_smk(uint8_t *p_buf, u32 width, u32 height, ushort plyflags)
 {
 #if 1
     asm volatile ("call ASM_copy_to_screen_smk\n"
-        : : "a" (p_buf), "d" (width), "b" (height), "c" (plyflags));
+        : "+a" (p_buf), "+d" (width), "+b" (height), "+c" (plyflags)
+        :
+        : "cc", "memory");
 #endif
 }
 

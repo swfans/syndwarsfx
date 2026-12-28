@@ -592,7 +592,9 @@ ushort my_draw_text(short x, short y, const char *text, ushort startline)
 void my_preprocess_text(char *text)
 {
     asm volatile ("call ASM_my_preprocess_text\n"
-        :  : "a" (text));
+        : "+a" (text)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 /******************************************************************************/

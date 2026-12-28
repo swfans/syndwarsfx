@@ -432,7 +432,9 @@ TbBool user_read_value(char *buf, ubyte len, ubyte type)
     TbBool ret;
     asm volatile (
       "call ASM_user_read_value\n"
-        : "=r" (ret) : "a" (buf), "d" (len), "b" (type));
+        : "=a" (ret), "+d" (len), "+b" (type)
+        : "a" (buf)
+        : "ecx", "cc", "memory");
     return ret;
 }
 

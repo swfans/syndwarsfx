@@ -119,7 +119,9 @@ void thing_goto_point_rel(struct Thing *p_thing, short x, short y, short z)
     packet_rel_position_3d_normalize(&x, &y, &z);
     asm volatile (
       "call ASM_thing_goto_point_rel\n"
-        : : "a" (p_thing), "d" (x), "b" (y), "c" (z));
+        : "+a" (p_thing), "+d" (x), "+b" (y), "+c" (z)
+        :
+        : "cc", "memory");
 }
 
 void thing_goto_point_rel_fast(struct Thing *p_thing, short x, short y, short z, int plyr)
@@ -127,7 +129,9 @@ void thing_goto_point_rel_fast(struct Thing *p_thing, short x, short y, short z,
     asm volatile (
       "push %4\n"
       "call ASM_thing_goto_point_rel_fast\n"
-        : : "a" (p_thing), "d" (x), "b" (y), "c" (z), "g" (plyr));
+        : "+a" (p_thing), "+d" (x), "+b" (y), "+c" (z)
+        : "g" (plyr)
+        : "cc", "memory");
 }
 
 void thing_goto_point_fast(struct Thing *p_thing, short x, short y, short z, int plyr)
@@ -135,14 +139,18 @@ void thing_goto_point_fast(struct Thing *p_thing, short x, short y, short z, int
     asm volatile (
       "push %4\n"
       "call ASM_thing_goto_point_fast\n"
-        : : "a" (p_thing), "d" (x), "b" (y), "c" (z), "g" (plyr));
+        : "+a" (p_thing), "+d" (x), "+b" (y), "+c" (z)
+        : "g" (plyr)
+        : "cc", "memory");
 }
 
 void thing_goto_point(struct Thing *p_thing, short x, short y, short z)
 {
     asm volatile (
       "call ASM_thing_goto_point\n"
-        : : "a" (p_thing), "d" (x), "b" (y), "c" (z));
+        : "+a" (p_thing), "+d" (x), "+b" (y), "+c" (z)
+        :
+        : "cc", "memory");
 }
 
 void thing_goto_point_on_face_fast(struct Thing *p_thing, short x, short z, short face, int plyr)
@@ -150,41 +158,53 @@ void thing_goto_point_on_face_fast(struct Thing *p_thing, short x, short z, shor
     asm volatile (
       "push %4\n"
       "call ASM_thing_goto_point_on_face_fast\n"
-        : : "a" (p_thing), "d" (x), "b" (z), "c" (face), "g" (plyr));
+        : "+a" (p_thing), "+d" (x), "+b" (z), "+c" (face)
+        : "g" (plyr)
+        : "cc", "memory");
 }
 
 void thing_goto_point_on_face(struct Thing *p_thing, short x, short z, short face)
 {
     asm volatile (
       "call ASM_thing_goto_point_on_face\n"
-        : : "a" (p_thing), "d" (x), "b" (z), "c" (face));
+        : "+a" (p_thing), "+d" (x), "+b" (z), "+c" (face)
+        :
+        : "cc", "memory");
 }
 
 ubyte select_new_weapon(ushort index, short dir)
 {
     ubyte ret;
     asm volatile ("call ASM_select_new_weapon\n"
-        : "=r" (ret) : "a" (index), "d" (dir));
+        : "=a" (ret), "+d" (dir)
+        : "a" (index)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
 void unkn_player_group_add(sbyte a1, ubyte a2)
 {
     asm volatile ("call ASM_unkn_player_group_add\n"
-        :  : "a" (a1), "d" (a2));
+        : "+a" (a1), "+d" (a2)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void unkn_player_group_prot(sbyte a1, ubyte a2)
 {
     asm volatile ("call ASM_unkn_player_group_prot\n"
-        :  : "a" (a1), "d" (a2));
+        : "+a" (a1), "+d" (a2)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void peep_change_weapon(struct Thing *p_person)
 {
     asm volatile (
       "call ASM_peep_change_weapon\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void player_agent_weapon_switch(PlayerIdx plyr, ThingIdx person, short shift)
@@ -412,7 +432,9 @@ int net_unkn_func_12(void *a1)
 {
     int ret;
     asm volatile ("call ASM_net_unkn_func_12\n"
-        : "=r" (ret) : "a" (a1));
+        : "=a" (ret)
+        : "a" (a1)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -567,7 +589,9 @@ void net_unkn_check_1(void)
 void player_chat_message_add_key(ushort a1, int a2)
 {
     asm volatile ("call ASM_player_chat_message_add_key\n"
-        :  : "a" (a1), "d" (a2));
+        : "+a" (a1), "+d" (a2)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void plgroup_set_mood(PlayerIdx plyr, struct Thing *p_member, short mood)

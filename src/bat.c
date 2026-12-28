@@ -174,7 +174,9 @@ void BAT_draw_char(int x, int y, char chr, ubyte col)
 {
     asm volatile (
       "call ASM_BAT_draw_char\n"
-        : : "a" (x), "d" (y), "b" (chr), "c" (col));
+        : "+a" (x), "+d" (y), "+b" (chr), "+c" (col)
+        :
+        : "cc", "memory");
 }
 
 static void BAT_print(short pos_x, short pos_y, const char *str, ubyte coll)
@@ -287,7 +289,9 @@ static void BAT_bricks_clear(void)
 void BAT_unknsub_22(void)
 {
     asm volatile ("call ASM_BAT_unknsub_22\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 static void BAT_ball_colour_fade(void)
@@ -451,25 +455,33 @@ int BAT_unknsub_27(void)
 void BAT_unknsub_21(void)
 {
     asm volatile ("call ASM_BAT_unknsub_21\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void breakout_play_sub1(void)
 {
     asm volatile ("call ASM_breakout_play_sub1\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void breakout_play_sub2(void)
 {
     asm volatile ("call ASM_breakout_play_sub2\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void BAT_bricks_load(int a1)
 {
     asm volatile ("call ASM_BAT_bricks_load\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void BAT_play(void)
@@ -638,7 +650,9 @@ void BAT_unknsub_20(int a1, int a2, int a3, int a4, ubyte *p_screen)
     asm volatile (
       "push %4\n"
       "call ASM_BAT_unknsub_20\n"
-        : : "a" (a1), "d" (a2), "b" (a3), "c" (a4), "g" (p_screen));
+        : "+a" (a1), "+d" (a2), "+b" (a3), "+c" (a4)
+        : "g" (p_screen)
+        : "cc", "memory");
 }
 
 /******************************************************************************/

@@ -353,7 +353,9 @@ short get_next_player_agent(ushort player)
 {
     short ret;
     asm volatile ("call ASM_get_next_player_agent\n"
-        : "=r" (ret) : "a" (player));
+        : "=a" (ret)
+        : "a" (player)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 

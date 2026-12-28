@@ -152,8 +152,8 @@ struct Thing *create_building_thing(int x, int y, int z, ushort obj, ushort nobj
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_create_building_thing\n"
-        : "=r" (ret)
-        : "a" (x), "d" (y), "b" (z), "c" (obj), "S" (stkargs)
+        : "=a" (ret), "+d" (y), "+b" (z), "+c" (obj)
+        : "a" (x), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -263,7 +263,9 @@ ushort explode_thing_building(short thing, short x, short y, short z)
     ushort ret;
     asm volatile (
       "call ASM_explode_thing_building\n"
-        : "=r" (ret) : "a" (thing), "d" (x), "b" (y), "c" (z));
+        : "=a" (ret), "+d" (x), "+b" (y), "+c" (z)
+        : "a" (thing)
+        : "cc", "memory");
     return ret;
 }
 
@@ -466,7 +468,9 @@ void init_mgun_explode(struct Thing *p_thing)
 {
     asm volatile (
       "call ASM_init_mgun_explode\n"
-        :  : "a" (p_thing));
+        : "+a" (p_thing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
     return;
 }
 
@@ -552,14 +556,18 @@ short create_a_pod(struct Thing *p_thing, struct Thing *p_loader, ushort pod_id)
     short ret;
     asm volatile (
       "call ASM_create_a_pod\n"
-        : "=r" (ret) : "a" (p_thing), "d" (p_loader), "b" (pod_id));
+        : "=a" (ret), "+d" (p_loader), "+b" (pod_id)
+        : "a" (p_thing)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
 void process_shuttle_loader(struct Thing *p_building)
 {
     asm volatile ("call ASM_process_shuttle_loader\n"
-        : : "a" (p_building));
+        : "+a" (p_building)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void bul_hit_vector(int x, int y, int z, short col, int hp, int type)
@@ -575,14 +583,17 @@ void bul_hit_vector(int x, int y, int z, short col, int hp, int type)
       "push 4(%4)\n"
       "push 0(%4)\n"
       "call ASM_bul_hit_vector\n"
-        : : "a" (x), "d" (y), "b" (z), "c" (col), "S" (stkargs)
+        : "+a" (x), "+d" (y), "+b" (z), "+c" (col)
+        : "S" (stkargs)
         : "cc", "memory");
 }
 
 void rotate_object(struct Thing *p_object)
 {
     asm volatile ("call ASM_rotate_object\n"
-        : : "a" (p_object));
+        : "+a" (p_object)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 int mounted_los(int x1, int y1, int z1, int x2, int y2, int z2)
@@ -599,8 +610,8 @@ int mounted_los(int x1, int y1, int z1, int x2, int y2, int z2)
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_mounted_los\n"
-        : "=r" (ret)
-        : "a" (x1), "d" (y1), "b" (z1), "c" (x2), "S" (stkargs)
+        : "=a" (ret), "+d" (y1), "+b" (z1), "+c" (x2)
+        : "a" (x1), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -610,7 +621,9 @@ ThingIdx aquire_target(struct Thing *p_gun)
     ThingIdx ret;
     asm volatile (
       "call ASM_aquire_target\n"
-        : "=r" (ret) : "a" (p_gun));
+        : "=a" (ret)
+        : "a" (p_gun)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -619,7 +632,9 @@ ubyte track_target(struct Thing *p_mgun)
     ubyte ret;
     asm volatile (
       "call ASM_track_target\n"
-        : "=r" (ret) : "a" (p_mgun));
+        : "=a" (ret)
+        : "a" (p_mgun)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -707,7 +722,9 @@ void process_mounted_gun(struct Thing *p_building)
 void process_gate1(struct Thing *p_building)
 {
     asm volatile ("call ASM_process_gate1\n"
-        : : "a" (p_building));
+        : "+a" (p_building)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_bld36(struct Thing *p_building)

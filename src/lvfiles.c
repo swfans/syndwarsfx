@@ -875,7 +875,9 @@ int map_things_unkn_func_04(short subtype)
 {
     ubyte ret;
     asm volatile ("call ASM_map_things_unkn_func_04\n"
-        : "=r" (ret) : "a" (subtype));
+        : "=a" (ret)
+        : "a" (subtype)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 

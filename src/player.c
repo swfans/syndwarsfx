@@ -499,13 +499,17 @@ const char *get_cryo_agent_name(short cryo_no)
 void remove_agent(ubyte cryo_no)
 {
     asm volatile ("call ASM_remove_agent\n"
-        : : "a" (cryo_no));
+        : "+a" (cryo_no)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void add_agent(ulong weapons, ushort mods)
 {
     asm volatile ("call ASM_add_agent\n"
-        : : "a" (weapons), "d" (mods));
+        : "+a" (weapons), "+d" (mods)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 ThingIdx direct_control_thing_for_player(PlayerIdx plyr)

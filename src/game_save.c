@@ -59,14 +59,18 @@ short save_slot = -1;
 void save_crypto_make_hashtable(ubyte simple_salt)
 {
     asm volatile ("call ASM_save_crypto_make_hashtable\n"
-        :  : "a" (simple_salt));
+        : "+a" (simple_salt)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 ulong save_crypto_transform1(ubyte a1)
 {
     ulong ret;
     asm volatile ("call ASM_save_crypto_transform1\n"
-        : "=r" (ret) : "a" (a1));
+        : "=a" (ret)
+        : "a" (a1)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -74,7 +78,9 @@ ulong save_crypto_transform2(ubyte a1)
 {
     ulong ret;
     asm volatile ("call ASM_save_crypto_transform2\n"
-        : "=r" (ret) : "a" (a1));
+        : "=a" (ret)
+        : "a" (a1)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -82,7 +88,9 @@ ulong save_crypto_transform3(ubyte a1)
 {
     ulong ret;
     asm volatile ("call ASM_save_crypto_transform3\n"
-        : "=r" (ret) : "a" (a1));
+        : "=a" (ret)
+        : "a" (a1)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 

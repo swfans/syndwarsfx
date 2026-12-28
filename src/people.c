@@ -1369,7 +1369,9 @@ int check_col_collision_floor(int cor_x, int cor_y, int cor_z)
 {
     int ret;
     asm volatile ("call ASM_check_col_collision_floor\n"
-        : "=r" (ret) : "a" (cor_x), "d" (cor_y), "b" (cor_z));
+        : "=a" (ret), "+d" (cor_y), "+b" (cor_z)
+        : "a" (cor_x)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -1389,8 +1391,8 @@ short do_vect_colide(struct MyMapElement *p_me, int x1, int y1, int z1, int x2, 
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_do_vect_colide\n"
-        : "=r" (ret)
-        : "a" (p_me), "d" (x1), "b" (y1), "c" (z1), "S" (stkargs)
+        : "=a" (ret), "+d" (x1), "+b" (y1), "+c" (z1)
+        : "a" (p_me), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -1707,7 +1709,9 @@ void stop_being_persuaded(struct Thing *p_person)
 {
 #if 1
     asm volatile ("call ASM_stop_being_persuaded\n"
-        :  : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
     return;
 #endif
 }
@@ -1828,7 +1832,9 @@ struct Thing *new_sim_person(int x, int y, int z, ubyte subtype)
 void should_i_get_item(struct Thing *p_person, struct SimpleThing *p_sthing)
 {
     asm volatile ("call ASM_should_i_get_item\n"
-        : : "a" (p_person), "d" (p_sthing));
+        : "+a" (p_person), "+d" (p_sthing)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 ThingIdx check_for_other_people_on_tile(int x, int y, int z,
@@ -2145,7 +2151,9 @@ short person_shield_glow_brightness(struct Thing *p_thing)
 void process_stamina(struct Thing *p_person)
 {
     asm volatile ("call ASM_process_stamina\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_shield(struct Thing *p_person)
@@ -2411,7 +2419,9 @@ ubyte conditional_command_state_true(ushort cmd, struct Thing *p_me, ubyte from)
 void person_init_drop_special(struct Thing *p_person, ThingIdx item)
 {
     asm volatile ("call ASM_person_init_drop_special\n"
-        : : "a" (p_person), "d" (item));
+        : "+a" (p_person), "+d" (item)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 int build_tank_path(struct Thing *p_thing, int x, int z)
@@ -2419,7 +2429,9 @@ int build_tank_path(struct Thing *p_thing, int x, int z)
     int ret;
     asm volatile (
       "call ASM_build_tank_path\n"
-        : "=r" (ret) : "a" (p_thing), "d" (x), "b" (z));
+        : "=a" (ret), "+d" (x), "+b" (z)
+        : "a" (p_thing)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -2428,7 +2440,9 @@ int start_goto_vehicle(struct Thing *p_vehicle, int x, int z)
     int ret;
     asm volatile (
       "call ASM_start_goto_vehicle\n"
-        : "=r" (ret) : "a" (p_vehicle), "d" (x), "b" (z));
+        : "=a" (ret), "+d" (x), "+b" (z)
+        : "a" (p_vehicle)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -2437,7 +2451,9 @@ short find_peep_in_area(struct Thing *p_me, struct Command *p_cmd)
     short ret;
     asm volatile (
       "call ASM_find_peep_in_area\n"
-        : "=r" (ret) : "a" (p_me), "d" (p_cmd));
+        : "=a" (ret), "+d" (p_cmd)
+        : "a" (p_me)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -2489,7 +2505,9 @@ ushort build_navigate_path(struct Thing *p_thing, int x, int z, int face)
     ushort ret;
     asm volatile (
       "call ASM_build_navigate_path\n"
-        : "=r" (ret) : "a" (p_thing), "d" (x), "b" (z), "c" (face));
+        : "=a" (ret), "+d" (x), "+b" (z), "+c" (face)
+        : "a" (p_thing)
+        : "cc", "memory");
     return ret;
 }
 
@@ -2498,20 +2516,26 @@ ushort build_navigate_path_to_person(struct Thing *p_thing, struct Thing *p_thin
     ushort ret;
     asm volatile (
       "call ASM_build_navigate_path_to_person\n"
-        : "=r" (ret) : "a" (p_thing), "d" (p_thing_to));
+        : "=a" (ret), "+d" (p_thing_to)
+        : "a" (p_thing)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
 void build_navigate_path_to_face(struct Thing *p_thing, short face)
 {
     asm volatile ("call ASM_build_navigate_path_to_face\n"
-        : : "a" (p_thing), "d" (face));
+        : "+a" (p_thing), "+d" (face)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void build_navigate_path_to_face_xz(struct Thing *p_thing, short face, int x, int z)
 {
     asm volatile ("call ASM_build_navigate_path_to_face_xz\n"
-        : : "a" (p_thing), "d" (face), "b" (x), "c" (z));
+        : "+a" (p_thing), "+d" (face), "+b" (x), "+c" (z)
+        :
+        : "cc", "memory");
 }
 
 /** Initialize drop item state.
@@ -2544,19 +2568,25 @@ void person_init_drop(struct Thing *p_person, ThingIdx item)
 void person_init_pickup(struct Thing *p_person, ThingIdx item)
 {
     asm volatile ("call ASM_person_init_pickup\n"
-        : : "a" (p_person), "d" (item));
+        : "+a" (p_person), "+d" (item)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void check_weapon(struct Thing *p_person, int range)
 {
     asm volatile ("call ASM_check_weapon\n"
-        : : "a" (p_person), "d" (range));
+        : "+a" (p_person), "+d" (range)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void get_weapon_out(struct Thing *p_person)
 {
     asm volatile ("call ASM_get_weapon_out\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 #define CMD_CONDITION_CONTINUE 0xFFFF
@@ -2884,7 +2914,9 @@ void person_init_follow_person(struct Thing *p_person, struct Thing *p_other)
 {
     asm volatile (
       "call ASM_person_init_follow_person\n"
-        : : "a" (p_person), "d" (p_other));
+        : "+a" (p_person), "+d" (p_other)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 StateChRes person_init_cmd_follow_person(struct Thing *p_person, short targetng)
@@ -2944,13 +2976,17 @@ StateChRes person_init_protect_person(struct Thing *p_person, short targetng, Tb
 void person_init_get_item(struct Thing *p_person, short item, ushort plyr)
 {
     asm volatile ("call ASM_person_init_get_item\n"
-        : : "a" (p_person), "d" (item), "b" (plyr));
+        : "+a" (p_person), "+d" (item), "+b" (plyr)
+        :
+        : "ecx", "cc", "memory");
 }
 
 void person_init_get_item_fast(struct Thing *p_person, short item, ushort plyr)
 {
     asm volatile ("call ASM_person_init_get_item_fast\n"
-        : : "a" (p_person), "d" (item), "b" (plyr));
+        : "+a" (p_person), "+d" (item), "+b" (plyr)
+        :
+        : "ecx", "cc", "memory");
 }
 
 StateChRes person_init_cmd_get_item(struct Thing *p_person, short targetng)
@@ -3866,7 +3902,9 @@ void person_init_command(struct Thing *p_person, ushort from)
 void assign_next_target_from_group(struct Thing *p_person, ushort group, ubyte flag)
 {
     asm volatile ("call ASM_assign_next_target_from_group\n"
-        : : "a" (p_person), "d" (group), "b" (flag));
+        : "+a" (p_person), "+d" (group), "+b" (flag)
+        :
+        : "ecx", "cc", "memory");
     return;
 }
 
@@ -3876,7 +3914,9 @@ short is_group_all_persuaded_by_me(ushort group, struct Thing *p_me, short count
     short ret;
     asm volatile (
       "call ASM_is_group_all_persuaded_by_me\n"
-        : "=r" (ret) : "a" (group), "d" (p_me), "b" (count));
+        : "=a" (ret), "+d" (p_me), "+b" (count)
+        : "a" (group)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -3932,7 +3972,9 @@ int can_i_see_building(struct Thing *p_i, struct Thing *p_thing,
     int ret;
     asm volatile (
       "call ASM_can_i_see_building\n"
-        : "=r" (ret) : "a" (p_i), "d" (p_thing), "b" (max_dist), "c" (flags));
+        : "=a" (ret), "+d" (p_thing), "+b" (max_dist), "+c" (flags)
+        : "a" (p_i)
+        : "cc", "memory");
     return ret;
 }
 
@@ -3970,7 +4012,9 @@ void process_random_speech(struct Thing *p_person, ubyte a2)
 void set_interrupt_target(struct Thing *p_person, struct Thing *p_target)
 {
     asm volatile ("call ASM_set_interrupt_target\n"
-        : : "a" (p_person), "d" (p_target));
+        : "+a" (p_person), "+d" (p_target)
+        :
+        : "ebx", "ecx", "cc", "memory");
     return;
 }
 
@@ -3978,7 +4022,9 @@ void set_person_dead(struct Thing *p_person, ushort anim_mode)
 {
 #if 1
     asm volatile ("call ASM_set_person_dead\n"
-        : : "a" (p_person), "d" (anim_mode));
+        : "+a" (p_person), "+d" (anim_mode)
+        :
+        : "ebx", "ecx", "cc", "memory");
     return;
 #endif
 }
@@ -3988,7 +4034,9 @@ uint find_and_alert_guardian(struct Thing *p_person, struct Thing *p_attacker)
     uint ret;
     asm volatile (
       "call ASM_find_and_alert_guardian\n"
-        : "=r" (ret) : "a" (p_person), "d" (p_attacker));
+        : "=a" (ret), "+d" (p_attacker)
+        : "a" (p_person)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -3997,7 +4045,9 @@ void init_recoil(struct Thing *p_person, short vx, short vy, short vz, ushort ty
     asm volatile (
       "push %4\n"
       "call ASM_init_recoil\n"
-        :  : "a" (p_person), "d" (vx), "b" (vy), "c" (vz), "g" ((u32)type));
+        : "+a" (p_person), "+d" (vx), "+b" (vy), "+c" (vz)
+        : "g" ((u32)type)
+        : "cc", "memory");
 }
 
 void person_update_kill_stats(struct Thing *p_attacker, struct Thing *p_victim)
@@ -4380,20 +4430,26 @@ int person_goto_person_nav(struct Thing *p_person)
     int ret;
     asm volatile (
       "call ASM_person_goto_person_nav\n"
-        : "=r" (ret) : "a" (p_person));
+        : "=a" (ret)
+        : "a" (p_person)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
 void person_goto_point(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_goto_point\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_goto_point_rel(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_goto_point_rel\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void vehicle_passenger_list_add_first(struct Thing *p_vehicle, ThingIdx passngr)
@@ -4563,7 +4619,9 @@ ubyte vector_in_way(struct Thing *p_thing, int dx, int dz)
     ubyte ret;
     asm volatile (
       "call ASM_vector_in_way\n"
-        : "=r" (ret) : "a" (p_thing), "d" (dx), "b" (dz));
+        : "=a" (ret), "+d" (dx), "+b" (dz)
+        : "a" (p_thing)
+        : "ecx", "cc", "memory");
     return ret;
 #endif
 }
@@ -4574,7 +4632,9 @@ ushort check_col_collision(int x, int y, int z)
     ushort ret;
     asm volatile (
       "call ASM_check_col_collision\n"
-        : "=r" (ret) : "a" (x), "d" (y), "b" (z));
+        : "=a" (ret), "+d" (y), "+b" (z)
+        : "a" (x)
+        : "ecx", "cc", "memory");
     return ret;
 #endif
 }
@@ -4914,7 +4974,9 @@ ubyte person_attempt_to_leave_vehicle(struct Thing *p_person)
 void make_peep_protect_peep(struct Thing *p_protector, struct Thing *p_leader)
 {
     asm volatile ("call ASM_make_peep_protect_peep\n"
-        : : "a" (p_protector), "d" (p_leader));
+        : "+a" (p_protector), "+d" (p_leader)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void player_change_person(short thing, ushort plyr)
@@ -5310,13 +5372,17 @@ void thing_shoot_at_point(struct Thing *p_thing, short x, short y, short z, uint
 void call_protect(struct Thing *p_thing, ushort plyr)
 {
     asm volatile ("call ASM_call_protect\n"
-        : : "a" (p_thing), "d" (plyr));
+        : "+a" (p_thing), "+d" (plyr)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void call_protect_specific(struct Thing *p_person_client, struct Thing *p_protector)
 {
     asm volatile ("call ASM_call_protect_specific\n"
-        : : "a" (p_person_client), "d" (p_protector));
+        : "+a" (p_person_client), "+d" (p_protector)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 ushort count_protect(struct Thing *p_thing, ushort plyr)
@@ -5324,14 +5390,18 @@ ushort count_protect(struct Thing *p_thing, ushort plyr)
     ushort ret;
     asm volatile (
       "call ASM_count_protect\n"
-        : "=r" (ret) : "a" (p_thing), "d" (plyr));
+        : "=a" (ret), "+d" (plyr)
+        : "a" (p_thing)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
 void call_unprotect(struct Thing *p_thing, ushort plyr, ubyte flag)
 {
     asm volatile ("call ASM_call_unprotect\n"
-        : : "a" (p_thing), "d" (plyr), "b" (flag));
+        : "+a" (p_thing), "+d" (plyr), "+b" (flag)
+        :
+        : "ecx", "cc", "memory");
 }
 
 TbBool weapon_can_target_enemy_thing(WeaponType wtype)
@@ -5604,14 +5674,18 @@ void person_go_enter_vehicle_fast(struct Thing *p_person, struct Thing *p_vehicl
 {
     asm volatile (
       "call ASM_person_go_enter_vehicle_fast\n"
-        : : "a" (p_person), "d" (p_vehicle), "b" (plyr));
+        : "+a" (p_person), "+d" (p_vehicle), "+b" (plyr)
+        :
+        : "ecx", "cc", "memory");
 }
 
 void person_go_enter_vehicle(struct Thing *p_person, struct Thing *p_vehicle)
 {
     asm volatile (
       "call ASM_person_go_enter_vehicle\n"
-        : : "a" (p_person), "d" (p_vehicle));
+        : "+a" (p_person), "+d" (p_vehicle)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 TbBool person_has_supershield_active(ThingIdx person)
@@ -5701,14 +5775,18 @@ void make_peeps_scatter(struct Thing *p_person, int x, int z)
 {
     asm volatile (
       "call ASM_make_peeps_scatter\n"
-        : : "a" (p_person), "d" (x), "b" (z));
+        : "+a" (p_person), "+d" (x), "+b" (z)
+        :
+        : "ecx", "cc", "memory");
 }
 
 int limit_mood(struct Thing *p_thing, short mood)
 {
     int ret;
     asm volatile ("call ASM_limit_mood\n"
-        : "=r" (ret) : "a" (p_thing), "d" (mood));
+        : "=a" (ret), "+d" (mood)
+        : "a" (p_thing)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -5716,7 +5794,9 @@ void person_self_destruct(struct Thing *p_person)
 {
     asm volatile (
       "call ASM_person_self_destruct\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_scare_person(struct Thing *p_person)
@@ -5861,25 +5941,33 @@ void process_knocked_out(struct Thing *p_person)
 void process_tasered_person(struct Thing *p_person)
 {
     asm volatile ("call ASM_process_tasered_person\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_intel(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_intel\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_im_shoved(struct Thing *p_person)
 {
     asm volatile ("call ASM_process_im_shoved\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void try_and_kill_target(struct Thing *p_person)
 {
     asm volatile ("call ASM_try_and_kill_target\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 ubyte protect_person_simultaneous_fire(struct Thing *p_person, struct Thing *p_protng)
@@ -6141,37 +6229,49 @@ void process_protect_person(struct Thing *p_person)
 void process_wander(struct Thing *p_person)
 {
     asm volatile ("call ASM_process_wander\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_recoil(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_recoil\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void calc_lighting(struct Thing *p_person)
 {
     asm volatile ("call ASM_calc_lighting\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_persuaded(struct Thing *p_person)
 {
     asm volatile ("call ASM_process_persuaded\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_danger(struct Thing *p_person)
 {
     asm volatile ("call ASM_process_danger\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void peep_return_to_point(struct Thing *p_person)
 {
     asm volatile ("call ASM_peep_return_to_point\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_kill_target2(struct Thing *p_person)
@@ -6547,7 +6647,9 @@ void person_wait(struct Thing *p_person)
 void person_pickup(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_pickup\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void plant_mine(struct Thing *p_person)
@@ -6589,49 +6691,65 @@ void plant_mine(struct Thing *p_person)
 void person_drop_item(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_drop_item\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_dieing(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_dieing\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_dead(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_dead\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_kill_person(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_kill_person\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_save_victim(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_save_victim\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_get_item(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_get_item\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_run_away(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_run_away\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_becomes_persuaded(struct Thing *p_person, ushort energy)
 {
     asm volatile ("call ASM_person_becomes_persuaded\n"
-        : : "a" (p_person), "d" (energy));
+        : "+a" (p_person), "+d" (energy)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void person_persuade_person(struct Thing *p_person)
@@ -6712,7 +6830,9 @@ void person_persuade_person(struct Thing *p_person)
 void process_support_person(struct Thing *p_person)
 {
     asm volatile ("call ASM_process_support_person\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void person_use_vehicle(struct Thing *p_person)
@@ -6927,14 +7047,18 @@ void person_destroy_building(struct Thing *p_person)
 void person_catch_train(struct Thing *p_person)
 {
     asm volatile ("call ASM_person_catch_train\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void set_angle_to_avoid_group(struct Thing *p_person)
 {
 #if 1
     asm volatile ("call ASM_set_angle_to_avoid_group\n"
-        : : "a" (p_person));
+        : "+a" (p_person)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 #endif
 }
 
@@ -6943,7 +7067,9 @@ ubyte check_person_within(struct Command *p_cmd, int x, int z)
     ubyte ret;
     asm volatile (
       "call ASM_check_person_within\n"
-        : "=r" (ret) : "a" (p_cmd), "d" (x), "b" (z));
+        : "=a" (ret), "+d" (x), "+b" (z)
+        : "a" (p_cmd)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -7084,7 +7210,9 @@ short person_hit_razor_wire(struct Thing *p_person, ThingIdx thing)
     short ret;
     asm volatile (
       "call ASM_person_hit_razor_wire\n"
-        : "=r" (ret) : "a" (p_person), "d" (thing));
+        : "=a" (ret), "+d" (thing)
+        : "a" (p_person)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -7093,7 +7221,9 @@ ubyte create_intelligent_door(short col)
     ubyte ret;
     asm volatile (
       "call ASM_create_intelligent_door\n"
-        : "=r" (ret) : "a" (col));
+        : "=a" (ret)
+        : "a" (col)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -7791,7 +7921,9 @@ void person_find_next_state(struct Thing *p_person)
 void people_intel(ubyte flag)
 {
     asm volatile ("call ASM_people_intel\n"
-        : : "a" (flag));
+        : "+a" (flag)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_person(struct Thing *p_person)

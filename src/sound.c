@@ -133,8 +133,8 @@ struct SampleInfo *play_sample_using_heap(ulong bank_id, short smptbl_id,
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_play_sample_using_heap\n"
-        : "=r" (ret)
-        : "a" (bank_id), "d" (smptbl_id), "b" (volume), "c" (pan), "S" (stkargs)
+        : "=a" (ret), "+d" (smptbl_id), "+b" (volume), "+c" (pan)
+        : "a" (bank_id), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -143,7 +143,9 @@ void stop_sample_using_heap(long source_id, ulong sample_number)
 {
     asm volatile (
       "call ASM_stop_sample_using_heap\n"
-        : : "a" (source_id), "d" (sample_number));
+        : "+a" (source_id), "+d" (sample_number)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 int play_dist_speech(struct Thing *p_thing, ushort speech_no, ushort vol,
@@ -179,7 +181,8 @@ void play_dist_sample(struct Thing *p_thing, ushort smptbl_id, ushort vol,
       "push 4(%4)\n"
       "push 0(%4)\n"
       "call ASM_play_dist_sample\n"
-        : : "a" (p_thing), "d" (smptbl_id), "b" (vol), "c" (pan), "S" (stkargs)
+        : "+a" (p_thing), "+d" (smptbl_id), "+b" (vol), "+c" (pan)
+        : "S" (stkargs)
         : "cc", "memory");
 }
 
@@ -199,34 +202,43 @@ void play_dist_ssample(struct SimpleThing *p_sthing, ushort smptbl_id, ushort vo
       "push 4(%4)\n"
       "push 0(%4)\n"
       "call ASM_play_dist_ssample\n"
-        : : "a" (p_sthing), "d" (smptbl_id), "b" (vol), "c" (pan), "S" (stkargs)
+        : "+a" (p_sthing), "+d" (smptbl_id), "+b" (vol), "+c" (pan)
+        : "S" (stkargs)
         : "cc", "memory");
 }
 
 void stop_looped_weapon_sample(struct Thing *p_person, short weapon)
 {
     asm volatile ("call ASM_stop_looped_weapon_sample\n"
-        : : "a" (p_person), "d" (weapon));
+        : "+a" (p_person), "+d" (weapon)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 //TODO better name?
 void fill_ail_sample_ids(void)
 {
     asm volatile ("call ASM_fill_ail_sample_ids\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void monitor_all_samples(void)
 {
     asm volatile ("call ASM_monitor_all_samples\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
     return;
 }
 
 void snd_unkn1_volume_all_samples(void)
 {
     asm volatile ("call ASM_snd_unkn1_volume_all_samples\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void wait_for_sound_sample_finish(ushort smpl_id)
@@ -436,7 +448,9 @@ void setup_heaps(short setup_cmd, const char *lang)
 void process_sound_heap(void)
 {
     asm volatile ("call ASM_process_sound_heap\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 /******************************************************************************/
