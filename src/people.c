@@ -1837,11 +1837,16 @@ void should_i_get_item(struct Thing *p_person, struct SimpleThing *p_sthing)
         : "ebx", "ecx", "cc", "memory");
 }
 
+/** Check one tile for things which block the way of given person.
+ *
+ * @param found Thing found on previously checked tiles, or 0; the search
+ *     for most kinds of things ends on the first one found.
+ * @return Thing found on this tile, or the one passed in 'found'.
+ */
 ThingIdx check_for_other_people_on_tile(int x, int y, int z,
-  short tile_x, short tile_z, struct Thing *p_person)
+  short tile_x, short tile_z, struct Thing *p_person, ThingIdx found)
 {
     ThingIdx thing;
-    ThingIdx found;
     uint k;
 
     thing = get_mapwho_thing_index(tile_x, tile_z);
@@ -2012,16 +2017,13 @@ short check_for_other_people(int x, int y, int z, struct Thing *p_person)
         for (dz = -1; dz <= 1; dz++)
         {
             short cur_tile_z;
-            ThingIdx found_on_tl;
 
             cur_tile_z = tile_z_center + dz;
             if ((cur_tile_z <= 0) || (cur_tile_z >= MAP_TILE_HEIGHT))
                 continue;
 
-            found_on_tl = check_for_other_people_on_tile(x, y, z,
-              cur_tile_x, cur_tile_z, p_person);
-            if (found_on_tl != 0)
-                found = found_on_tl;
+            found = check_for_other_people_on_tile(x, y, z,
+              cur_tile_x, cur_tile_z, p_person, found);
         }
     }
     return found;

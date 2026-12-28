@@ -1101,7 +1101,7 @@ ubyte input_agents_cheats(void)
 void init_syndwars(void)
 {
     //char locstr[100];
-    AudioInitOptions audOpts;
+    AudioInitOptions audOpts = {0};
 
     LOGSYNC("Starting");
     //sprintf(locstr, "%sSound", cd_drive); -- unused
