@@ -34,7 +34,7 @@ extern char save_active_desc[25];
 extern char login_name[16];
 
 extern short save_slot;
-extern char save_slot_names[SAVE_SLOTS_VISIBLE_COUNT][25];
+extern char save_slot_names[SAVE_SLOTS_VISIBLE_COUNT + 1][25];
 extern s32 save_slot_base;
 
 /******************************************************************************/

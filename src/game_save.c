@@ -49,7 +49,8 @@ extern ubyte save_crypto_tables_state[3];
 extern ubyte save_crypto_data_state[3];
 
 char login_name[16] = "";
-char save_slot_names[SAVE_SLOTS_VISIBLE_COUNT][25] = {0};
+/** Names of visible slots, followed by the name of mortal game slot. */
+char save_slot_names[SAVE_SLOTS_VISIBLE_COUNT + 1][25] = {0};
 char save_active_desc[25];
 s32 save_slot_base = 0;
 short save_slot = -1;
