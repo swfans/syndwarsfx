@@ -1120,6 +1120,10 @@ struct SimpleThing *create_item(int x, int y, int z, ushort frame, ubyte subtype
 
 struct SimpleThing *create_scale_effect(int x, int y, int z, ushort frame, short timer);
 
+/** Creates the initial splash/bulge for a fluid impact. */
+struct SimpleThing *create_fluid_splash_effect(MapCoord cor_x, MapCoord cor_z,
+  ushort anim, ushort first_size, short timer);
+
 struct SimpleThing *create_sound_effect(int x, int y, int z, ushort sample, int vol, int loop);
 
 struct SimpleThing *create_stasis_pod(MapCoord x, MapCoord y, MapCoord z,

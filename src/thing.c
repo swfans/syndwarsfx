@@ -580,38 +580,23 @@ void process_grenade(struct Thing *p_grenade)
         txtr = floor_texture_at_point(PRCCOORD_TO_MAPCOORD(prc_x), PRCCOORD_TO_MAPCOORD(prc_z));
         if (sea_texture(txtr))
         {
-            struct SimpleThing *p_effect;
-            MapCoord cor_x, cor_y, cor_z;
+            MapCoord cor_x, cor_z;
 
             cor_x = PRCCOORD_TO_MAPCOORD(p_grenade->X);
             cor_z = PRCCOORD_TO_MAPCOORD(p_grenade->Z);
-            cor_y = PRCCOORD_TO_MAPCOORD(alt_at_point(cor_x, cor_z));
-            p_effect = create_scale_effect(cor_x, cor_y, cor_z, SPLASH_ANIM_WATER, 8);
-            if (p_effect != NULL) {
-                p_effect->SubType = 60;
-                p_effect->Object = 62 + (LbRandomAnyShort() & 0x7F);
-                create_sound_effect(cor_x, 0, cor_z, 3, 0, 0);
-            }
+            create_fluid_splash_effect(cor_x, cor_z, SPLASH_ANIM_WATER, 62, 8);
             remove_thing(p_grenade->ThingOffset);
             delete_node(p_grenade);
             return;
         }
         if (map_floor_is_sludge(PRCCOORD_TO_MAPCOORD(prc_x), PRCCOORD_TO_MAPCOORD(prc_z)))
         {
-            struct SimpleThing *p_effect;
-            MapCoord cor_x, cor_y, cor_z;
+            MapCoord cor_x, cor_z;
 
-            // Create sludge bulge effect
+            // Create sludge bulge effect; grenades are heavy, so the bulge lingers
             cor_x = PRCCOORD_TO_MAPCOORD(p_grenade->X);
             cor_z = PRCCOORD_TO_MAPCOORD(p_grenade->Z);
-            cor_y = PRCCOORD_TO_MAPCOORD(alt_at_point(cor_x, cor_z));
-            p_effect = create_scale_effect(cor_x, cor_y, cor_z, SPLASH_ANIM_SLUDGE, 8);
-            if (p_effect != NULL) {
-                p_effect->Object = 62 + SPLASH_SLUDGE_EXTRA_SIZE + (LbRandomAnyShort() & 0x7F);
-                // Splash type, spawns more bulges around like water splash does
-                p_effect->SubType = 60;
-                create_sound_effect(cor_x, cor_y, cor_z, 25, 0, 0);
-            }
+            create_fluid_splash_effect(cor_x, cor_z, SPLASH_ANIM_SLUDGE, 62, 10);
             remove_thing(p_grenade->ThingOffset);
             delete_node(p_grenade);
             return;
@@ -980,13 +965,19 @@ struct FluidSplashProps {
     ushort SpreadMask;
     /** Smallest size of a splash; random size is added to it. */
     ushort SizeBase;
+    /** Extra size added to the initial impact bulge (heavy fluids make a bigger plop). */
+    ushort SizeExtra;
+    /** Minimum timer for the initial impact, so even light hits can spawn a few bulges. */
+    ushort MinTimer;
+    /** Sound sample played on the initial impact. */
+    ushort Sample;
 };
 
 static const struct FluidSplashProps fluid_splash_props[] = {
     // Water, as in the original game; must stay first, as the default
-    {SPLASH_ANIM_WATER,  0x00, 0xFF, 62},
+    {SPLASH_ANIM_WATER,  0x00, 0xFF, 62, 0,                       0, 3},
     // Sludge is dense - about half the bulges, closer to the impact, but bulkier
-    {SPLASH_ANIM_SLUDGE, 0x01, 0x7F, 62 + SPLASH_SLUDGE_EXTRA_SIZE},
+    {SPLASH_ANIM_SLUDGE, 0x01, 0x7F, 62, SPLASH_SLUDGE_EXTRA_SIZE, 4, 25},
 };
 
 static const struct FluidSplashProps *get_fluid_splash_props(ushort anim)
@@ -999,6 +990,46 @@ static const struct FluidSplashProps *get_fluid_splash_props(ushort anim)
             return &fluid_splash_props[i];
     }
     return &fluid_splash_props[0];
+}
+
+struct SimpleThing *create_fluid_splash_effect(MapCoord cor_x, MapCoord cor_z,
+  ushort anim, ushort first_size, short timer)
+{
+    const struct FluidSplashProps *p_props;
+    struct SimpleThing *p_sthing;
+    MapCoord cor_y;
+    short eff_timer;
+
+    p_props = get_fluid_splash_props(anim);
+    cor_y = alt_at_point(cor_x, cor_z) >> 8;
+    eff_timer = timer;
+    if (eff_timer < (short)p_props->MinTimer)
+        eff_timer = p_props->MinTimer;
+    p_sthing = create_scale_effect(cor_x, cor_y, cor_z, anim, eff_timer);
+    if (p_sthing != NULL) {
+        // SizeExtra makes dense fluids bulkier on the initial impact
+        p_sthing->Object = first_size + p_props->SizeExtra + (LbRandomAnyShort() & 0x7F);
+        p_sthing->SubType = 60;
+        play_dist_ssample(p_sthing, p_props->Sample, FULL_VOL, EQUL_PAN, NORM_PTCH, LOOP_NO, 3);
+
+        // Heavy impacts into dense fluid throw up an extra bulge right away
+        if (anim == SPLASH_ANIM_SLUDGE && timer >= 8)
+        {
+            struct SimpleThing *p_extra;
+            MapCoord ex, ez;
+            int ey;
+
+            ex = cor_x + (LbRandomAnyShort() & 0x3F) - 32;
+            ez = cor_z + (LbRandomAnyShort() & 0x3F) - 32;
+            ey = alt_at_point(ex, ez) >> 8;
+            p_extra = create_scale_effect(ex, ey, ez, anim, 0);
+            if (p_extra != NULL) {
+                p_extra->SubType = 60;
+                p_extra->Object = p_props->SizeBase + (LbRandomAnyShort() & 0x7F);
+            }
+        }
+    }
+    return p_sthing;
 }
 
 void process_splash(struct SimpleThing *p_sthing)
