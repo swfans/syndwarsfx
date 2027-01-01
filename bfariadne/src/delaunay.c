@@ -35,7 +35,9 @@ int optimise_heuristic(int tri, int cor)
 {
     int ret;
     asm volatile ("call ASM_optimise_heuristic\n"
-        : "=r" (ret) : "a" (tri), "d" (cor));
+        : "=a" (ret), "+d" (cor)
+        : "a" (tri)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 

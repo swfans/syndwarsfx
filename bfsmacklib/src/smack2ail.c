@@ -443,7 +443,9 @@ void RADAPI LowSoundCheck(void)
 {
     //LowSoundCheckAddr(); -- incompatible calling convention
     asm volatile ("call *%0\n"
-      :  : "g" (LowSoundCheckAddr) : "eax" );
+        :
+        : "g" (LowSoundCheckAddr)
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 uint32_t RADAPI LowSoundPlayed(struct SmackSndTrk *p_sstrk)
@@ -453,7 +455,9 @@ uint32_t RADAPI LowSoundPlayed(struct SmackSndTrk *p_sstrk)
     asm volatile (
       "push %1\n"
       "call *%2\n"
-      : "=r" (ret) : "r" (p_sstrk), "g" (LowSoundPlayedAddr) );
+        : "=a" (ret)
+        : "r" (p_sstrk), "g" (LowSoundPlayedAddr)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -461,7 +465,9 @@ void RADAPI SmackTimerSetup(void)
 {
     //SmackTimerSetupAddr(); -- incompatible calling convention
     asm volatile ("call *%0\n"
-      :  : "g" (SmackTimerSetupAddr) : "eax" );
+        :
+        : "g" (SmackTimerSetupAddr)
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 uint32_t RADAPI SmackTimerRead(void)
@@ -469,7 +475,9 @@ uint32_t RADAPI SmackTimerRead(void)
     uint32_t ret;
     //return SmackTimerReadAddr(); -- incompatible calling convention
     asm volatile ("call *%1\n"
-      : "=r" (ret) : "g" (SmackTimerReadAddr));
+        : "=a" (ret)
+        : "g" (SmackTimerReadAddr)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -477,7 +485,9 @@ void RADAPI SmackTimerDone(void)
 {
     //SmackTimerDoneAddr(); -- incompatible calling convention
     asm volatile ("call *%0\n"
-      : : "g" (SmackTimerDoneAddr) : "eax" );
+        :
+        : "g" (SmackTimerDoneAddr)
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 /******************************************************************************/

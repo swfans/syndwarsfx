@@ -784,12 +784,15 @@ TbBool item_is_carried_by_player(ThingIdx thing, WeaponType wtype, ushort plyr)
     return false;
 }
 
-ubyte group_not_seen(ushort group)
+/* Returns full int, as callers within assembly code check all bits of the value. */
+int group_not_seen(ushort group)
 {
-    ubyte ret;
+    int ret;
     asm volatile (
       "call ASM_group_not_seen\n"
-        : "=r" (ret) : "a" (group));
+        : "=a" (ret)
+        : "a" (group)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -844,7 +847,9 @@ ubyte all_group_arrived_square(ushort group, short x, short z, short x2, int z2)
     asm volatile (
       "push %5\n"
       "call ASM_all_group_arrived_square\n"
-        : "=r" (ret) : "a" (group), "d" (x), "b" (z), "c" (x2), "g" (z2));
+        : "=a" (ret), "+d" (x), "+b" (z), "+c" (x2)
+        : "a" (group), "g" (z2)
+        : "cc", "memory");
     return ret;
 }
 
@@ -865,8 +870,8 @@ ubyte mem_group_arrived_square2(struct Thing *p_person, ushort group, short x, s
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_mem_group_arrived_square2\n"
-        : "=r" (ret)
-        : "a" (p_person), "d" (group), "b" (x), "c" (z), "S" (stkargs)
+        : "=a" (ret), "+d" (group), "+b" (x), "+c" (z)
+        : "a" (p_person), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }

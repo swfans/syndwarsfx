@@ -58,8 +58,8 @@ ubyte check_big_point_triangle(int x, int y, int ux, int uy, int vx, int vy, int
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_check_big_point_triangle\n"
-        : "=r" (ret)
-        : "a" (x), "d" (y), "b" (ux), "c" (uy), "S" (stkargs)
+        : "=a" (ret), "+d" (y), "+b" (ux), "+c" (uy)
+        : "a" (x), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -69,7 +69,9 @@ ushort set_thing_height_on_face_tri(struct Thing *p_thing, int x, int z, short f
     ushort ret;
     asm volatile (
       "call ASM_set_thing_height_on_face_tri\n"
-        : "=r" (ret) : "a" (p_thing), "d" (x), "b" (z), "c" (face));
+        : "=a" (ret), "+d" (x), "+b" (z), "+c" (face)
+        : "a" (p_thing)
+        : "cc", "memory");
     return ret;
 }
 
@@ -78,7 +80,9 @@ ushort set_thing_height_on_face_quad(struct Thing *p_thing, int x, int z, short 
     ushort ret;
     asm volatile (
       "call ASM_set_thing_height_on_face_quad\n"
-        : "=r" (ret) : "a" (p_thing), "d" (x), "b" (z), "c" (face));
+        : "=a" (ret), "+d" (x), "+b" (z), "+c" (face)
+        : "a" (p_thing)
+        : "cc", "memory");
     return ret;
 }
 
@@ -97,7 +101,9 @@ short find_and_set_connected_face(struct Thing *p_thing, int x, int z, short fac
     short ret;
     asm volatile (
       "call ASM_find_and_set_connected_face\n"
-        : "=r" (ret) : "a" (p_thing), "d" (x), "b" (z), "c" (face));
+        : "=a" (ret), "+d" (x), "+b" (z), "+c" (face)
+        : "a" (p_thing)
+        : "cc", "memory");
     return ret;
 }
 

@@ -363,7 +363,9 @@ short arctan(int dx, int dz)
 {
     ushort ret;
     asm volatile ("call ASM_arctan\n"
-        : "=r" (ret) : "a" (dx), "d" (dz));
+        : "=a" (ret), "+d" (dz)
+        : "a" (dx)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -473,7 +475,9 @@ void load_prim_quad(void)
 void bang_set_detail(int a1)
 {
     asm volatile ("call ASM_bang_set_detail\n"
-        : : "a" (a1));
+        : "+a" (a1)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 /** Remains of some Bf debug stuff.
@@ -737,13 +741,17 @@ void load_level_wrap(short level, short missi, ubyte reload)
 void update_map_thing_and_traffic_refs(void)
 {
     asm volatile ("call ASM_update_map_thing_and_traffic_refs\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void unkn_lights_processing(void)
 {
     asm volatile ("call ASM_unkn_lights_processing\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void change_current_map(ushort mapno)
@@ -845,7 +853,9 @@ void check_mouse_overvehicle(struct Thing *p_thing, ubyte target_assign)
 void process_map_craters(void)
 {
     asm volatile ("call ASM_process_map_craters\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 ubyte get_engine_inputs(void)
@@ -1091,7 +1101,7 @@ ubyte input_agents_cheats(void)
 void init_syndwars(void)
 {
     //char locstr[100];
-    AudioInitOptions audOpts;
+    AudioInitOptions audOpts = {0};
 
     LOGSYNC("Starting");
     //sprintf(locstr, "%sSound", cd_drive); -- unused
@@ -1120,7 +1130,9 @@ void init_syndwars(void)
 void setup_host_sub6(void)
 {
     asm volatile ("call ASM_setup_host_sub6\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void setup_debug_obj_trace(void)
@@ -1293,26 +1305,34 @@ void blind_progress_game(ulong nturns)
 void map_lights_update(void)
 {
     asm volatile ("call ASM_map_lights_update\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void func_74934(void)
 {
     asm volatile ("call ASM_func_74934\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void init_crater_textures(void)
 {
     asm volatile ("call ASM_init_crater_textures\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
     return;
 }
 
 void find_the_tall_buildings(void)
 {
     asm volatile ("call ASM_find_the_tall_buildings\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
     return;
 }
 
@@ -1321,7 +1341,9 @@ int create_train_carriage(short cor_dx, short cor_dy, short cor_dz, short otype)
 {
     int ret;
     asm volatile ("call ASM_create_train_carriage\n"
-        : "=r" (ret) : "a" (cor_dx), "d" (cor_dy), "b" (cor_dz), "c" (otype));
+        : "=a" (ret), "+d" (cor_dy), "+b" (cor_dz), "+c" (otype)
+        : "a" (cor_dx)
+        : "cc", "memory");
     return ret;
 }
 
@@ -1329,7 +1351,9 @@ struct Thing *find_unused_train_track(void)
 {
     struct Thing *ret;
     asm volatile ("call ASM_find_unused_train_track\n"
-        : "=r" (ret) : );
+        : "=a" (ret)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 void create_train_for_each_track(void)
@@ -1376,7 +1400,9 @@ void create_train_for_each_track(void)
 void init_my_paths(void)
 {
     asm volatile ("call ASM_init_my_paths\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
     return;
 }
 
@@ -2244,14 +2270,18 @@ short test_single_mission(short missi)
 {
     short ret;
     asm volatile ("call ASM_test_single_mission\n"
-        : "=r" (ret) : "a" (missi));
+        : "=a" (ret)
+        : "a" (missi)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
 void post_process_blips(void)
 {
     asm volatile ("call ASM_post_process_blips\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 short test_missions(ubyte flag)
@@ -3928,19 +3958,25 @@ void move_camera(int x, int y, int z)
 {
     asm volatile (
       "call ASM_move_camera\n"
-        : : "a" (x), "d" (y), "b" (z));
+        : "+a" (x), "+d" (y), "+b" (z)
+        :
+        : "ecx", "cc", "memory");
 }
 
 void track_player(int thing)
 {
     asm volatile ("call ASM_track_player\n"
-        : : "a" (thing));
+        : "+a" (thing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void track_angle(void)
 {
     asm volatile ("call ASM_track_angle\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void track_y(int y)

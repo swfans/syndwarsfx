@@ -72,8 +72,8 @@ jobs:
 
       - name: Configure
         env:
-          CFLAGS: "-m32 -fno-PIC -fno-PIE"
-          CXXFLAGS: "-m32 -fno-PIC -fno-PIE"
+          CFLAGS: "-m32 -fno-PIC -fno-PIE -O2 -fno-strict-aliasing"
+          CXXFLAGS: "-m32 -fno-PIC -fno-PIE -O2 -fno-strict-aliasing"
           LDFLAGS: "-m32 -fno-PIC -fno-PIE"
           PKG_CONFIG_PATH: "/usr/lib/i386-linux-gnu/pkgconfig"
         run: |
@@ -185,8 +185,8 @@ jobs:
 
       - name: Configure
         env:
-          CFLAGS: "-m32 -fno-PIC -fno-PIE"
-          CXXFLAGS: "-m32 -fno-PIC -fno-PIE"
+          CFLAGS: "-m32 -fno-PIC -fno-PIE -O2 -fno-strict-aliasing"
+          CXXFLAGS: "-m32 -fno-PIC -fno-PIE -O2 -fno-strict-aliasing"
           LDFLAGS: "-m32 -fno-PIC -fno-PIE"
         run: |
           mkdir -p release; cd release

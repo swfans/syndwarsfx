@@ -72,14 +72,18 @@ short get_next_tnode(struct Thing *p_vehicle, struct TrafficNode *p_tnode)
     short ret;
     asm volatile (
       "call ASM_get_next_tnode\n"
-        : "=r" (ret) : "a" (p_vehicle), "d" (p_tnode));
+        : "=a" (ret), "+d" (p_tnode)
+        : "a" (p_vehicle)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
 void process_next_vnav_turn(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_next_vnav_turn\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
     return;
 }
 
@@ -508,7 +512,9 @@ void vehicle_workplace_states_finish(struct Thing *p_vehicle)
 void VNAV_process_bezier(struct Thing *p_road)
 {
     asm volatile ("call ASM_VNAV_process_bezier\n"
-        : : "a" (p_road));
+        : "+a" (p_road)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void VNAV_preprocess_bezier_turns(ulong nturns)
@@ -539,13 +545,17 @@ void VNAV_preprocess_bezier_turns(ulong nturns)
 void VNAV_init_new_traffic_system(void)
 {
     asm volatile ("call ASM_VNAV_init_new_traffic_system\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void traffic_unkn_func_01(void)
 {
     asm volatile ("call ASM_traffic_unkn_func_01\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_next_tnode(struct Thing *p_vehicle)

@@ -327,7 +327,9 @@ ubyte on_mapwho(struct Thing *p_thing)
     ubyte ret;
     asm volatile (
       "call ASM_on_mapwho\n"
-        : "=r" (ret) : "a" (p_thing));
+        : "=a" (ret)
+        : "a" (p_thing)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -335,13 +337,17 @@ void move_mapwho(struct Thing *p_thing, int x, int y, int z)
 {
     asm volatile (
       "call ASM_move_mapwho\n"
-        : : "a" (p_thing), "d" (x), "b" (y), "c" (z));
+        : "+a" (p_thing), "+d" (x), "+b" (y), "+c" (z)
+        :
+        : "cc", "memory");
 }
 
 void init_just_things(void)
 {
     asm volatile ("call ASM_init_just_things\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void init_things(void)
@@ -362,7 +368,9 @@ void quick_light_unkn_func_04(short a1, int a2, short a3, short a4)
 {
     asm volatile (
       "call ASM_quick_light_unkn_func_04\n"
-        : : "a" (a1), "d" (a2), "b" (a3), "c" (a4));
+        : "+a" (a1), "+d" (a2), "+b" (a3), "+c" (a4)
+        :
+        : "cc", "memory");
     return;
 }
 
@@ -384,7 +392,9 @@ void apply_full_light(short lx, short lz, ushort b, ushort intens, ushort lid)
     asm volatile (
       "push %4\n"
       "call ASM_apply_full_light\n"
-        : : "a" (lx), "d" (lz), "b" (b), "c" (intens), "g" ((u32)lid));
+        : "+a" (lx), "+d" (lz), "+b" (b), "+c" (intens)
+        : "g" ((u32)lid)
+        : "cc", "memory");
     return;
 }
 
@@ -392,7 +402,9 @@ int process_things_mines_explode(int affected_max)
 {
     int ret;
     asm volatile ("call ASM_process_things_mines_explode\n"
-        : "=r" (ret) : "a" (affected_max));
+        : "=a" (ret)
+        : "a" (affected_max)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -400,21 +412,27 @@ void process_things_unkn_sub2(int tech_lv, int got_many)
 {
     asm volatile (
       "call ASM_process_things_unkn_sub2\n"
-        : : "a" (tech_lv), "d" (got_many));
+        : "+a" (tech_lv), "+d" (got_many)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 int process_things_bang(int affected_max)
 {
     int ret;
     asm volatile ("call ASM_process_things_bang\n"
-        : "=r" (ret) : "a" (affected_max));
+        : "=a" (ret)
+        : "a" (affected_max)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
 void unkn_update_lights(void)
 {
     asm volatile ("call ASM_unkn_update_lights\n"
-        :  :  : "eax" );
+        :
+        :
+        : "eax", "ebx", "ecx", "edx", "cc", "memory");
     return;
 }
 
@@ -455,28 +473,36 @@ void process_rocket(struct Thing *p_rocket)
     //TODO modify to make the rocket disappear when falling into sludge
     asm volatile (
       "call ASM_process_rocket\n"
-        : : "a" (p_rocket));
+        : "+a" (p_rocket)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_laser_guided(struct Thing *p_laser)
 {
     asm volatile (
       "call ASM_process_laser_guided\n"
-        : : "a" (p_laser));
+        : "+a" (p_laser)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_c_iff(struct Thing *p_mine)
 {
     asm volatile (
       "call ASM_process_c_iff\n"
-        : : "a" (p_mine));
+        : "+a" (p_mine)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_mine(struct SimpleThing *p_mine)
 {
     asm volatile (
       "call ASM_process_mine\n"
-        : : "a" (p_mine));
+        : "+a" (p_mine)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 struct SimpleThing *init_nuclear_bomb(MapCoord x, MapCoord y, MapCoord z)
@@ -630,7 +656,9 @@ void process_laser_elec(struct Thing *p_elec)
 {
     asm volatile (
       "call ASM_process_laser_elec\n"
-        : : "a" (p_elec));
+        : "+a" (p_elec)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_razor_wire(struct Thing *p_thing)
@@ -724,7 +752,9 @@ void process_laser(struct Thing *p_laser)
 {
     asm volatile (
       "call ASM_process_laser\n"
-        : : "a" (p_laser));
+        : "+a" (p_laser)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 struct SimpleThing *create_temp_light(int prc_x, int prc_y, int prc_z,
@@ -761,6 +791,7 @@ struct SimpleThing *create_growing_e_strand(int x, int y, int z,
     // Pushed through a register holding them: a "g" operand may be placed
     // relative to the stack pointer, which each push moves.
     int stkargs[2];
+    s32 reg_y = y, reg_z = z;
 
     stkargs[0] = (int)(intptr_t)health;
     stkargs[1] = (int)(intptr_t)owner;
@@ -769,8 +800,8 @@ struct SimpleThing *create_growing_e_strand(int x, int y, int z,
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_create_growing_e_strand\n"
-        : "=r" (ret)
-        : "a" ((s32)x), "d" ((s32)y), "b" ((s32)z), "c" (p_thing), "S" (stkargs)
+        : "=a" (ret), "+d" (reg_y), "+b" (reg_z), "+c" (p_thing)
+        : "a" ((s32)x), "S" (stkargs)
         : "cc", "memory");
     return ret;
 #endif
@@ -780,34 +811,44 @@ void create_another_strand(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_create_another_strand\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_electric_strand(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_electric_strand\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_canister(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_canister\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_stasis_pod(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_stasis_pod\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void find_and_stasis(struct SimpleThing *p_stasis, int radius)
 {
     asm volatile ("call ASM_find_and_stasis\n"
-        :  : "a" (p_stasis), "d" (radius));
+        : "+a" (p_stasis), "+d" (radius)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void find_and_time_travel(struct SimpleThing *p_sthing)
@@ -859,21 +900,27 @@ void process_time_pod(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_time_pod\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_soul(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_soul\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_bang(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_bang\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void finish_bang(struct SimpleThing *p_sthing, ThingIdx thing)
@@ -886,7 +933,9 @@ void FIRE_process_flame(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_FIRE_process_flame\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void FIRE_finish_flame(struct SimpleThing *p_sthing, ThingIdx thing)
@@ -901,14 +950,18 @@ void process_spark(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_spark\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_intelligent_door(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_intelligent_door\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_unkn58(struct SimpleThing *p_sthing)
@@ -930,7 +983,9 @@ ubyte napalm_person(struct Thing *p_person, ushort multi)
 {
     ubyte ret;
     asm volatile ("call ASM_napalm_person\n"
-        : "=r" (ret) : "a" (p_person), "d" (multi));
+        : "=a" (ret), "+d" (multi)
+        : "a" (p_person)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -938,35 +993,45 @@ void process_drift_smoke(struct SimpleThing *p_sthing, ThingIdx thing_item)
 {
     asm volatile (
       "call ASM_process_drift_smoke\n"
-        : : "a" (p_sthing), "d" (thing_item));
+        : "+a" (p_sthing), "+d" (thing_item)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void process_mushroom(struct SimpleThing *p_sthing, ThingIdx thing_item)
 {
     asm volatile (
       "call ASM_process_mushroom\n"
-        : : "a" (p_sthing), "d" (thing_item));
+        : "+a" (p_sthing), "+d" (thing_item)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void process_special_drift_smoke(struct SimpleThing *p_sthing, ThingIdx thing_item)
 {
     asm volatile (
       "call ASM_process_special_drift_smoke\n"
-        : : "a" (p_sthing), "d" (thing_item));
+        : "+a" (p_sthing), "+d" (thing_item)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void process_napalm_flame(struct SimpleThing *p_sthing, ThingIdx thing_item)
 {
     asm volatile (
       "call ASM_process_napalm_flame\n"
-        : : "a" (p_sthing), "d" (thing_item));
+        : "+a" (p_sthing), "+d" (thing_item)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void process_flame1(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_flame1\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 /** Properties of extra splashes spawned around an impact on a fluid.
@@ -1098,23 +1163,31 @@ void process_scale_effect(struct SimpleThing *p_sthing, ThingIdx thing_item)
 
 void test_stuff(int x, int y, int z, ushort owner)
 {
+    int reg_owner = owner;
+
     asm volatile (
       "call ASM_test_stuff\n"
-        : : "a" (x), "d" (y), "b" (z), "c" ((int)owner));
+        : "+a" (x), "+d" (y), "+b" (z), "+c" (reg_owner)
+        :
+        : "cc", "memory");
 }
 
 void process_nuclear_bomb(struct SimpleThing *p_sthing, ThingIdx thing_item)
 {
     asm volatile (
       "call ASM_process_nuclear_bomb\n"
-        : : "a" (p_sthing), "d" (thing_item));
+        : "+a" (p_sthing), "+d" (thing_item)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void process_smoke_generator(struct SimpleThing *p_sthing)
 {
     asm volatile (
       "call ASM_process_smoke_generator\n"
-        : : "a" (p_sthing));
+        : "+a" (p_sthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_thing_checksum(struct Thing *p_thing, ThingIdx thing)
@@ -1617,7 +1690,9 @@ TbResult delete_node(struct Thing *p_thing)
 {
     TbResult ret;
     asm volatile ("call ASM_delete_node\n"
-        : "=r" (ret) : "a" (p_thing));
+        : "=a" (ret)
+        : "a" (p_thing)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -1625,48 +1700,62 @@ TbResult delete_snode(struct SimpleThing *p_sthing)
 {
     TbResult ret;
     asm volatile ("call ASM_delete_snode\n"
-        : "=r" (ret) : "a" (p_sthing));
+        : "=a" (ret)
+        : "a" (p_sthing)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
 void add_node_thing(ThingIdx new_thing)
 {
     asm volatile ("call ASM_add_node_thing\n"
-        : : "a" (new_thing));
+        : "+a" (new_thing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 short get_new_thing(void)
 {
     short ret;
     asm volatile ("call ASM_get_new_thing\n"
-        : "=r" (ret) : );
+        : "=a" (ret)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
 void remove_thing(short tngno)
 {
     asm volatile ("call ASM_remove_thing\n"
-        : : "a" (tngno));
+        : "+a" (tngno)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void add_node_sthing(ThingIdx new_thing)
 {
     asm volatile ("call ASM_add_node_sthing\n"
-        : : "a" (new_thing));
+        : "+a" (new_thing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 short get_new_sthing(void)
 {
     short ret;
     asm volatile ("call ASM_get_new_sthing\n"
-        : "=r" (ret) : );
+        : "=a" (ret)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
 void remove_sthing(short tngno)
 {
     asm volatile ("call ASM_remove_sthing\n"
-        : : "a" (tngno));
+        : "+a" (tngno)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 short add_static(int x, int y, int z, ushort frame, int timer)
@@ -1891,7 +1980,9 @@ short get_thing_same_type_head(short ttype, short subtype)
 void new_thing_traffic_clone(struct SimpleThing *p_clsthing)
 {
     asm volatile ("call ASM_new_thing_traffic_clone\n"
-        : : "a" (p_clsthing));
+        : "+a" (p_clsthing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 short new_thing_smoke_gen_clone(struct SimpleThing *p_clsthing)
@@ -2229,7 +2320,9 @@ struct SimpleThing *create_item(int x, int y, int z, ushort frame, ubyte subtype
     asm volatile (
       "push %5\n"
       "call ASM_create_item\n"
-        : "=r" (ret) : "a" (x), "d" (y), "b" (z), "c" (frame), "g" ((u32)subtype));
+        : "=a" (ret), "+d" (y), "+b" (z), "+c" (frame)
+        : "a" (x), "g" ((u32)subtype)
+        : "cc", "memory");
     return ret;
 }
 
@@ -2239,7 +2332,9 @@ struct SimpleThing *create_scale_effect(int x, int y, int z, ushort frame, short
     asm volatile (
       "push %5\n"
       "call ASM_create_scale_effect\n"
-        : "=r" (ret) : "a" (x), "d" (y), "b" (z), "c" (frame), "g" ((s32)timer));
+        : "=a" (ret), "+d" (y), "+b" (z), "+c" (frame)
+        : "a" (x), "g" ((s32)timer)
+        : "cc", "memory");
     return ret;
 }
 
@@ -2257,8 +2352,8 @@ struct SimpleThing *create_sound_effect(int x, int y, int z, ushort sample, int 
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_create_sound_effect\n"
-        : "=r" (ret)
-        : "a" (x), "d" (y), "b" (z), "c" (sample), "S" (stkargs)
+        : "=a" (ret), "+d" (y), "+b" (z), "+c" (sample)
+        : "a" (x), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -2270,7 +2365,9 @@ struct SimpleThing *create_stasis_pod(MapCoord x, MapCoord y, MapCoord z,
     asm volatile (
       "push %5\n"
       "call ASM_create_stasis_pod\n"
-        : "=r" (ret) : "a" (x), "d" (y), "b" (z), "c" (timer), "g" (p_owner));
+        : "=a" (ret), "+d" (y), "+b" (z), "+c" (timer)
+        : "a" (x), "g" (p_owner)
+        : "cc", "memory");
     return ret;
 }
 
@@ -2320,6 +2417,7 @@ struct SimpleThing *create_electric_strand(MapCoord x, MapCoord y, MapCoord z,
     // Pushed through a register holding them: a "g" operand may be placed
     // relative to the stack pointer, which each push moves.
     int stkargs[3];
+    s32 reg_y = y, reg_z = z, reg_x2 = x2;
 
     stkargs[0] = (int)(intptr_t)y2;
     stkargs[1] = (int)(intptr_t)z2;
@@ -2330,8 +2428,8 @@ struct SimpleThing *create_electric_strand(MapCoord x, MapCoord y, MapCoord z,
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_create_electric_strand\n"
-        : "=r" (ret)
-        : "a" ((s32)x), "d" ((s32)y), "b" ((s32)z), "c" ((s32)x2), "S" (stkargs)
+        : "=a" (ret), "+d" (reg_y), "+b" (reg_z), "+c" (reg_x2)
+        : "a" ((s32)x), "S" (stkargs)
         : "cc", "memory");
     return ret;
 #endif

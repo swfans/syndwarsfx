@@ -1266,7 +1266,9 @@ struct SimpleThing *init_spark(int x, int y, int z)
 void elec_hit_building(int x, int y, int z, short col)
 {
     asm volatile ("call ASM_elec_hit_building\n"
-        : : "a" (x), "d" (y), "b" (z), "c" (col));
+        : "+a" (x), "+d" (y), "+b" (z), "+c" (col)
+        :
+        : "cc", "memory");
 }
 
 void init_shoot_recoil(struct Thing *p_person, short vx, short vy, short vz)
@@ -1583,8 +1585,8 @@ int bul_path_end(int x1, int y1, int z1, int *x2, int *y2, int *z2,
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_bul_path_end\n"
-        : "=a" (ret)
-        : "0" (x1), "d" (y1), "b" (z1), "c" (x2), "S" (stkargs)
+        : "=a" (ret), "+d" (y1), "+b" (z1), "+c" (x2)
+        : "a" (x1), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -3172,7 +3174,9 @@ void init_flamer(struct Thing *p_owner)
 {
     //TODO add alerting people
     asm volatile ("call ASM_init_flamer\n"
-        : : "a" (p_owner));
+        : "+a" (p_owner)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void init_long_range(struct Thing *p_owner)
@@ -3488,7 +3492,9 @@ void init_time_gun(struct Thing *p_owner)
 void init_c_iff(struct Thing *p_owner)
 {
     asm volatile ("call ASM_init_c_iff\n"
-        : : "a" (p_owner));
+        : "+a" (p_owner)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void init_grenade(struct Thing *p_owner, ushort gtype)
@@ -3784,7 +3790,9 @@ void give_take_me_weapon(struct Thing *p_person, int item, int giveortake, short
 {
     asm volatile (
       "call ASM_give_take_me_weapon\n"
-        : : "a" (p_person), "d" (item), "b" (giveortake), "c" (id));
+        : "+a" (p_person), "+d" (item), "+b" (giveortake), "+c" (id)
+        :
+        : "cc", "memory");
 }
 
 ushort set_player_weapon_turn(struct Thing *p_person, ushort delay_turns)
@@ -4191,7 +4199,9 @@ ushort player_weapon_time(struct Thing *p_person)
 {
     ushort ret;
     asm volatile ("call ASM_player_weapon_time\n"
-        : "=r" (ret) : "a" (p_person));
+        : "=a" (ret)
+        : "a" (p_person)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -4315,7 +4325,9 @@ void process_vehicle_weapon(struct Thing *p_vehicle, struct Thing *p_person)
 void mech_unkn_func_05(int owntng, int a2, int a3)
 {
     asm volatile ("call ASM_mech_unkn_func_05\n"
-        : : "a" (owntng), "d" (a2), "b" (a3));
+        : "+a" (owntng), "+d" (a2), "+b" (a3)
+        :
+        : "ecx", "cc", "memory");
 }
 
 void process_mech_weapon(struct Thing *p_vehicle, struct Thing *p_person)
@@ -4551,7 +4563,9 @@ short process_persuadertron(struct Thing *p_person, ubyte target_select, ushort 
 void get_soul(struct Thing *p_dead, struct Thing *p_person)
 {
     asm volatile ("call ASM_get_soul\n"
-        : : "a" (p_dead), "d" (p_person));
+        : "+a" (p_dead), "+d" (p_person)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void choose_best_weapon_for_range(struct Thing *p_person, int dist)
@@ -5415,8 +5429,8 @@ s32 laser_hit_at(s32 cor1_x, s32 cor1_y, s32 cor1_z,
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_laser_hit_at\n"
-        : "=r" (ret)
-        : "a" (cor1_x), "d" (cor1_y), "b" (cor1_z), "c" (p_cor2_x), "S" (stkargs)
+        : "=a" (ret), "+d" (cor1_y), "+b" (cor1_z), "+c" (p_cor2_x)
+        : "a" (cor1_x), "S" (stkargs)
         : "cc", "memory");
     return ret;
 #endif

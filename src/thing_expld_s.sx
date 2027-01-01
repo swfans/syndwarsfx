@@ -35,6 +35,8 @@
 
 .global EXPORT_SYMBOL(things);
 .global EXPORT_SYMBOL(sthings);
+.global EXPORT_SYMBOL(sthings_used);
+.global EXPORT_SYMBOL(sthings_used_head);
 .global EXPORT_SYMBOL(colour_lookup);
 
 .global EXPORT_SYMBOL(things_used);
@@ -342,7 +344,7 @@ func_e06d8:
 		pop    %ebx
 		ret
 	jump_e0979:
-		mov    EXPORT_SYMBOL(sthings_empty_head),%edx
+		mov    EXPORT_SYMBOL(sthings_used_head)-2,%edx
 		xor    %ecx,%ecx
 		sar    $0x10,%edx
 		mov    EXPORT_SYMBOL(sthings_used),%cx
@@ -587,7 +589,7 @@ GLOBAL_FUNC(ASM_process_things_mines_explode)	/* 0x0E0B9C */
 		jge    jump_e0bc5
 		movl   $0x1e,(%esp)
 	jump_e0bc5:
-		mov    EXPORT_SYMBOL(sthings_empty_head),%eax
+		mov    EXPORT_SYMBOL(sthings_used_head)-2,%eax
 		sar    $0x10,%eax
 		movzwl EXPORT_SYMBOL(sthings_used),%ebp
 		test   %eax,%eax

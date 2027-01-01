@@ -440,7 +440,9 @@ TbBool vehicle_is_destroyed(ThingIdx thing)
 void mech_unkn_func_09(ThingIdx thing)
 {
     asm volatile ("call ASM_mech_unkn_func_09\n"
-        : : "a" (thing));
+        : "+a" (thing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void veh_add(struct Thing *p_vehicle, short frame)
@@ -584,7 +586,9 @@ ushort veh_passenger_count(struct Thing *p_veh)
 void VNAV_unkn_func_207(struct Thing *p_thing)
 {
     asm volatile ("call ASM_VNAV_unkn_func_207\n"
-        : : "a" (p_thing));
+        : "+a" (p_thing)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 int check_for_a_vehicle_here(int x, int z, struct Thing *p_vehicle)
@@ -592,14 +596,18 @@ int check_for_a_vehicle_here(int x, int z, struct Thing *p_vehicle)
     int ret;
     asm volatile (
       "call ASM_check_for_a_vehicle_here\n"
-        : "=r" (ret) : "a" (x), "d" (z), "b" (p_vehicle));
+        : "=a" (ret), "+d" (z), "+b" (p_vehicle)
+        : "a" (x)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
 void person_hit_by_car(struct Thing *p_person, struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_person_hit_by_car\n"
-        : : "a" (p_person), "d" (p_vehicle));
+        : "+a" (p_person), "+d" (p_vehicle)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 /** Checks if the vehicle collides with another object, provided as separate params.
@@ -1025,49 +1033,65 @@ TbBool check_vehicle_col(struct Thing *p_vehicle)
 void start_crashing(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_start_crashing\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void start_landing(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_start_landing\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_shuttle_pod(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_shuttle_pod\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void init_vehicle_explode(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_init_vehicle_explode\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_tank_stationary(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_tank_stationary\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_tank(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_tank\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void set_passengers_location(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_set_passengers_location\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void move_flying_vehicle(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_move_flying_vehicle\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_tank_turret(struct Thing *p_tank)
@@ -1154,32 +1178,42 @@ void process_tank_turret(struct Thing *p_tank)
 void process_ship(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_ship\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_mech_stationary(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_mech_stationary\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_mech(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_mech\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_mech_unknown1(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_mech_unknown1\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 int process_my_crashing_vehicle(struct Thing *p_vehicle)
 {
     int ret;
     asm volatile ("call ASM_process_my_crashing_vehicle\n"
-        : "=r" (ret) : "a" (p_vehicle));
+        : "=a" (ret)
+        : "a" (p_vehicle)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -1187,110 +1221,146 @@ int train_unkn_st21_exit_func_1(struct Thing *p_vehicle)
 {
     int ret;
     asm volatile ("call ASM_train_unkn_st21_exit_func_1\n"
-        : "=r" (ret) : "a" (p_vehicle));
+        : "=a" (ret)
+        : "a" (p_vehicle)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
 void train_unkn_st18_func_1(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_train_unkn_st18_func_1\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void train_unkn_st18_func_2(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_train_unkn_st18_func_2\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void move_vehicle(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_move_vehicle\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void train_unkn_st20_func_1(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_train_unkn_st20_func_1\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_my_flying_vehicle(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_my_flying_vehicle\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_unplacing(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_unplacing\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_stop_as_soon_as_you_can(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_stop_as_soon_as_you_can\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_hovering_vehicle(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_hovering_vehicle\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_my_takeoff(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_my_takeoff\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_my_land_vehicle(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_my_land_vehicle\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void set_vehicle_alt(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_set_vehicle_alt\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_unstopping(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_unstopping\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_stopping(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_stopping\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_vehicle_goto_point_land(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_vehicle_goto_point_land\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_vehicle_goto_point_fly(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_vehicle_goto_point_fly\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_parked_flyer(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_process_parked_flyer\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void init_mech_explode(struct Thing *p_vehicle)
 {
     asm volatile ("call ASM_init_mech_explode\n"
-        : : "a" (p_vehicle));
+        : "+a" (p_vehicle)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void process_train(struct Thing *p_vehicle)

@@ -103,19 +103,25 @@ void matrix_rotate_roll_copy(const struct M33 *p_src, struct M33 *p_dst,
 void rotate_object_axis(struct M33 *p_base, short xangle, short yangle, short zangle)
 {
     asm volatile ("call ASM_rotate_object_axis\n"
-        : : "a" (p_base), "d" (xangle), "b" (yangle), "c" (zangle));
+        : "+a" (p_base), "+d" (xangle), "+b" (yangle), "+c" (zangle)
+        :
+        : "cc", "memory");
 }
 
 void vec_cross_prod(struct M31 *vecr, struct M31 *vec1, struct M31 *vec2)
 {
     asm volatile ("call ASM_vec_cross_prod\n"
-        : : "a" (vecr), "d" (vec1), "b" (vec2));
+        : "+a" (vecr), "+d" (vec1), "+b" (vec2)
+        :
+        : "ecx", "cc", "memory");
 }
 
 void object_vec_normalisation(struct M33 *vec, ubyte col)
 {
     asm volatile ("call ASM_object_vec_normalisation\n"
-        : : "a" (vec), "d" (col));
+        : "+a" (vec), "+d" (col)
+        :
+        : "ebx", "ecx", "cc", "memory");
 }
 
 void matrix_transform(struct M31 *p_result, struct M33 *p_trans, struct M31 *p_source)

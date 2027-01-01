@@ -236,7 +236,9 @@ void setup_bullfrog_header(struct TbIPXPlayerHeader *ipxhead, int a2)
 void ipx_add_new_player(struct TbIPXPlayerHeader *p_ipxhead)
 {
     asm volatile ("call ASM_ipx_add_new_player\n"
-        : : "a" (p_ipxhead) );
+        : "+a" (p_ipxhead)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void ipx_log_on_new_players(void)
@@ -611,14 +613,18 @@ int ipx_exchange_packets(void *a1, int a2)
 {
     int ret;
     asm volatile ("call ASM_ipx_exchange_packets\n"
-        : "=r" (ret) : "a" (a1), "d" (a2) );
+        : "=a" (ret), "+d" (a2)
+        : "a" (a1)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
 void ipx_send_last_packet(int a1)
 {
     asm volatile ("call ASM_ipx_send_last_packet\n"
-        : : "a" (a1) );
+        : "+a" (a1)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
 }
 
 void ipx_shutdown(ushort a1)
@@ -957,7 +963,9 @@ int net_unkn_func_352(void)
     int ret;
     LOGDBG("Starting");
     asm volatile ("call ASM_net_unkn_func_352\n"
-        : "=r" (ret) :  );
+        : "=a" (ret)
+        :
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -966,7 +974,9 @@ int net_unkn_func_338(struct TbUnknCommSt *p_a1)
     int ret;
     LOGDBG("Starting");
     asm volatile ("call ASM_net_unkn_func_338\n"
-        : "=r" (ret) : "a" (p_a1) );
+        : "=a" (ret)
+        : "a" (p_a1)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -975,7 +985,9 @@ int radica_create_session(struct TbNetworkSession *session, const char *a2)
     int ret;
     LOGDBG("Starting");
     asm volatile ("call ASM_radica_create_session\n"
-        : "=r" (ret) : "a" (session), "d" (a2) );
+        : "=a" (ret), "+d" (a2)
+        : "a" (session)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -984,7 +996,9 @@ int radica_join_session(struct TbNetworkSession *session, char *a2)
     int ret;
     LOGDBG("Starting");
     asm volatile ("call ASM_radica_join_session\n"
-        : "=r" (ret) : "a" (session), "d" (a2) );
+        : "=a" (ret), "+d" (a2)
+        : "a" (session)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -999,7 +1013,9 @@ TbResult radica_service_init(struct NetworkServiceInfo *p_nsvc)
     TbResult ret;
     LOGDBG("Starting");
     asm volatile ("call ASM_radica_service_init\n"
-        : "=r" (ret) : "a" (p_nsvc) );
+        : "=a" (ret)
+        : "a" (p_nsvc)
+        : "ebx", "ecx", "edx", "cc", "memory");
     return ret;
 }
 
@@ -1008,7 +1024,9 @@ int radica_session_list(struct TbNetworkSessionList *p_nslist, int listlen)
     int ret;
     LOGDBG("Starting");
     asm volatile ("call ASM_radica_session_list\n"
-        : "=r" (ret) : "a" (p_nslist), "d" (listlen) );
+        : "=a" (ret), "+d" (listlen)
+        : "a" (p_nslist)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -1016,7 +1034,9 @@ int radica_exchange_packets(void *a1, int a2)
 {
     int ret;
     asm volatile ("call ASM_radica_exchange_packets\n"
-        : "=r" (ret) : "a" (a1), "d" (a2) );
+        : "=a" (ret), "+d" (a2)
+        : "a" (a1)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 

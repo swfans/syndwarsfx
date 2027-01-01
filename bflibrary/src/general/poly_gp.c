@@ -1596,6 +1596,11 @@ void gpoly_init_state(struct gpoly_state *st, struct PolyPoint *point_a,
     st->ptC.Ua = (point_c->U >> 16);
     st->ptC.Vb = (point_c->V >> 16);
 
+    // Edges with no height have no slope; make sure these are not left unset
+    st->ratioCA_X2Y = 0;
+    st->ratioBA_X2Y = 0;
+    st->ratioCB_X2Y = 0;
+
     dist_ca_y = st->ptC.Y - st->ptA.Y;
     if (dist_ca_y != 0)
     {

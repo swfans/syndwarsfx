@@ -2731,7 +2731,8 @@ TbBool process_panel_state_grp_agents_mood(ushort main_panel, ushort agent)
     return did_inp;
 }
 
-ubyte process_panel_state(void)
+/* Returns full int, as callers within assembly code check all bits of the value. */
+int process_panel_state(void)
 {
     PlayerInfo *p_locplayer;
     ubyte pnsta;

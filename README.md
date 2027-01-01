@@ -310,7 +310,7 @@ Next, proceed with the build steps; we will do that in a separate folder.
 
 ```
 mkdir -p release; cd release
-PKG_CONFIG_PATH="/usr/lib/i386-linux-gnu/pkgconfig" CFLAGS="-m32 -fno-PIC -fno-PIE" CXXFLAGS="-m32 -fno-PIC -fno-PIE" LDFLAGS="-m32 -fno-PIC -fno-PIE" ../configure --disable-lb-wscreen-control
+PKG_CONFIG_PATH="/usr/lib/i386-linux-gnu/pkgconfig" CFLAGS="-m32 -fno-PIC -fno-PIE -O2 -fno-strict-aliasing" CXXFLAGS="-m32 -fno-PIC -fno-PIE -O2 -fno-strict-aliasing" LDFLAGS="-m32 -fno-PIC -fno-PIE" ../configure --disable-lb-wscreen-control
 make V=1
 ```
 
@@ -333,6 +333,10 @@ Explanation of the parameters:
   and generating Position Independent Executable. These features are not
   compatible with the assembly code within this project, especially with
   the way assembly code calls back to remade C functions.
+* The `-O2` flag, used in the release build, enables code optimizations. Without
+  it, the game needs over twice as much CPU time.
+* The `-fno-strict-aliasing` flag is needed whenever optimizations are enabled,
+  as the code accesses some structures through pointers of different types.
 * The `-g -O0` flags make it easier to use a debugger like _GDB_ with the
   binary, by storing symbols and disabling code optimizations.
 * The `-Wall` flags enable displaying more warnings during compilation.
@@ -412,7 +416,7 @@ the default mingw64 ones:
 
 ```
 mkdir -p release; cd release
-PATH="/mingw32/bin:$PATH" PKG_CONFIG_PATH="/mingw32/lib/pkgconfig" CFLAGS="-m32 -fno-PIC -fno-PIE" CXXFLAGS="-m32 -fno-PIC -fno-PIE" LDFLAGS="-m32 -fno-PIC -fno-PIE" ../configure --prefix=/mingw32 --disable-lb-wscreen-control
+PATH="/mingw32/bin:$PATH" PKG_CONFIG_PATH="/mingw32/lib/pkgconfig" CFLAGS="-m32 -fno-PIC -fno-PIE -O2 -fno-strict-aliasing" CXXFLAGS="-m32 -fno-PIC -fno-PIE -O2 -fno-strict-aliasing" LDFLAGS="-m32 -fno-PIC -fno-PIE" ../configure --prefix=/mingw32 --disable-lb-wscreen-control
 PATH="/mingw32/bin:$PATH" make V=1
 ```
 

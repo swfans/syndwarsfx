@@ -1877,7 +1877,7 @@ GLOBAL_FUNC(ASM_check_mouse_overlap)	/* 0x250A0 */
 		sar    $0x10,%eax
 		imul   %edx,%eax
 		mov    %edx,-0x4(%ebp)
-		mov    EXPORT_SYMBOL(anim_el_pos_min_x),%edx
+		mov    EXPORT_SYMBOL(anim_el_pos_min_y)-2,%edx
 		mov    -0x4(%ebp),%ebx
 		sar    $0x10,%edx
 		imul   %ebx,%edx
@@ -2057,7 +2057,7 @@ GLOBAL_FUNC(ASM_check_mouse_over_netgame_enemy)
 		sar    $0x10,%edi
 		sar    $0x10,%edx
 		imul   %edx,%edi
-		mov    EXPORT_SYMBOL(anim_el_pos_min_x),%esi
+		mov    EXPORT_SYMBOL(anim_el_pos_min_y)-2,%esi
 		sar    $0x10,%esi
 		imul   %edx,%esi
 		movswl (%eax),%ebx
@@ -2216,7 +2216,7 @@ GLOBAL_FUNC(ASM_check_mouse_overlap_corpse)	/* 0x25428 */
 		imul   %ebx,%eax
 		sar    $0x8,%eax
 		mov    %eax,%edx
-		mov    EXPORT_SYMBOL(anim_el_pos_min_x),%eax
+		mov    EXPORT_SYMBOL(anim_el_pos_min_y)-2,%eax
 		sar    $0x10,%eax
 		imul   %ebx,%eax
 		add    (%esi),%dx
@@ -2400,7 +2400,7 @@ GLOBAL_FUNC(ASM_check_mouse_overlap_item)	/* 0x25624 */
 		imul   %edx,%eax
 		sar    $0x8,%eax
 		mov    %eax,%ebx
-		mov    EXPORT_SYMBOL(anim_el_pos_min_x),%eax
+		mov    EXPORT_SYMBOL(anim_el_pos_min_y)-2,%eax
 		sar    $0x10,%eax
 		imul   %edx,%eax
 		mov    %edx,-0x8(%ebp)
@@ -55086,7 +55086,7 @@ GLOBAL_FUNC(ASM_remove_sthing)	/* 0x0761B8 */
 		sub    %ecx,%eax
 		mov    EXPORT_SYMBOL(sthings),%ecx
 		mov    EXPORT_SYMBOL(sthings_empty_head),%bx
-		mov    EXPORT_SYMBOL(sthings_used),%edi
+		mov    EXPORT_SYMBOL(sthings_empty_head)-2,%edi
 		movw   $0x0,0x4(%ecx,%eax,4)
 		sar    $0x10,%edi
 		mov    %bx,0x6(%ecx,%eax,4)

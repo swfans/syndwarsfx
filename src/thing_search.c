@@ -830,7 +830,9 @@ short find_nearest_from_group(struct Thing *p_person, ushort group, ubyte no_per
 {
     short ret;
     asm volatile ("call ASM_find_nearest_from_group\n"
-        : "=r" (ret) : "a" (p_person), "d" (group), "b" (no_persuaded));
+        : "=a" (ret), "+d" (group), "+b" (no_persuaded)
+        : "a" (p_person)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -913,7 +915,9 @@ ThingIdx search_things_for_uniqueid(short uniqid, ubyte flag)
 {
     ThingIdx ret;
     asm volatile ("call ASM_search_things_for_uniqueid\n"
-        : "=r" (ret) : "a" (uniqid), "d" (flag));
+        : "=a" (ret), "+d" (flag)
+        : "a" (uniqid)
+        : "ebx", "ecx", "cc", "memory");
     return ret;
 }
 
@@ -921,7 +925,9 @@ ThingIdx find_nearest_object2(short mx, short mz, ushort sub_type)
 {
     ThingIdx ret;
     asm volatile ("call ASM_find_nearest_object2\n"
-        : "=r" (ret) : "a" (mx), "d" (mz), "b" (sub_type));
+        : "=a" (ret), "+d" (mz), "+b" (sub_type)
+        : "a" (mx)
+        : "ecx", "cc", "memory");
     return ret;
 }
 
@@ -929,7 +935,9 @@ short search_object_for_qface(ushort object, ubyte gflag, ubyte flag, ushort aft
 {
     short ret;
     asm volatile ("call ASM_search_object_for_qface\n"
-        : "=r" (ret) : "a" (object), "d" (gflag), "b" (flag), "c" (after));
+        : "=a" (ret), "+d" (gflag), "+b" (flag), "+c" (after)
+        : "a" (object)
+        : "cc", "memory");
     return ret;
 }
 
@@ -1098,8 +1106,8 @@ short find_nearest_person_min(int x, int y, int z,
       "push 4(%5)\n"
       "push 0(%5)\n"
       "call ASM_find_nearest_person_min\n"
-        : "=r" (ret)
-        : "a" (x), "d" (y), "b" (z), "c" (n_dist), "S" (stkargs)
+        : "=a" (ret), "+d" (y), "+b" (z), "+c" (n_dist)
+        : "a" (x), "S" (stkargs)
         : "cc", "memory");
     return ret;
 }
@@ -1109,7 +1117,9 @@ struct Thing *check_for_people(int x, int y, int z, ushort radius)
     struct Thing *ret;
     asm volatile (
       "call ASM_check_for_people\n"
-        : "=r" (ret) : "a" (x), "d" (y), "b" (z), "c" (radius));
+        : "=a" (ret), "+d" (y), "+b" (z), "+c" (radius)
+        : "a" (x)
+        : "cc", "memory");
     return ret;
 }
 
